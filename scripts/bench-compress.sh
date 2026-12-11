@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Decode benchmark: our zstd decoder and Apex pack decoder vs the old vendored aircompressor (from commit 59c9f067,
+# built in a scratch dir) vs native libzstd. Each codec runs in FORKS separate JVMs (interleaved), each fork warms up
+# then times ITERS decodes; the reported number is the median of the fork medians.
+# usage: scripts/bench-compress.sh RAW ZST PACK [FORKS] [WARM] [ITERS]     (run from the repository root; needs JAVA_HOME)
 set -euo pipefail
 RAW=$1 ZST=$2 PACK=$3 FORKS=${4:-5} WARM=${5:-20} ITERS=${6:-30}
 J=${JAVA_HOME:?}/bin

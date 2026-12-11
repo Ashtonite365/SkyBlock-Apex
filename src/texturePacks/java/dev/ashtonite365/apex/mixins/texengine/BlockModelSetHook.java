@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook (B4): every other model lookup (far terrain, particles, other mods) gets the
- * island's replacement without a position (SPEC §2.7.1). Not inside a chunk renderer's own lookup (fallback scope).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

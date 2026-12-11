@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: a container screen's own title and the player inventory title are drawn through
- * the layout's title movers, or the no-layout mover that only applies the text colour table (SPEC §2.8, §2.9).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

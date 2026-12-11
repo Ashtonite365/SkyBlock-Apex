@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: pure logic for the Dungeons Blaze puzzle ("Higher Or Lower"), rebuilt from scratch.
- * No Minecraft types here so every rule is unit-testable; BlazeSolver.kt feeds it entity snapshots and renders.
- *
- * Direction signal (Hypixel wiki, Catacombs Puzzles / Tutorial:Dungeon Puzzles): the reward chest (a chest with
- * iron bars on top) STARTS at the bottom of the room => kill lowest HP to highest; it STARTS at the top => kill
- * highest HP to lowest. The chest then moves along its iron-bar chain towards the other end, about
- * [CHEST_STEP] blocks per kill, so it is only read while at most [MAX_KILLS_FOR_CHEST] blazes are confirmed dead
- * (it cannot have crossed the middle of the blazes yet). Ideas credited in CREDITS.md; no code copied.
  */
 package dev.ashtonite365.apex.features.dungeon
 

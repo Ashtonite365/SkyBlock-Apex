@@ -9,7 +9,7 @@ import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.events.HandledScreenClickEvent
 import dev.ashtonite365.apex.events.ModifyChatEvent
 import dev.ashtonite365.apex.events.ScreenRenderPostEvent
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.Client
 import dev.ashtonite365.apex.util.SkyBlockSession
 import dev.ashtonite365.apex.util.runsOnClick
@@ -53,8 +53,8 @@ object ProfileViewerHooks {
 		return profileMenuTitle.find(screen.title.bareText)?.groupValues?.get(1)
 	}
 
-	private fun buttonX(screen: AbstractContainerScreen<*>) = (screen as AccessorHandledScreen).x_Apex
-	private fun buttonY(screen: AbstractContainerScreen<*>) = (screen as AccessorHandledScreen).y_Apex - BUTTON_H - 2
+	private fun buttonX(screen: AbstractContainerScreen<*>) = (screen as ContainerScreenAccess).apexLeft
+	private fun buttonY(screen: AbstractContainerScreen<*>) = (screen as ContainerScreenAccess).apexTop - BUTTON_H - 2
 
 	@Subscribe
 	fun onRender(event: ScreenRenderPostEvent) {

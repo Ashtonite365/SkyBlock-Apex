@@ -69,6 +69,8 @@ object P2cCorpus {
 		if (sets.isEmpty()) block() else P2Opts.with(sets[0].first, sets[0].second) { withAll(sets.drop(1), block) }
 
 	private fun ProfitTracker.Data.show() = "items=${items} events=$events coins=$coins"
+	private fun SlayerPlusMerges.ProfitStore.show() =
+		"bosses={" + bosses.entries.joinToString(", ") { "${it.key}=${it.value.show()}" } + "}"
 
 	private val hps = listOf(0f, 1f, -5f, 999.9f, 9999f, 10000f, 10001f, 24999.5f, 25000f, 25001f, 49999f, 50000f, 50001f, 75000f, 75001f, 98999f,
 		99000f, 99001f, 100000f, 123456f, Float.NaN, Float.POSITIVE_INFINITY) + List(40) { r.nextFloat() * 110000f }

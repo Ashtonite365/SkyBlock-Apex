@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: the texture engine adapter. Every hook (the mixins and the Sodium patch) calls the
- * engine only through these interfaces and [ApexTextureEngines]; Apex's own engine (texengine.apex) sits behind them.
  */
 package dev.ashtonite365.apex.texengine
 

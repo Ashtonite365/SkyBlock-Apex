@@ -24,7 +24,7 @@ import dev.ashtonite365.apex.Apex.logger
 import dev.ashtonite365.apex.util.iterate
 import dev.ashtonite365.apex.util.net.HttpUtil
 
-object RepoDownloadManager  {
+object RepoDownloadManager   {
 
 	val repoSavedLocation: Path = Apex.DATA_DIR.resolve("repo-extracted")
 	val reposRoot: Path = Apex.DATA_DIR.resolve("repos")

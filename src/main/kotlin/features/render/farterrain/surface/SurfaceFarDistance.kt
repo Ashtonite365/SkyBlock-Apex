@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, how far it draws (pure Kotlin, unit-tested).
- *
- * Only far terrain's own settings decide this: "Unlimited Distance" (default on: everything recorded) or "Distance"
- * (chunks, default 128). The game's render distance is never read: changing it changes which chunks the game draws
- * itself (and so which ones far terrain leaves to it), never how far far terrain reaches, its fade or its clip plane.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

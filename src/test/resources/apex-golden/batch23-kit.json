@@ -6,12 +6,12 @@
       "out": "[enabled, complete-alert] [GREY_AREA, NONE] [BlockPos{x=68, y=130, z=50}, BlockPos{x=66, y=130, z=50}, BlockPos{x=64, y=130, z=50}, BlockPos{x=68, y=128, z=50}, BlockPos{x=66, y=128, z=50}, BlockPos{x=64, y=128, z=50}, BlockPos{x=68, y=126, z=50}, BlockPos{x=66, y=126, z=50}, BlockPos{x=64, y=126, z=50}]"
     },
     {
-      "in": "device|Ashton completed a device! (1/7)",
-      "out": "Ashton"
+      "in": "device|Jordan completed a device! (1/7)",
+      "out": "Jordan"
     },
     {
-      "in": "device|  Ashton completed a device! (7/7)  ",
-      "out": "Ashton"
+      "in": "device|  Jordan completed a device! (7/7)  ",
+      "out": "Jordan"
     },
     {
       "in": "device|Ashtonite365ABCDE completed a device! (1/7)",
@@ -22,15 +22,15 @@
       "out": "null"
     },
     {
-      "in": "device|[MVP+] Ashton completed a device! (1/7)",
-      "out": "[MVP+] Ashton"
+      "in": "device|[MVP+] Jordan completed a device! (1/7)",
+      "out": "[MVP+] Jordan"
     },
     {
-      "in": "device|Ashton completed a device! (1/7) extra",
+      "in": "device|Jordan completed a device! (1/7) extra",
       "out": "null"
     },
     {
-      "in": "device|Ashton activated a terminal! (1/7)",
+      "in": "device|Jordan activated a terminal! (1/7)",
       "out": "null"
     },
     {
@@ -50,7 +50,7 @@
       "out": "Ash ton"
     },
     {
-      "in": "device|Ashton completed a device!  (1/7)",
+      "in": "device|Jordan completed a device!  (1/7)",
       "out": "null"
     },
     {

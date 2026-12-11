@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: reading pack JSON files.
  */
 package dev.ashtonite365.apex.texengine.apex
 

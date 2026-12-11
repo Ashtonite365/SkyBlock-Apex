@@ -2,9 +2,15 @@
 
 package dev.ashtonite365.apex.features.menus.support
 
-data class SlotText(val slot: Int, val name: String, val lore: List<String> = emptyList()) {
+data class SlotText(val slot: Int, val name: String, val lore: List<String> = emptyList(),
+
+		val styledName: String? = null, val styledLore: List<String>? = null) {
 	val cleanName get() = MenuText.clean(name)
 	val cleanLore get() = lore.map(MenuText::clean)
+
+	val rawName: String get() = MenuText.dropRequires(styledName ?: name)
+
+	val rawLore: List<String> get() = (styledLore ?: lore).map(MenuText::dropRequires)
 }
 
 object MenuText {
@@ -35,6 +41,27 @@ object MenuText {
 	private val SPACES = Regex("[\\s\\u00a0\\u2007\\u202f]+")
 
 	fun clean(s: String) = s.replace(COLOUR, "").replace(SPACES, " ").trim()
+
+	private val REQUIRES = Regex("(?<![\\p{L}\\p{N}_])requires ", RegexOption.IGNORE_CASE)
+
+	fun requiresMask(text: String): BooleanArray? {
+		if (!text.contains("equires", ignoreCase = true)) return null
+		val visible = StringBuilder(); val at = IntArray(text.length); var i = 0
+		while (i < text.length) {
+			if (text[i] == '§' && i + 1 < text.length) { i += 2; continue }
+			at[visible.length] = i; visible.append(text[i]); i++
+		}
+		val hits = REQUIRES.findAll(visible).toList()
+		if (hits.isEmpty()) return null
+		val mask = BooleanArray(text.length)
+		for (h in hits) for (v in h.range) mask[at[v]] = true
+		return mask
+	}
+
+	fun dropRequires(s: String): String {
+		val mask = requiresMask(s) ?: return s
+		return buildString { s.forEachIndexed { i, c -> if (!mask[i]) append(c) } }
+	}
 
 	private val NUMBER = Regex("([+-]?\\d[\\d,]*(?:\\.\\d+)?|[+-]?\\.\\d+)\\s*([kKmMbBtT])?(?![a-zA-Z])")
 

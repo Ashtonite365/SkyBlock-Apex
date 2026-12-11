@@ -39,7 +39,7 @@ object Batch16Sh {
 		val pool = listOf("THUNDER_IN_A_BOTTLE", "STORM_IN_A_BOTTLE", "HURRICANE_IN_A_BOTTLE", "THUNDER_IN_A_BOTTLE_EMPTY", "STORM_IN_A_BOTTLE_EMPTY", "DIRT", "ROD_OF_THE_SEA")
 		List(120) { List(r.nextInt(0, 5)) { pick(r, pool) } }
 	}
-	val deaths = listOf(" ☠ Steve was killed by Zombie.", "☠ You died.", "☠ Ashton_365 fell into the void.", "☠ Steve", "☠  Steve x", "☠ Ste-ve died", "x ☠ Steve died", "☠ You  died")
+	val deaths = listOf(" ☠ Steve was killed by Zombie.", "☠ You died.", "☠ Player_365 fell into the void.", "☠ Steve", "☠  Steve x", "☠ Ste-ve died", "x ☠ Steve died", "☠ You  died")
 	val actionBars = listOf("§c100/100❤     §b+5 SkyBlock XP §7(Fishing)§b (12/100)     §a50❈ Defense", "§b+5 SkyBlock XP §7(Fishing)§b (12/100)", "§b+5 SkyBlock XP (Fishing) (12/100)",
 		"§b+10 SkyBlock XP §e(Some (nested))§b (1/2)", "", "§b+5 SkyBlock XP §7(A)§b (1/2) §b+6 SkyBlock XP §7(B)§b (3/4)")
 }

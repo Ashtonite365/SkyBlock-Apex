@@ -10,6 +10,8 @@ import dev.ashtonite365.apex.features.menus.style.StyleState
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test
 
 class InventoryWidgetStyleTest {
@@ -60,13 +62,19 @@ class InventoryWidgetStyleTest {
 		for (f in r) { assert(f[4] in allowed); assert(f[0] >= 10 && f[2] <= 130 && f[1] >= 20 && f[3] <= 52) }
 	}
 
-	@Test fun skyglassApexButtonAsInBed7e11b() {
+	@Test fun skyglassApexButtonIsRoundedGlass() {
 		for (hv in listOf(false, true)) {
-			val p = StylePalette.of(sky)
-			val c = intArrayOf(if (hv) p.borderHover else p.buttonEdge, if (hv) p.buttonHover else p.buttonFill, p.rimHighlight, p.shadow)
-			val old = ApexInventoryButton.frameRects(5, 7, hv).mapIndexed { i, r -> r.copyOf().also { it[4] = when (i) { in 0..3 -> c[0]; 4 -> c[1]; 5, 6 -> c[2]; else -> c[3] } } }
-			assertEquals(old.map { it.toList() }, ApexInventoryButton.styledFrameRects(5, 7, hv, sky).map { it.toList() })
+			val r = ApexInventoryButton.styledFrameRects(5, 7, hv, sky)
+			assertEquals(ApexInventoryButton.skyglassRects(5, 7, hv).map { it.toList() }, r.map { it.toList() })
+			for (f in r) { assertTrue((f[4] ushr 24) in 1..0xFE, "every colour see-through"); assertTrue(f[0] >= 5 && f[2] <= 25 && f[1] >= 7 && f[3] <= 25) }
+			fun covered(x: Int, y: Int) = r.any { x >= it[0] && x < it[2] && y >= it[1] && y < it[3] }
+			for ((x, y) in listOf(5 to 7, 24 to 7, 5 to 24, 24 to 24)) assertFalse(covered(x, y), "corner ($x,$y) rounded off")
+			assertTrue(covered(15, 7) && covered(5, 15) && covered(15, 15), "edges and body drawn")
 		}
+		assertNotEquals(ApexInventoryButton.skyglassRects(5, 7, false)[0][4], ApexInventoryButton.skyglassRects(5, 7, true)[0][4], "hover brightens")
+
+		val v = StyleState(customMenus = false)
+		assertEquals(ApexInventoryButton.frameRects(5, 7, false).map { it.toList() }, ApexInventoryButton.styledFrameRects(5, 7, false, v).map { it.toList() })
 		val f = ApexInventoryButton.styledFrameRects(5, 7, false, dark).map { it.toList() }
 		assertNotEquals(ApexInventoryButton.styledFrameRects(5, 7, false, sky).map { it.toList() }, f, "Forge uses the Forge frame")
 	}

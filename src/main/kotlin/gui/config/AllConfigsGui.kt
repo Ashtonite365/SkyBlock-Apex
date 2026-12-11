@@ -23,6 +23,13 @@ object AllConfigsGui {
 		val enableWideMC: Boolean by toggle("wide-moulconfig") { false }
 
 		val modules: Unit by button("modules") { setScreenLater(ModulesScreen(Client.screen)) }
+
+		val frameTimeLogger: Boolean by toggle("frame-time-logger") { false }
+
+		override fun onChange(option: dev.ashtonite365.apex.gui.config.ManagedOption<*>) {
+			super.onChange(option)
+			if (option.propertyName == "frame-time-logger") dev.ashtonite365.apex.features.debug.FrameTimeLogger.optionOn = frameTimeLogger
+		}
 	}
 
 	val RETIRED_KEYS: Set<String> = setOf("configconfig.enable-yacl", "configconfig.enable-moulconfig", "configconfig.wide-moulconfig")

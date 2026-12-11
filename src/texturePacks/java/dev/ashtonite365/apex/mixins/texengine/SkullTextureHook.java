@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: player-skin render info (skull blocks, worn heads, skull items) uses the
- * engine's render type when a pack provides a texture for the skin (SPEC §2.11).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

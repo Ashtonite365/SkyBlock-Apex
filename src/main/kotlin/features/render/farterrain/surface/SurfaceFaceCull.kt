@@ -1,16 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, block face culling.
- *
- * Far terrain's pipelines cull back faces on the GPU, so a face whose front points away from the camera is never seen.
- * The mesher therefore sorts every region's quads by the way they face (+X, -X, +Y, -Y, +Z, -Z, and "always" for
- * anything that is not a flat axis-aligned quad: fluids, crosses, rotated parts) into separate vertex ranges of the
- * same buffer, and remembers for each direction the nearest plane any of its quads lies on. Each frame a direction is
- * left out when every one of its quads faces away from the camera: +X when the camera is behind (west of) the
- * westernmost +X face plane, -X when it is east of the easternmost -X plane, and so on. That is conservative: a quad
- * that could face the camera is always drawn (camera inside the region, on a plane, or anywhere in between).
- * Meshing only; the saved chunk data is untouched.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

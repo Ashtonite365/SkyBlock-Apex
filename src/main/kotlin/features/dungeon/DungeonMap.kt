@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex dungeon map HUD. Redraws the map item Hypixel already puts in hotbar slot 9: either the raw
- * pixels or a cleaned room layout (flat rooms, doors, check marks), plus player markers / heads on top.
- * Display only; nothing here reads the world beyond the map item and loaded players.
  */
 package dev.ashtonite365.apex.features.dungeon
 

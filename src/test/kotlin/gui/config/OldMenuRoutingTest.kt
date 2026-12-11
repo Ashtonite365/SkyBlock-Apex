@@ -36,7 +36,7 @@ class OldMenuRoutingTest {
 		assertTrue(src("src/main/kotlin/gui/hud/editor/HudEditors.kt").contains("config.getConfigEditor(parent)"), "HUD editor search")
 		val styled = src("src/main/kotlin/gui/config/styled/StyledSettingsScreen.kt")
 		assertFalse(styled.contains("openClassic"), "no way back into the old menu")
-		assertTrue(styled.contains("o.element.getOptionEditor(o, this)"), "Edit… opens the option's own editor")
+		assertFalse(styled.contains("getOptionEditor"), "no separate option editor screen (inline-1104)")
 	}
 
 	@Test fun oldMenuIsArchivedNotCompiled() {

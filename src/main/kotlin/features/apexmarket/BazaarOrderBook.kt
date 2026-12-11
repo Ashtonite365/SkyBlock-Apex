@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): bazaar order book overlay. Original implementation (order book view idea from
- * feature descriptions only; see CREDITS.md). Display only: while you type a price into the bazaar
- * price sign it shows the current top of the order book, your estimated queue position at that price
- * and an estimated fill time from the weekly moving volume. Nothing is clicked or sent.
- * Data: the existing api.hypixel.net /skyblock/bazaar feed (HypixelStaticData).
  */
 package dev.ashtonite365.apex.features.apexmarket
 

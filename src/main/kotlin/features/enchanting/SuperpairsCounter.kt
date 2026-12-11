@@ -106,7 +106,7 @@ object SuperpairsCounter {
 		val left = state.clicksLeft(maxClicks)?.toString() ?: "?"
 		val parts = listOf("§eRemembered: §f${state.rememberedPairs}", "§aMatched: §f${state.matchedPairs}", "§bClicks left: §f$left")
 		val line = parts.joinToString("  ")
-		val px = acc.x_Apex; val py = acc.y_Apex; val pw = acc.backgroundWidth_Apex
+		val px = acc.apexLeft; val py = acc.apexTop; val pw = acc.apexImageWidth
 		val ctx = event.context
 		when {
 			py >= 12 -> ctx.text(font, line, px + (pw - font.width(line)) / 2, py - 11, -1, true)

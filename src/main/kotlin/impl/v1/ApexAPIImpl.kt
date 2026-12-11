@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Ashtonite365
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package dev.ashtonite365.apex.impl.v1
@@ -12,31 +13,31 @@ import dev.ashtonite365.apex.api.v1.ApexItemWidget
 import dev.ashtonite365.apex.util.Client
 
 object ApexAPIImpl : ApexAPI() {
+
 	@JvmField
-	val INSTANCE: ApexAPI = ApexAPIImpl
+	val INSTANCE: ApexAPI = this
 
-	private val registered = ArrayList<ApexExtension>()
-	private val readOnlyView: List<ApexExtension> = Collections.unmodifiableList(registered)
+	private val loaded = ArrayList<ApexExtension>(2)
+	private val view: List<ApexExtension> = Collections.unmodifiableList(loaded)
 
-	override fun getExtensions(): List<ApexExtension> = readOnlyView
+	override fun getExtensions(): List<ApexExtension> = view
 
 	override fun getHoveredItemWidget(): Optional<ApexItemWidget> {
-		val x = Client.game.mouseHandler.getScaledXPos(Client.window)
-		val y = Client.game.mouseHandler.getScaledYPos(Client.window)
-		val child = Client.screen?.getChildAt(x, y)?.orElse(null)
-		return Optional.ofNullable(child as? ApexItemWidget)
+		val screen = Client.screen ?: return Optional.empty()
+		val mouse = Client.game.mouseHandler
+		val under = screen.getChildAt(mouse.getScaledXPos(Client.window), mouse.getScaledYPos(Client.window)).orElse(null)
+		return if (under is ApexItemWidget) Optional.of(under) else Optional.empty()
 	}
 
 	fun loadExtensions() {
-		val containers = FabricLoader.getInstance().getEntrypointContainers(ApexExtension.ENTRYPOINT_NAME, ApexExtension::class.java)
-		containers.forEach { found ->
+		for (found in FabricLoader.getInstance().getEntrypointContainers(ApexExtension.ENTRYPOINT_NAME, ApexExtension::class.java)) {
 			Apex.logger.info("Loading extension ${found.entrypoint} from ${found.provider.metadata.name}")
 			loadExtension(found.entrypoint)
 		}
-		for (extension in extensions) extension.onLoad()
+		for (i in loaded.indices) loaded[i].onLoad()
 	}
 
 	fun loadExtension(entrypoint: ApexExtension) {
-		registered += entrypoint
+		loaded.add(entrypoint)
 	}
 }

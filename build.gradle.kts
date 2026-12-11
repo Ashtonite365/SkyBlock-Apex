@@ -1,7 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2023 Linnea Gräf <nea@nea.moe>
  * SPDX-FileCopyrightText: 2024 Linnea Gräf <nea@nea.moe>
- *
  * SPDX-License-Identifier: CC0-1.0
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -31,7 +30,7 @@ plugins {
 	alias(libs.plugins.mcAutoTranslations)
 }
 
-version = "2.0.0+mc${libs.versions.minecraft.get()}"
+version = "2.0.1+mc${libs.versions.minecraft.get()}"
 
 base.archivesName.set("SkyBlockApex")
 

@@ -38,7 +38,7 @@ class TimersRewriteTest {
 	}
 
 	@Test
-	fun ashtonsSubsectionsAllExist() {
+	fun jordansSubsectionsAllExist() {
 		val wanted = listOf("fishing", "dungeon", "contest", "event", "mining", "slayer", "rift", "crimson-isle", "cooldowns", "buffs", "items", "farming")
 		assertEquals(wanted, TimerSection.entries.map { it.id }.filter { it != "general" })
 		for (s in TimerSection.entries.filter { it != TimerSection.GENERAL }) {

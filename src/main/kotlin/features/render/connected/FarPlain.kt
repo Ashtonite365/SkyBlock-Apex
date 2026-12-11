@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: by default connected textures are not drawn in Apex Far Terrain. The region mesher meshes every block with its
- * plain, unconnected model: [model] takes our [ConnectedModel] off the top of a block's model, and while [meshing] runs
- * on the far-terrain worker thread, a [ConnectedModel] found deeper (inside another mod's model wrapper, which is kept
- * so its own behaviour stays) emits its original model's quads as they are. No tile choice, no UV remapping and no
- * neighbour reads happen here. With "Connected textures in far terrain" on, [FarConnect] retiles the plain quads
- * afterwards from far terrain's own recorded blocks.
  */
 package dev.ashtonite365.apex.features.render.connected
 

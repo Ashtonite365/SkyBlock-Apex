@@ -1,34 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Creeper Beams puzzle, pure logic (rebuilt from scratch; replaces the old table port
- * CreeperBeams.kt). No Minecraft state is read here, so it is unit-tested on synthetic layouts.
- *
- * The room: Hypixel keeps a creeper still in the middle of the room, standing on a sea lantern. Beam ends sit on
- * the walls, floor and ceiling as sea lanterns; each has one partner, and the straight beam between the two passes
- * through the creeper. A completed beam turns both ends into prismarine. Hypixel can also start a pair with one end
- * already prismarine, so prismarine blocks in the room are beam ends too (the CreeperBeams notes the same).
- *
- * Pairing (see [pair]). The ends are every sea lantern AND prismarine block in the room except the creeper's own
- * column (see [beamEnds]); that set does not change as beams are completed (lantern -> prismarine), so the pairing
- * is stable for the whole puzzle.
- *  0. No vertical beams (fix-dungeon-doors-1018): the sea lantern the creeper stands on is part of the room, not a
- *     beam end, but it was paired with a ceiling block straight above it, which drew a straight-up line through the
- *     creeper in whatever colour slot it got. The creeper's column is dropped from the ends and any pair whose two
- *     ends share an x/z column is rejected ([isVertical]).
- *  1. The beams meet at a focal point on the creeper's vertical centre line; its exact height relative to the
- *     creeper's feet is not trusted (mods disagree: about 0.75 to 2.2 blocks), so [FOCUS_OFFSETS] are all tried.
- *  2. For a focal point f, an edge joins two ends a, b when they lie on opposite sides of f
- *     (dot(a - f, b - f) < 0) and the segment between their block centres passes within [PASS_RADIUS] of f.
- *  3. Matching (each end used at most once): most pairs first, then the smallest summed pass distance (closest
- *     pass wins). Exact bitmask DP up to [EXACT_LIMIT] ends; greedy by pass distance above that.
- *  4. The focal height with the best matching (same order: most pairs, then smallest sum) wins.
- *  Ends with no partner (odd or stray blocks) stay unpaired and are not drawn. Offline check against the public
- * lantern layout (not shipped): 4 or 5 random lit pairs are paired exactly right in about 94% of layouts,
- *  whatever the creeper's feet height; the misses are geometric near-ties.
- *
- * Display (see [Tracker]): a pair is drawn while at least one end is still a sea lantern; once both ends are
- * prismarine it is complete and removed. Colours stay with a pair.
  */
 package dev.ashtonite365.apex.features.dungeon
 

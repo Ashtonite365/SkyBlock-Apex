@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: when the armour layer reads a stack's EQUIPPABLE component to draw a worn piece,
- * the engine's armour look for that SkyBlock item is used instead (SPEC §2.6).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

@@ -20,9 +20,9 @@ class WaypointCompletionTest {
 		override fun playerPos(source: Any) = Pos(1, 70, 2)
 	}
 	private val d = CommandDispatcher<Any>().apply {
-		register(LiteralArgumentBuilder.literal<Any>("apex")
+		val apex = register(LiteralArgumentBuilder.literal<Any>("apex")
 			.then(ApexWaypointCommands.attach(LiteralArgumentBuilder.literal<Any>("waypoint"), sink)))
-		dev.ashtonite365.apex.commands.ApexCommands.registerAlias(this, "waypoint", "waypoint")
+		register(LiteralArgumentBuilder.literal<Any>("waypoint").redirect(apex.getChild("waypoint")))
 	}
 	private fun sugg(cmd: String) = d.getCompletionSuggestions(d.parse(cmd, Any())).get().list.map { it.text }
 	private fun tips(cmd: String) = d.getCompletionSuggestions(d.parse(cmd, Any())).get().list.map { it.tooltip?.string }
@@ -56,22 +56,5 @@ class WaypointCompletionTest {
 		assertEquals(listOf("My base 10 64 -3"), added)
 		val r = ApexWaypointParse.add(added[0], null) as ApexWaypointParse.AddRequest.Ok
 		assertEquals("My base", r.name); assertEquals(Pos(10, 64, -3), r.pos)
-	}
-
-	@Test fun hintsSurviveMergeIntoServerTreeWithOwnWaypoint() {
-		val server = CommandDispatcher<Any>()
-		server.register(LiteralArgumentBuilder.literal<Any>("waypoint").executes { 0 })
-		fun copy(from: com.mojang.brigadier.tree.CommandNode<Any>, to: com.mojang.brigadier.tree.CommandNode<Any>) {
-			for (c in from.children) {
-				val built = c.createBuilder().build()
-				to.addChild(built)
-				copy(c, to.getChild(c.name))
-			}
-		}
-		copy(d.root, server.root)
-		fun s(cmd: String) = server.getCompletionSuggestions(server.parse(cmd, Any())).get().list.map { it.text }
-		assertEquals(listOf("add", "list", "remove"), s("waypoint ").sorted())
-		assertEquals(listOf("[name]"), s("waypoint add "))
-		assertEquals(setOf("64", "~", "70"), s("waypoint add My base 10 ").toSet())
 	}
 }

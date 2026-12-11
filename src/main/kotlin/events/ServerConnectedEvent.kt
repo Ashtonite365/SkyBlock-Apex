@@ -8,7 +8,7 @@ import net.minecraft.network.Connection
 
 data class ServerConnectedEvent(val connection: Connection) : ApexEvent() {
 	companion object Companion : ApexEventBus<ServerConnectedEvent>() {
-		init  {
+		init   {
 			val onInit = ClientPlayConnectionEvents.Init { listener: ClientPacketListener, _: Minecraft ->
 				publishSync(ServerConnectedEvent(listener.connection))
 			}

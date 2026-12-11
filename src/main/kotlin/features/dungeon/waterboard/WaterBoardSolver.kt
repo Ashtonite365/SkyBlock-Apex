@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Water Board solver (in game part). Written from scratch. Visual only: it highlights the next
- * lever, draws a guide line to it, numbers the lever flips, shows "Water ON" / "Water OFF" on the water lever and
- * previews where the water will go. It never clicks or sends packets. No timers: every instruction follows from the
- * blocks currently in the world (levers, gate blocks, water, wool).
- *
- * Pure parts: WaterBoardModel (board), WaterGrid (0/1/2 + gate letters grid, water flow, crosshair preview),
- * WaterBoardPlanner (plan + guide),
- * WaterBoardReader (finding / reading the board through a BlockView).
  */
 package dev.ashtonite365.apex.features.dungeon.waterboard
 

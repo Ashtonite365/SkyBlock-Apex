@@ -16,9 +16,9 @@ class NoRunnableTest {
 
 	@Test fun editorChecksBeforeReporting() {
 		val project = File(System.getProperty("apex.projectDir") ?: error("apex.projectDir not set"))
-		val file = project.resolve("archive/old-firmament-menu/compat-moulconfig/java/MCConfigEditorIntegration.kt")
-		org.junit.jupiter.api.Assumptions.assumeTrue(file.isFile, "archive not in this source tree")
-		val src = file.readText()
+		val archived = project.resolve("archive/old-firmament-menu/compat-moulconfig/java/MCConfigEditorIntegration.kt")
+		org.junit.jupiter.api.Assumptions.assumeTrue(archived.isFile, "the archived old menu is not part of the public source")
+		val src = archived.readText()
 		val body = src.substringAfter("override fun executeRunnable(").substringBefore("override fun")
 		assertTrue(body.indexOf("isNoRunnable(runnableId)) return") in 0 until body.indexOf("reportFault"), body)
 	}

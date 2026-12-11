@@ -1,19 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, the surface data model (pure Kotlin, unit-tested).
- *
- * One [SurfaceChunk] per 16x16 chunk. For each of its 256 columns it keeps every block with a face toward open air,
- * at any depth (the top, cliff sides, bridges and the ground under them, towers under overhangs, the floor of a
- * roofed area open on one side), with hidden spans between them. Sealed caves and the underground never reach the
- * mesher. Air above the top is implicit; positions below the stored run count as hidden solid ground, with two
- * exceptions that let undersides over open air be drawn:
- *
- * * a run may end in one air marker (palette index 0) when the block above it has open air directly beneath
- *   (an overhang ceiling, the bottom of a thin floating island);
- * * a column may carry one "underside" entry ([underY] / [underState]): the lowest block of a solid mass whose
- *   bottom is below the stored run and has open air (the void) under it, e.g. the interior bottom of a floating
- *   island. Positions between the run and that block stay hidden; positions below it are air.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
+# Derives Apex storage overlay sprites from Core' storage_gui_N.png
+# textures (NotEnoughUpdates, LGPL-3.0, https://github.com/NotEnoughUpdates/NotEnoughUpdates).
+# Usage: python3 tools/gen_core_storage_styles.py <core storage_gui dir>
 import json, os, sys
 from PIL import Image
 
@@ -28,10 +31,16 @@ def save(style, name, img, meta=None):
 for i in range(4):
 	im = Image.open(os.path.join(src, f"storage_gui_{i}.png")).convert("RGBA")
 	style = f"core_{i}"
+	# The big top panel of CORE's texture has junctions with the lower panels along its bottom edge,
+	# so the bottom border is taken from the lower right panel and the bottom left corner is the
+	# transposed top right corner (CORE's bevels are diagonally symmetric).
 	panel = im.crop((0, 0, 540, 114))
 	panel.paste(im.crop((400, 194, 401, 200)).resize((528, 6), Image.NEAREST), (6, 108))
 	panel.paste(im.crop((512, 194, 518, 200)), (534, 108))
 	panel.paste(im.crop((534, 0, 540, 6)).transpose(Image.TRANSPOSE), (0, 108))
+	# CORE draws its own scroll bar track into the top panel (x 519..532). Our sprites are nine-sliced and the
+	# centre is tiled, so that track showed up as extra scroll bars across the overview: paint it over with the
+	# panel background (the column just left of it). The real scroll bar is the separate scroll_bar_* sprites.
 	panel.paste(panel.crop((518, 6, 519, 108)).resize((15, 102), Image.NEAREST), (519, 6))
 	slot = im.crop((0, 265, 18, 283))
 	save(style, "upper_background", nine(panel, 176, 222, 6), {"type": "nine_slice", "width": 176, "height": 222, "border": 6})

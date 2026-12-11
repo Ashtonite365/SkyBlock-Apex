@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): Pickobulus area helper and risky mining highlights (corpse and ladder
- * locators, ghost visibility, dropped items through walls). Inspired by, and feature
- * descriptions only. Original implementation, no code copied.
  */
 package dev.ashtonite365.apex.features.mining
 

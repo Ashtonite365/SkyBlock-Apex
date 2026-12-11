@@ -1,26 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: pure logic for the Nearest Locked Door highlight and the key-holder path (part of Key Highlight).
- * Written from scratch. Ideas from other dungeon mods (CREDITS.md): door positions (wither door = coal block, blood
- * door = red terracotta, rooms on a 32-block grid from -200,-200), dungeon map door slots between room cells and the
- * key/door chat lines. Ideas only, no code copied.
- *
- * fix-dungeon-doors-1018:
- *  - Door order: only the NEXT door is a target, i.e. a locked door that is exposed (one side is a room the player
- *    can walk to through open slots: normal doorways, merged-room gaps, opened doors). Never "the closest locked
- *    door anywhere" (that lit the blood door from the far side of the map). No exposed door = nothing.
- *  - Void gaps: the 1-block gap between two rooms that are NOT connected is empty air all the way down.
- *
- * fix-keypath-1018: a gap slot is connected (OPEN) whenever its centre column holds ANY block in y [COLUMN_Y]
- * (the standard dungeon-map scan rule: a column that is not all air is a doorway, the entrance gate or a merged-room
- * separator; only a void gap is not). The old rule ("air at y 69..71 AND a floor at y 68") marked merged-room
- * separators with anything in the middle of the room (pillar, ledge, pit) and the entrance gate (infested block at
- * y 69) as WALL, which cut the player's own room off from the map: no exposed door, so no box and no key path.
- *  - Opened doors are latched ([scan] `opened`): once a door was seen opening (chat line or its falling-block
- *    animation) it is never a target again, even while animation blocks are still in the slot.
- *  - The key path itself is walked by the shared block A* (BlockPathPlanner); this file only gives it the rooms on
- *    the route ([routeBox]) so the snapshot stays small.
  */
 package dev.ashtonite365.apex.features.kit.dungeon
 

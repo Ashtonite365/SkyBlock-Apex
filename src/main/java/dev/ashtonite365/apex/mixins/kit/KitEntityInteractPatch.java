@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: cancellable entity interaction for the kit features. Original implementation.
  */
 package dev.ashtonite365.apex.mixins.kit;
 

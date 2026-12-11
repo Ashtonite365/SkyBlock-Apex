@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Water Board puzzle, board model. Written from scratch for SkyBlock Apex from the vanilla
- * water rules and the room as seen in game; no code or data from any other mod. Pure (no Minecraft classes).
- *
- * The board is the wall behind the room's stained-glass floor: one block deep channels (the "channel layer") with
- * stone walls, coloured toggle blocks and a water inlet at the top. Water inside a one block deep channel can only move
- * down and sideways in the plane of the wall, so the board is modelled as a 2D grid: u = column (0 = leftmost as seen
- * from the room), v = row (0 = bottom).
  */
 package dev.ashtonite365.apex.features.dungeon.waterboard
 

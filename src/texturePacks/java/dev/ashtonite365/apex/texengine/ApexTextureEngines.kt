@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: the texture engine every hook calls. There is one engine (Apex's own); the adapter stays so hooks and
- * tests depend on the [TextureEngine] interfaces only.
  */
 package dev.ashtonite365.apex.texengine
 

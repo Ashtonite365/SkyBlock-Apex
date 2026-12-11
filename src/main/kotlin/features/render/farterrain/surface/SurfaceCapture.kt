@@ -1,11 +1,8 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, reading loaded client chunks into [SurfaceChunk]s (main thread only).
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 
-import java.util.IdentityHashMap
 import java.util.concurrent.ConcurrentHashMap
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.commands.arguments.blocks.BlockStateParser
@@ -18,6 +15,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.chunk.EmptyLevelChunk
 import net.minecraft.world.level.chunk.LevelChunk
+import net.minecraft.world.level.chunk.LevelChunkSection
 import net.minecraft.world.level.chunk.status.ChunkStatus
 
 object SurfaceStates {
@@ -71,7 +69,8 @@ object SurfaceDirections {
 }
 
 object SurfaceCapture {
-	private val biomeNames = IdentityHashMap<Biome, String>()
+
+	private val biomeNames: MutableMap<Biome, String> = java.util.Collections.synchronizedMap(java.util.IdentityHashMap())
 
 	private fun biomeName(h: Holder<Biome>): String =
 		biomeNames.getOrPut(h.value()) { h.unwrapKey().map { it.identifier().toString() }.orElse("minecraft:plains") }
@@ -79,19 +78,41 @@ object SurfaceCapture {
 	fun loadedChunk(level: ClientLevel, cx: Int, cz: Int): LevelChunk? =
 		(level.chunkSource.getChunk(cx, cz, ChunkStatus.FULL, false) as? LevelChunk)?.takeUnless { it is EmptyLevelChunk }
 
-	private class Reader(val level: ClientLevel, val cx: Int, val cz: Int, center: LevelChunk) : ColumnReader {
-		private val chunks = arrayOfNulls<LevelChunk>(9)
+	class Snapshot internal constructor(
+		val cx: Int, val cz: Int,
+		internal val minY: Int,
+		internal val minSectionY: Int,
+
+		internal val sections: Array<Array<LevelChunkSection?>?>,
+	)
+
+	fun snapshot(level: ClientLevel, chunk: LevelChunk): Snapshot {
+		val cx = chunk.pos.x(); val cz = chunk.pos.z()
+		val out = arrayOfNulls<Array<LevelChunkSection?>>(9)
+		for (dz in -1..1) for (dx in -1..1) {
+			val centre = dx == 0 && dz == 0
+			val c = if (centre) chunk else loadedChunk(level, cx + dx, cz + dz)
+			if (c == null) continue
+			val secs = c.sections
+			out[(dx + 1) + (dz + 1) * 3] = Array(secs.size) { i ->
+				val sec = secs[i]
+				if (sec == null || (!centre && sec.hasOnlyAir())) null else sec.copy()
+			}
+		}
+		return Snapshot(cx, cz, level.minY, level.minSectionY, out)
+	}
+
+	private class Reader(val snap: Snapshot) : ColumnReader {
+		private val chunks = snap.sections
 		private val maxYs = IntArray(9)
-		override val minY: Int = level.minY
+		override val minY: Int = snap.minY
 
 		init {
-			for (dz in -1..1) for (dx in -1..1) {
-				val c = if (dx == 0 && dz == 0) center else loadedChunk(level, cx + dx, cz + dz)
-				val i = (dx + 1) + (dz + 1) * 3
-				chunks[i] = c
+			for (i in 0 until 9) {
+				val c = chunks[i]
 				maxYs[i] = if (c == null) minY - 1 else {
 					var top = minY - 1
-					for ((si, sec) in c.sections.withIndex()) if (sec != null && !sec.hasOnlyAir()) top = (level.getSectionYFromSectionIndex(si) shl 4) + 15
+					for ((si, sec) in c.withIndex()) if (sec != null && !sec.hasOnlyAir()) top = ((si + snap.minSectionY) shl 4) + 15
 					top
 				}
 			}
@@ -104,23 +125,23 @@ object SurfaceCapture {
 
 		override fun state(lx: Int, y: Int, lz: Int): String {
 			val c = chunks[idx(lx, lz)] ?: return SurfaceChunk.AIR
-			val si = level.getSectionIndex(y)
-			if (si < 0 || si >= c.sections.size) return SurfaceChunk.AIR
-			val sec = c.sections[si] ?: return SurfaceChunk.AIR
+			val si = (y shr 4) - snap.minSectionY
+			if (si < 0 || si >= c.size) return SurfaceChunk.AIR
+			val sec = c[si] ?: return SurfaceChunk.AIR
 			if (sec.hasOnlyAir()) return SurfaceChunk.AIR
 			return SurfaceStates.name(sec.getBlockState(lx and 15, y and 15, lz and 15))
 		}
 
 		override fun biome(lx: Int, y: Int, lz: Int): String {
 			val c = chunks[idx(lx, lz)] ?: return "minecraft:plains"
-			val si = level.getSectionIndex(y).coerceIn(0, c.sections.size - 1)
-			val sec = c.sections[si] ?: return "minecraft:plains"
+			val si = ((y shr 4) - snap.minSectionY).coerceIn(0, c.size - 1)
+			val sec = c[si] ?: return "minecraft:plains"
 			return biomeName(sec.getNoiseBiome((lx and 15) shr 2, (y and 15) shr 2, (lz and 15) shr 2))
 		}
 	}
 
-	fun capture(level: ClientLevel, chunk: LevelChunk, now: Long): SurfaceChunk {
-		val pos = chunk.pos
-		return SurfaceExtractor.extract(pos.x(), pos.z(), Reader(level, pos.x(), pos.z(), chunk), SurfaceStates.classifier, now)
-	}
+	fun extract(snap: Snapshot, now: Long): SurfaceChunk =
+		SurfaceExtractor.extract(snap.cx, snap.cz, Reader(snap), SurfaceStates.classifier, now)
+
+	fun capture(level: ClientLevel, chunk: LevelChunk, now: Long): SurfaceChunk = extract(snapshot(level, chunk), now)
 }

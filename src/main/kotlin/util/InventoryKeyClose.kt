@@ -104,9 +104,12 @@ object InventoryKeyClose {
 		return moulComponentTyping(ctx.focusedElement)
 	}
 
+	fun isSignEditor(screen: Screen): Boolean = screen is net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen
+
 	fun textInputFocused(screen: Screen): Boolean {
 		val gui = (screen as? HasCustomGui)?.getCustomGui_Apex()
 		return (screen is TextInputFocus && screen.textInputFocused)
+			|| isSignEditor(screen)
 			|| (gui?.textInputFocused == true)
 			|| widgetTextFocused(screen.focused)
 			|| moulConfigFocused(screen)

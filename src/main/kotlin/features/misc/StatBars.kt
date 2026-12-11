@@ -74,6 +74,11 @@ object StatBars {
 		val showNumbers by toggle("show-numbers") { true }
 		val absorptionTint by toggle("absorption-tint") { true }
 		val regenAnimation by toggle("regen-animation") { true }
+
+		val predictBars by toggle("predict-bars") { true }
+		val predictLog by toggle("predict-log") { true }
+
+		val runOneStepBehind by toggle("run-one-step-behind") { true }
 		val healthStyle by choice("health-style") { BarStyleChoice.CLASSIC }
 		val healthColour by choice("health-colour") { BarColour.DEFAULT }
 		val manaStyle by choice("mana-style") { BarStyleChoice.CLASSIC }
@@ -157,11 +162,19 @@ object StatBars {
 	fun stripSegments(legacy: String, parsed: ActionBarStats.Parsed = ActionBarStats.parse(legacy), flags: StripFlags = stripFlags()): String =
 		ActionBarStats.strip(legacy, parsed, health = flags.health, mana = flags.mana, defence = flags.defence, vitality = flags.vitality)
 
+	private var lastActionBarText: String? = null
+	private val actionBarParse = dev.ashtonite365.apex.util.perf.SameInputCache<String, ActionBarStats.Parsed> { ActionBarStats.parse(it) }
+	private data class StripKey(val legacy: String, val flags: StripFlags)
+	private val actionBarStrip = dev.ashtonite365.apex.util.perf.SameInputCache<StripKey, String> { k -> stripSegments(k.legacy, actionBarParse[k.legacy], k.flags) }
+
 	@Subscribe
 	fun onActionBar(event: ActionBarEvent) {
 		val legacy = event.text.getLegacyFormatString()
-		val parsed = ActionBarStats.parse(legacy)
-		vitDebugActionBar(legacy, parsed)
+
+		val repeat = legacy == lastActionBarText
+		lastActionBarText = legacy
+		val parsed = actionBarParse[legacy]
+		if (!repeat) vitDebugActionBar(legacy, parsed)
 		if (!TConfig.enabled) return
 		if (parsed.health != null) {
 			val prev = lastHealth
@@ -171,6 +184,7 @@ object StatBars {
 		}
 		if (parsed.mana != null) { stats.mana = parsed.mana; stats.maxMana = parsed.maxMana }
 		if (parsed.defence != null) stats.defence = parsed.defence
+		BarPredictor.onActionBar(parsed.health, parsed.maxHealth, parsed.mana, parsed.maxMana)
 		if (parsed.vitality != null) {
 
 			CombatStatsVitality.changeLog(stats.vitality, stats.maxVitality, parsed.vitality, parsed.maxVitality)?.let { dev.ashtonite365.apex.Apex.logger.info(it) }
@@ -180,7 +194,7 @@ object StatBars {
 		if (!parsed.any) return
 		lastUpdate = TimeMark.now()
 		if (!SkyBlockSession.inSkyBlock && fakeActionBar == null) return
-		val stripped = stripSegments(legacy, parsed)
+		val stripped = actionBarStrip[StripKey(legacy, stripFlags())]
 		if (stripped == legacy) return
 		if (!ActionBarStats.hasVisibleText(stripped)) event.cancel()
 		else event.text = Component.literal(stripped)
@@ -308,7 +322,7 @@ object StatBars {
 	private fun colourOf(e: Element, default: Int) = e.colour!!.value.resolve(default)
 
 	private fun drawAll(ctx: GuiGraphicsExtractor, preview: Boolean) {
-		val s = if (preview && stats.health == null) Stats(1234, 1500, 800, 900, 250) else stats
+		val s = if (preview && stats.health == null) Stats(1234, 1500, 800, 900, 250) else if (preview) stats else BarPredictor.shown(stats)
 		val (eHealth, eMana, eXp, eDef) = elements
 		val eVit = elements[4]
 		val hp = s.health; val maxHp = s.maxHealth

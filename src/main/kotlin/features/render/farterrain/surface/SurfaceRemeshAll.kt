@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, one-time re-mesh of every region when a setting its meshes depend on changes
- * ("Connected textures in far terrain"). Regions are handed to the mesh worker a few at a time, nearest first, and only
- * while the worker's mesh queue is short, so a toggle never re-meshes everything in one frame and never floods the
- * worker. The old meshes stay drawn until their replacements arrive.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

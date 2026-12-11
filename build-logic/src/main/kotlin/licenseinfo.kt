@@ -7,7 +7,7 @@ import moe.nea.licenseextractificator.LicenseExtension
 fun LicenseExtension.addExtraLicenseMatchers() {
     solo {
         name = "SkyBlock Apex"
-        description = "A Hypixel SkyBlock mod. SkyBlock Apex is a modified version of Firmament, modified by Ashton (Ashtonite365), 2026"
+        description = "A Hypixel SkyBlock mod. SkyBlock Apex is a modified version of Firmament, modified by Ashtonite365, 2026"
         developer("Ashtonite365") {
             webPresence = "https://github.com/Ashtonite365/SkyBlock-Apex"
         }

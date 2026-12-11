@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, reused mesh staging memory.
- *
- * A region mesh is written on the worker into native vertex builders and copied to the GPU on the render thread.
- * Instead of allocating fresh native blocks for every mesh and freeing them after the upload, the builders of an
- * uploaded mesh go back to a small pool the worker takes them from again (kept at their grown size, so a re-mesh
- * never re-grows). [SurfacePool] is the pure, thread-safe pool; [SurfaceStaging] binds it to the game's builder.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

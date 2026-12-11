@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: draws Apex Far Terrain inside vanilla's main render pass (features/render/farterrain/surface).
- * Optional (require = 0): if another renderer replaces this code path, SurfaceRenderer.endFrame draws in its own pass.
  */
 package dev.ashtonite365.apex.mixins.surfacelod;
 

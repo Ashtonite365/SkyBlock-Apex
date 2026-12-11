@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: equipment assets the engine made from pack `layers` are served by the engine;
- * every other asset id goes to vanilla.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

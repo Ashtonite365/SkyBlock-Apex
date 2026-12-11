@@ -19,7 +19,7 @@ def sources():
     small = b"hello zstd"
     mixed = bytes(r.getrandbits(3) * 37 & 255 for _ in range(20000)) + text[:30000] + rnd[:3000]
     a = bytes(r.getrandbits(8) for _ in range(65536)); block = bytes(r.getrandbits(8) for _ in range(1024))
-    far = a + block * 9216 + a
+    far = a + block * 9216 + a   # the second copy of a is 9 MiB back: needs a 16 MiB window
     return {"empty": b"", "small": small, "random": rnd, "text": text, "rle": rle, "mixed": mixed, "far": far}
 
 def main():
@@ -36,11 +36,14 @@ def main():
                     if lvl not in (3, 19) and (ck, cs) != (1, 1): continue
                     c = zs.ZstdCompressor(level=lvl, write_checksum=bool(ck), write_content_size=bool(cs))
                     put(f"{n}.L{lvl}.ck{ck}.cs{cs}", c.compress(src[n]) if cs else b"".join(_stream(c, src[n])))
+    # long window (frame says 16 MiB)
     p = zs.ZstdCompressionParameters.from_level(19, window_log=24, enable_ldm=True, write_checksum=True)
     put("far.W24", zs.ZstdCompressor(compression_params=p).compress(src["far"]))
+    # several frames plus skippable frames in between
     c = zs.ZstdCompressor(level=5, write_checksum=True)
     skip = (0x184D2A53).to_bytes(4, "little") + (7).to_bytes(4, "little") + b"skipped"
     put("text.multi", c.compress(src["text"][:80000]) + skip + c.compress(src["text"][80000:]))
+    # a dictionary-free frame with a tiny block size (many blocks, repeat tables)
     p = zs.ZstdCompressionParameters.from_level(9, window_log=10, write_checksum=True)
     put("mixed.W10", zs.ZstdCompressor(compression_params=p).compress(src["mixed"]))
 

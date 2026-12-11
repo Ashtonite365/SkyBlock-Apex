@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Fetchur and Puzzler helpers, HOTM level-as-amount, Crystal Hollows death waypoint, Glacite gemstone
- * collector waypoints (locations from the item repo, constants/glacite_tunnel_waypoints.json). Waypoints use the
- * shared style.
  */
 package dev.ashtonite365.apex.features.mining
 

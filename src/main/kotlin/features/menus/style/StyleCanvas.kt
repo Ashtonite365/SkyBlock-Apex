@@ -11,6 +11,8 @@ interface StyleCanvas {
 
 	fun frost(x: Int, y: Int, w: Int, h: Int, r: Int, alpha: Double = 1.0) {}
 
+	fun sprite(id: String, x: Int, y: Int, w: Int, h: Int) {}
+
 	fun layer() {}
 }
 
@@ -22,6 +24,7 @@ class RecordingCanvas(private val widthOf: (String) -> Int = { it.length * 6 }) 
 	override fun itemHint(x: Int, y: Int, size: Int, label: String) { ops += "I $x $y $size $label" }
 	override fun frost(x: Int, y: Int, w: Int, h: Int, r: Int, alpha: Double) { ops += "B $x $y $w $h $r" }
 	override fun layer() { ops += "L" }
+	override fun sprite(id: String, x: Int, y: Int, w: Int, h: Int) { ops += "S $x $y $w $h $id" }
 }
 
 object Shapes {

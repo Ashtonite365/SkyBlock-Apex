@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: with a layout background, a click counts as outside the container only when it
- * is outside that background (SPEC §2.8).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

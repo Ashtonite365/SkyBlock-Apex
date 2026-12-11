@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: the item model id packs use for a SkyBlock item (SPEC §2.1).
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: "classic item looks" data model and pure resolution logic. Original implementation.
- * The data file (assets/apex/old_look/old_look.json) is MIT-licensed item data and its state rules carry a
- * BSD-3-Clause notice; both licence files ship next to it. Sources are listed in the Credits menu.
  */
 package dev.ashtonite365.apex.features.misc.oldlook
 

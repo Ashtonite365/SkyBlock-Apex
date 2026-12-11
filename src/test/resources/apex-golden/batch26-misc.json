@@ -26,11 +26,11 @@
       "out": "null"
     },
     {
-      "in": "parse|5|[ Higher Or Lower: [✖], Creeper Beams: [✔] (Ashton), ,   Two Spaces: [✔]]",
+      "in": "parse|5|[ Higher Or Lower: [✖], Creeper Beams: [✔] (Jordan), ,   Two Spaces: [✔]]",
       "out": "null"
     },
     {
-      "in": "parse|6|[Creeper Beams: [✔] (Ashton), Teleport Maze: [✦] ,  Higher Or Lower: [✖], , Puzzles: (0), Puzzles: (0), Deaths: 3, Puzzles: (3)]",
+      "in": "parse|6|[Creeper Beams: [✔] (Jordan), Teleport Maze: [✦] ,  Higher Or Lower: [✖], , Puzzles: (0), Puzzles: (0), Deaths: 3, Puzzles: (3)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -42,11 +42,11 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|7|[Boulder: [?],  Three Weirdos: [✖] (Bob), Quiz: [✔] (Ashton) extra,   Two Spaces: [✔], Boulder: [?]]",
+      "in": "parse|7|[Boulder: [?],  Three Weirdos: [✖] (Bob), Quiz: [✔] (Jordan) extra,   Two Spaces: [✔], Boulder: [?]]",
       "out": "null"
     },
     {
-      "in": "parse|8|[Bomb Defuse: [✔] (Ash_ton),   Two Spaces: [✔], Puzzles: (0), Puzzles: (3), Bomb Defuse: [✔] (Ash_ton), Creeper Beams: [✔] (Ashton)]",
+      "in": "parse|8|[Bomb Defuse: [✔] (Jor_dan),   Two Spaces: [✔], Puzzles: (0), Puzzles: (3), Bomb Defuse: [✔] (Jor_dan), Creeper Beams: [✔] (Jordan)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -62,7 +62,7 @@
       "out": "null"
     },
     {
-      "in": "parse|10|[Creeper Beams: [✔] (Ashton),  Higher Or Lower: [✖], puzzles: (1),  Higher Or Lower: [✖], Puzzles: (3), Quiz: [✔] (Ashton) extra, Puzzles: (1)]",
+      "in": "parse|10|[Creeper Beams: [✔] (Jordan),  Higher Or Lower: [✖], puzzles: (1),  Higher Or Lower: [✖], Puzzles: (3), Quiz: [✔] (Jordan) extra, Puzzles: (1)]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -86,7 +86,7 @@
       "out": "[§5Puzzles §8(§33§8)]"
     },
     {
-      "in": "parse|12|[Creeper Beams: [✔] (Ashton), Deaths: 3, Name-Dash: [✔],  Higher Or Lower: [✖]]",
+      "in": "parse|12|[Creeper Beams: [✔] (Jordan), Deaths: 3, Name-Dash: [✔],  Higher Or Lower: [✖]]",
       "out": "null"
     },
     {
@@ -102,7 +102,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|14|[ Three Weirdos: [✖] (Bob), Quiz: [✔] (Ashton) extra]",
+      "in": "parse|14|[ Three Weirdos: [✖] (Bob), Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
@@ -146,11 +146,11 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|19|[Ice Fill: [✔]  , , Creeper Beams: [✔] (Ashton), Deaths: 3,  Three Weirdos: [✖] (Bob), puzzles: (1)]",
+      "in": "parse|19|[Ice Fill: [✔]  , , Creeper Beams: [✔] (Jordan), Deaths: 3,  Three Weirdos: [✖] (Bob), puzzles: (1)]",
       "out": "null"
     },
     {
-      "in": "parse|20|[Water Board: [✔](x), Puzzles: (1), Deaths: 3, Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|20|[Water Board: [✔](x), Puzzles: (1), Deaths: 3, Bomb Defuse: [✔] (Jor_dan)]",
       "out": "State(count=1, entries=[])"
     },
     {
@@ -162,11 +162,11 @@
       "out": "[§5Puzzles §8(§31§8)]"
     },
     {
-      "in": "parse|21|[Name-Dash: [✔], Quiz: [✔] (Ashton) extra]",
+      "in": "parse|21|[Name-Dash: [✔], Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
-      "in": "parse|22|[Creeper Beams: [✔] (Ashton), Deaths: 3, , Water Board: [✔](x),   Two Spaces: [✔], Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|22|[Creeper Beams: [✔] (Jordan), Deaths: 3, , Water Board: [✔](x),   Two Spaces: [✔], Bomb Defuse: [✔] (Jor_dan)]",
       "out": "null"
     },
     {
@@ -198,7 +198,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|26|[Bomb Defuse: [✔] (Ash_ton),  Puzzles: (2) ]",
+      "in": "parse|26|[Bomb Defuse: [✔] (Jor_dan),  Puzzles: (2) ]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -226,12 +226,12 @@
       "out": "null"
     },
     {
-      "in": "parse|31|[  Two Spaces: [✔],  Puzzles: (2) , Puzzles:(1), Bomb Defuse: [✔] (Ash_ton)]",
-      "out": "State(count=2, entries=[Entry(name=Bomb Defuse, status=DONE, player=Ash_ton)])"
+      "in": "parse|31|[  Two Spaces: [✔],  Puzzles: (2) , Puzzles:(1), Bomb Defuse: [✔] (Jor_dan)]",
+      "out": "State(count=2, entries=[Entry(name=Bomb Defuse, status=DONE, player=Jor_dan)])"
     },
     {
       "in": "render|31|t",
-      "out": "[§5Puzzles §8(§32§8), §eBomb Defuse§8: [§a✔§8] §7(§6Ash_ton§7)]"
+      "out": "[§5Puzzles §8(§32§8), §eBomb Defuse§8: [§a✔§8] §7(§6Jor_dan§7)]"
     },
     {
       "in": "render|31|f",
@@ -250,7 +250,7 @@
       "out": "[§5Puzzles §8(§31§8), §eTeleport Maze§8: [§6✦§8]]"
     },
     {
-      "in": "parse|33|[Puzzles: (99999999999), Tic Tac Toe: [✦], Creeper Beams: [✔] (Ashton), Boulder: [?], Puzzles: (1), Name-Dash: [✔],   Two Spaces: [✔], Puzzles: (3)]",
+      "in": "parse|33|[Puzzles: (99999999999), Tic Tac Toe: [✦], Creeper Beams: [✔] (Jordan), Boulder: [?], Puzzles: (1), Name-Dash: [✔],   Two Spaces: [✔], Puzzles: (3)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -282,7 +282,7 @@
       "out": "null"
     },
     {
-      "in": "parse|37|[Name-Dash: [✔], ???: [✦], Creeper Beams: [✔] (Ashton), Puzzles: (3), Ice Fill: [✔]  , Puzzles: (99999999999)]",
+      "in": "parse|37|[Name-Dash: [✔], ???: [✦], Creeper Beams: [✔] (Jordan), Puzzles: (3), Ice Fill: [✔]  , Puzzles: (99999999999)]",
       "out": "State(count=3, entries=[Entry(name=Ice Fill, status=DONE, player=null)])"
     },
     {
@@ -306,12 +306,12 @@
       "out": "[§5Puzzles §8(§33§8), §eWater Board§8: [§a✔§8], §eWater Board§8: [§a✔§8], §eTic Tac Toe§8: [§6✦§8]]"
     },
     {
-      "in": "parse|39|[Bomb Defuse: [✔] (Ash_ton), Water Board: [✔](x),   Two Spaces: [✔], Puzzles:(1), Boulder: [?], Puzzles: (1), Creeper Beams: [✔] (Ashton)]",
-      "out": "State(count=1, entries=[Entry(name=Creeper Beams, status=DONE, player=Ashton)])"
+      "in": "parse|39|[Bomb Defuse: [✔] (Jor_dan), Water Board: [✔](x),   Two Spaces: [✔], Puzzles:(1), Boulder: [?], Puzzles: (1), Creeper Beams: [✔] (Jordan)]",
+      "out": "State(count=1, entries=[Entry(name=Creeper Beams, status=DONE, player=Jordan)])"
     },
     {
       "in": "render|39|t",
-      "out": "[§5Puzzles §8(§31§8), §eCreeper Beams§8: [§a✔§8] §7(§6Ashton§7)]"
+      "out": "[§5Puzzles §8(§31§8), §eCreeper Beams§8: [§a✔§8] §7(§6Jordan§7)]"
     },
     {
       "in": "render|39|f",
@@ -326,7 +326,7 @@
       "out": "null"
     },
     {
-      "in": "parse|42|[  Two Spaces: [✔], Water Board: [✔](x), Water Board: [✔](x), Ice Fill: [✔]  ,   Two Spaces: [✔], Creeper Beams: [✔] (Ashton), Quiz: [✔] (Ashton) extra, puzzles: (1)]",
+      "in": "parse|42|[  Two Spaces: [✔], Water Board: [✔](x), Water Board: [✔](x), Ice Fill: [✔]  ,   Two Spaces: [✔], Creeper Beams: [✔] (Jordan), Quiz: [✔] (Jordan) extra, puzzles: (1)]",
       "out": "null"
     },
     {
@@ -342,7 +342,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|44|[puzzles: (1), Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|44|[puzzles: (1), Bomb Defuse: [✔] (Jor_dan)]",
       "out": "null"
     },
     {
@@ -382,7 +382,7 @@
       "out": "[§5Puzzles §8(§31§8)]"
     },
     {
-      "in": "parse|50|[Puzzles: (99999999999), Teleport Maze: [✦] , Quiz: [✔] (Ashton) extra, Name-Dash: [✔]]",
+      "in": "parse|50|[Puzzles: (99999999999), Teleport Maze: [✦] , Quiz: [✔] (Jordan) extra, Name-Dash: [✔]]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -390,15 +390,15 @@
       "out": "null"
     },
     {
-      "in": "parse|52|[Quiz: [✔] (Ashton) extra, Boulder: [?],  Three Weirdos: [✖] (Bob), Creeper Beams: [✔] (Ashton)]",
+      "in": "parse|52|[Quiz: [✔] (Jordan) extra, Boulder: [?],  Three Weirdos: [✖] (Bob), Creeper Beams: [✔] (Jordan)]",
       "out": "null"
     },
     {
-      "in": "parse|53|[Bomb Defuse: [✔] (Ash_ton), Deaths: 3, Boulder: [?]]",
+      "in": "parse|53|[Bomb Defuse: [✔] (Jor_dan), Deaths: 3, Boulder: [?]]",
       "out": "null"
     },
     {
-      "in": "parse|54|[Teleport Maze: [✦] , Creeper Beams: [✔] (Ashton), Teleport Maze: [✦] ]",
+      "in": "parse|54|[Teleport Maze: [✦] , Creeper Beams: [✔] (Jordan), Teleport Maze: [✦] ]",
       "out": "null"
     },
     {
@@ -422,7 +422,7 @@
       "out": "null"
     },
     {
-      "in": "parse|58|[Boulder: [?], Name-Dash: [✔], Puzzles: (0), Quiz: [✔] (Ashton) extra]",
+      "in": "parse|58|[Boulder: [?], Name-Dash: [✔], Puzzles: (0), Quiz: [✔] (Jordan) extra]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -434,11 +434,11 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|59|[Creeper Beams: [✔] (Ashton), Bomb Defuse: [✔] (Ash_ton), ???: [✦]]",
+      "in": "parse|59|[Creeper Beams: [✔] (Jordan), Bomb Defuse: [✔] (Jor_dan), ???: [✦]]",
       "out": "null"
     },
     {
-      "in": "parse|60|[Tic Tac Toe: [✦], Bomb Defuse: [✔] (Ash_ton), Teleport Maze: [✦] , puzzles: (1), Ice Fill: [✔]  , Puzzles:(1), Ice Fill: [✔]  ]",
+      "in": "parse|60|[Tic Tac Toe: [✦], Bomb Defuse: [✔] (Jor_dan), Teleport Maze: [✦] , puzzles: (1), Ice Fill: [✔]  , Puzzles:(1), Ice Fill: [✔]  ]",
       "out": "null"
     },
     {
@@ -458,7 +458,7 @@
       "out": "null"
     },
     {
-      "in": "parse|63|[ Puzzles: (2) , ???: [✦],  Higher Or Lower: [✖], Bomb Defuse: [✔] (Ash_ton),   Two Spaces: [✔], Deaths: 3]",
+      "in": "parse|63|[ Puzzles: (2) , ???: [✦],  Higher Or Lower: [✖], Bomb Defuse: [✔] (Jor_dan),   Two Spaces: [✔], Deaths: 3]",
       "out": "State(count=2, entries=[Entry(name=???, status=OPEN, player=null), Entry(name=Higher Or Lower, status=FAILED, player=null)])"
     },
     {
@@ -478,7 +478,7 @@
       "out": "null"
     },
     {
-      "in": "parse|66|[ Higher Or Lower: [✖], Bomb Defuse: [✔] (Ash_ton), puzzles: (1), puzzles: (1), Creeper Beams: [✔] (Ashton)]",
+      "in": "parse|66|[ Higher Or Lower: [✖], Bomb Defuse: [✔] (Jor_dan), puzzles: (1), puzzles: (1), Creeper Beams: [✔] (Jordan)]",
       "out": "null"
     },
     {
@@ -494,7 +494,7 @@
       "out": "null"
     },
     {
-      "in": "parse|70|[Puzzles: (1), ???: [✦], Puzzles: (1), Teleport Maze: [✦] , Tic Tac Toe: [✦], Deaths: 3, Creeper Beams: [✔] (Ashton)]",
+      "in": "parse|70|[Puzzles: (1), ???: [✦], Puzzles: (1), Teleport Maze: [✦] , Tic Tac Toe: [✦], Deaths: 3, Creeper Beams: [✔] (Jordan)]",
       "out": "State(count=1, entries=[Entry(name=???, status=OPEN, player=null)])"
     },
     {
@@ -506,7 +506,7 @@
       "out": "[§5Puzzles §8(§31§8), §e???§8: [§6✦§8]]"
     },
     {
-      "in": "parse|71|[puzzles: (1), Puzzles: (99999999999), Boulder: [?], , ???: [✦], Creeper Beams: [✔] (Ashton), Tic Tac Toe: [✦]]",
+      "in": "parse|71|[puzzles: (1), Puzzles: (99999999999), Boulder: [?], , ???: [✦], Creeper Beams: [✔] (Jordan), Tic Tac Toe: [✦]]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -522,7 +522,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|73|[Bomb Defuse: [✔] (Ash_ton), Creeper Beams: [✔] (Ashton), Puzzles: (3), Boulder: [?]]",
+      "in": "parse|73|[Bomb Defuse: [✔] (Jor_dan), Creeper Beams: [✔] (Jordan), Puzzles: (3), Boulder: [?]]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -538,7 +538,7 @@
       "out": "null"
     },
     {
-      "in": "parse|75|[Puzzles:(1),  Three Weirdos: [✖] (Bob),   Two Spaces: [✔], Tic Tac Toe: [✦], Tic Tac Toe: [✦], Quiz: [✔] (Ashton) extra]",
+      "in": "parse|75|[Puzzles:(1),  Three Weirdos: [✖] (Bob),   Two Spaces: [✔], Tic Tac Toe: [✦], Tic Tac Toe: [✦], Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
@@ -546,27 +546,27 @@
       "out": "null"
     },
     {
-      "in": "parse|77|[, Boulder: [?], Teleport Maze: [✦] , Creeper Beams: [✔] (Ashton), Boulder: [?], Quiz: [✔] (Ashton) extra, Quiz: [✔] (Ashton) extra]",
+      "in": "parse|77|[, Boulder: [?], Teleport Maze: [✦] , Creeper Beams: [✔] (Jordan), Boulder: [?], Quiz: [✔] (Jordan) extra, Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
-      "in": "parse|78|[Bomb Defuse: [✔] (Ash_ton), Quiz: [✔] (Ashton) extra, Name-Dash: [✔]]",
+      "in": "parse|78|[Bomb Defuse: [✔] (Jor_dan), Quiz: [✔] (Jordan) extra, Name-Dash: [✔]]",
       "out": "null"
     },
     {
-      "in": "parse|79|[ Puzzles: (2) , Tic Tac Toe: [✦], Creeper Beams: [✔] (Ashton), Boulder: [?],  Higher Or Lower: [✖],  Three Weirdos: [✖] (Bob)]",
-      "out": "State(count=2, entries=[Entry(name=Tic Tac Toe, status=OPEN, player=null), Entry(name=Creeper Beams, status=DONE, player=Ashton)])"
+      "in": "parse|79|[ Puzzles: (2) , Tic Tac Toe: [✦], Creeper Beams: [✔] (Jordan), Boulder: [?],  Higher Or Lower: [✖],  Three Weirdos: [✖] (Bob)]",
+      "out": "State(count=2, entries=[Entry(name=Tic Tac Toe, status=OPEN, player=null), Entry(name=Creeper Beams, status=DONE, player=Jordan)])"
     },
     {
       "in": "render|79|t",
-      "out": "[§5Puzzles §8(§32§8), §eTic Tac Toe§8: [§6✦§8], §eCreeper Beams§8: [§a✔§8] §7(§6Ashton§7)]"
+      "out": "[§5Puzzles §8(§32§8), §eTic Tac Toe§8: [§6✦§8], §eCreeper Beams§8: [§a✔§8] §7(§6Jordan§7)]"
     },
     {
       "in": "render|79|f",
       "out": "[§5Puzzles §8(§32§8), §eTic Tac Toe§8: [§6✦§8], §eCreeper Beams§8: [§a✔§8]]"
     },
     {
-      "in": "parse|80|[ Higher Or Lower: [✖], Boulder: [?], Bomb Defuse: [✔] (Ash_ton),   Two Spaces: [✔], Ice Fill: [✔]  ,  Puzzles: (2) ,   Two Spaces: [✔]]",
+      "in": "parse|80|[ Higher Or Lower: [✖], Boulder: [?], Bomb Defuse: [✔] (Jor_dan),   Two Spaces: [✔], Ice Fill: [✔]  ,  Puzzles: (2) ,   Two Spaces: [✔]]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -590,7 +590,7 @@
       "out": "[§5Puzzles §8(§33§8), §eWater Board§8: [§a✔§8], §eHigher Or Lower§8: [§c✖§8]]"
     },
     {
-      "in": "parse|82|[Puzzles: (99999999999), Puzzles: (3), Creeper Beams: [✔] (Ashton), Bomb Defuse: [✔] (Ash_ton), Teleport Maze: [✦] , Puzzles: (0), Tic Tac Toe: [✦]]",
+      "in": "parse|82|[Puzzles: (99999999999), Puzzles: (3), Creeper Beams: [✔] (Jordan), Bomb Defuse: [✔] (Jor_dan), Teleport Maze: [✦] , Puzzles: (0), Tic Tac Toe: [✦]]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -598,11 +598,11 @@
       "out": "null"
     },
     {
-      "in": "parse|84|[Creeper Beams: [✔] (Ashton)]",
+      "in": "parse|84|[Creeper Beams: [✔] (Jordan)]",
       "out": "null"
     },
     {
-      "in": "parse|85|[Bomb Defuse: [✔] (Ash_ton),  Puzzles: (2) , Water Board: [✔](x),  Three Weirdos: [✖] (Bob)]",
+      "in": "parse|85|[Bomb Defuse: [✔] (Jor_dan),  Puzzles: (2) , Water Board: [✔](x),  Three Weirdos: [✖] (Bob)]",
       "out": "State(count=2, entries=[Entry(name=Water Board, status=DONE, player=x), Entry(name=Three Weirdos, status=FAILED, player=Bob)])"
     },
     {
@@ -626,11 +626,11 @@
       "out": "[§5Puzzles §8(§32§8)]"
     },
     {
-      "in": "parse|87|[Quiz: [✔] (Ashton) extra, puzzles: (1), Deaths: 3, Quiz: [✔] (Ashton) extra,   Two Spaces: [✔], puzzles: (1)]",
+      "in": "parse|87|[Quiz: [✔] (Jordan) extra, puzzles: (1), Deaths: 3, Quiz: [✔] (Jordan) extra,   Two Spaces: [✔], puzzles: (1)]",
       "out": "null"
     },
     {
-      "in": "parse|88|[puzzles: (1), Ice Fill: [✔]  , Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|88|[puzzles: (1), Ice Fill: [✔]  , Bomb Defuse: [✔] (Jor_dan)]",
       "out": "null"
     },
     {
@@ -646,7 +646,7 @@
       "out": "[§5Puzzles §8(§31§8), §eTic Tac Toe§8: [§6✦§8]]"
     },
     {
-      "in": "parse|90|[Bomb Defuse: [✔] (Ash_ton), Ice Fill: [✔]  , Quiz: [✔] (Ashton) extra, Ice Fill: [✔]  , Puzzles: (1),  Puzzles: (2) , Ice Fill: [✔]  ,  Puzzles: (2) ]",
+      "in": "parse|90|[Bomb Defuse: [✔] (Jor_dan), Ice Fill: [✔]  , Quiz: [✔] (Jordan) extra, Ice Fill: [✔]  , Puzzles: (1),  Puzzles: (2) , Ice Fill: [✔]  ,  Puzzles: (2) ]",
       "out": "State(count=1, entries=[])"
     },
     {
@@ -662,7 +662,7 @@
       "out": "null"
     },
     {
-      "in": "parse|92|[Puzzles:(1), Deaths: 3, Quiz: [✔] (Ashton) extra, Puzzles: (99999999999), Puzzles: (1)]",
+      "in": "parse|92|[Puzzles:(1), Deaths: 3, Quiz: [✔] (Jordan) extra, Puzzles: (99999999999), Puzzles: (1)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -670,7 +670,7 @@
       "out": "null"
     },
     {
-      "in": "parse|94|[Water Board: [✔](x), Puzzles:(1),  Three Weirdos: [✖] (Bob), Puzzles: (3), Quiz: [✔] (Ashton) extra,  Higher Or Lower: [✖], Deaths: 3,  Higher Or Lower: [✖]]",
+      "in": "parse|94|[Water Board: [✔](x), Puzzles:(1),  Three Weirdos: [✖] (Bob), Puzzles: (3), Quiz: [✔] (Jordan) extra,  Higher Or Lower: [✖], Deaths: 3,  Higher Or Lower: [✖]]",
       "out": "State(count=3, entries=[Entry(name=Higher Or Lower, status=FAILED, player=null)])"
     },
     {
@@ -722,11 +722,11 @@
       "out": "null"
     },
     {
-      "in": "parse|101|[, Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|101|[, Bomb Defuse: [✔] (Jor_dan)]",
       "out": "null"
     },
     {
-      "in": "parse|102|[Tic Tac Toe: [✦], Creeper Beams: [✔] (Ashton),  Higher Or Lower: [✖]]",
+      "in": "parse|102|[Tic Tac Toe: [✦], Creeper Beams: [✔] (Jordan),  Higher Or Lower: [✖]]",
       "out": "null"
     },
     {
@@ -734,7 +734,7 @@
       "out": "null"
     },
     {
-      "in": "parse|104|[Deaths: 3,  Puzzles: (2) , puzzles: (1), Quiz: [✔] (Ashton) extra,  Puzzles: (2) , puzzles: (1), Deaths: 3]",
+      "in": "parse|104|[Deaths: 3,  Puzzles: (2) , puzzles: (1), Quiz: [✔] (Jordan) extra,  Puzzles: (2) , puzzles: (1), Deaths: 3]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -770,11 +770,11 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|107|[Bomb Defuse: [✔] (Ash_ton), Boulder: [?]]",
+      "in": "parse|107|[Bomb Defuse: [✔] (Jor_dan), Boulder: [?]]",
       "out": "null"
     },
     {
-      "in": "parse|108|[Quiz: [✔] (Ashton) extra, Boulder: [?], Deaths: 3, Quiz: [✔] (Ashton) extra, Puzzles:(1),  Three Weirdos: [✖] (Bob)]",
+      "in": "parse|108|[Quiz: [✔] (Jordan) extra, Boulder: [?], Deaths: 3, Quiz: [✔] (Jordan) extra, Puzzles:(1),  Three Weirdos: [✖] (Bob)]",
       "out": "null"
     },
     {
@@ -782,7 +782,7 @@
       "out": "null"
     },
     {
-      "in": "parse|110|[  Two Spaces: [✔], Bomb Defuse: [✔] (Ash_ton),  Puzzles: (2) ,  Puzzles: (2) ]",
+      "in": "parse|110|[  Two Spaces: [✔], Bomb Defuse: [✔] (Jor_dan),  Puzzles: (2) ,  Puzzles: (2) ]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -794,7 +794,7 @@
       "out": "[§5Puzzles §8(§32§8)]"
     },
     {
-      "in": "parse|111|[  Two Spaces: [✔], Puzzles: (0),  Higher Or Lower: [✖], Quiz: [✔] (Ashton) extra, Puzzles:(1)]",
+      "in": "parse|111|[  Two Spaces: [✔], Puzzles: (0),  Higher Or Lower: [✖], Quiz: [✔] (Jordan) extra, Puzzles:(1)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -814,7 +814,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|114|[Quiz: [✔] (Ashton) extra, Quiz: [✔] (Ashton) extra]",
+      "in": "parse|114|[Quiz: [✔] (Jordan) extra, Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
@@ -822,7 +822,7 @@
       "out": "null"
     },
     {
-      "in": "parse|116|[ Higher Or Lower: [✖], Puzzles: (1), Puzzles:(1), Bomb Defuse: [✔] (Ash_ton),  Higher Or Lower: [✖]]",
+      "in": "parse|116|[ Higher Or Lower: [✖], Puzzles: (1), Puzzles:(1), Bomb Defuse: [✔] (Jor_dan),  Higher Or Lower: [✖]]",
       "out": "State(count=1, entries=[])"
     },
     {
@@ -886,16 +886,16 @@
       "out": "null"
     },
     {
-      "in": "parse|122|[puzzles: (1), Puzzles:(1),  Higher Or Lower: [✖], Puzzles:(1), Bomb Defuse: [✔] (Ash_ton),  Higher Or Lower: [✖]]",
+      "in": "parse|122|[puzzles: (1), Puzzles:(1),  Higher Or Lower: [✖], Puzzles:(1), Bomb Defuse: [✔] (Jor_dan),  Higher Or Lower: [✖]]",
       "out": "null"
     },
     {
-      "in": "parse|123|[Quiz: [✔] (Ashton) extra, Teleport Maze: [✦] ,  Three Weirdos: [✖] (Bob),  Three Weirdos: [✖] (Bob),  Three Weirdos: [✖] (Bob), Creeper Beams: [✔] (Ashton),  Puzzles: (2) , Bomb Defuse: [✔] (Ash_ton)]",
-      "out": "State(count=2, entries=[Entry(name=Bomb Defuse, status=DONE, player=Ash_ton)])"
+      "in": "parse|123|[Quiz: [✔] (Jordan) extra, Teleport Maze: [✦] ,  Three Weirdos: [✖] (Bob),  Three Weirdos: [✖] (Bob),  Three Weirdos: [✖] (Bob), Creeper Beams: [✔] (Jordan),  Puzzles: (2) , Bomb Defuse: [✔] (Jor_dan)]",
+      "out": "State(count=2, entries=[Entry(name=Bomb Defuse, status=DONE, player=Jor_dan)])"
     },
     {
       "in": "render|123|t",
-      "out": "[§5Puzzles §8(§32§8), §eBomb Defuse§8: [§a✔§8] §7(§6Ash_ton§7)]"
+      "out": "[§5Puzzles §8(§32§8), §eBomb Defuse§8: [§a✔§8] §7(§6Jor_dan§7)]"
     },
     {
       "in": "render|123|f",
@@ -934,7 +934,7 @@
       "out": "null"
     },
     {
-      "in": "parse|128|[ Three Weirdos: [✖] (Bob), Teleport Maze: [✦] , Puzzles: (0), Creeper Beams: [✔] (Ashton), Puzzles: (3), Puzzles: (0), Teleport Maze: [✦] ]",
+      "in": "parse|128|[ Three Weirdos: [✖] (Bob), Teleport Maze: [✦] , Puzzles: (0), Creeper Beams: [✔] (Jordan), Puzzles: (3), Puzzles: (0), Teleport Maze: [✦] ]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1010,11 +1010,11 @@
       "out": "[§5Puzzles §8(§33§8)]"
     },
     {
-      "in": "parse|135|[, Puzzles: (99999999999), Quiz: [✔] (Ashton) extra, Creeper Beams: [✔] (Ashton), Creeper Beams: [✔] (Ashton)]",
+      "in": "parse|135|[, Puzzles: (99999999999), Quiz: [✔] (Jordan) extra, Creeper Beams: [✔] (Jordan), Creeper Beams: [✔] (Jordan)]",
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|136|[ Puzzles: (2) , Quiz: [✔] (Ashton) extra, Deaths: 3,   Two Spaces: [✔]]",
+      "in": "parse|136|[ Puzzles: (2) , Quiz: [✔] (Jordan) extra, Deaths: 3,   Two Spaces: [✔]]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -1026,7 +1026,7 @@
       "out": "[§5Puzzles §8(§32§8)]"
     },
     {
-      "in": "parse|137|[Quiz: [✔] (Ashton) extra, Puzzles: (0)]",
+      "in": "parse|137|[Quiz: [✔] (Jordan) extra, Puzzles: (0)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1038,7 +1038,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|138|[Puzzles: (0), ???: [✦], Deaths: 3, Bomb Defuse: [✔] (Ash_ton), Creeper Beams: [✔] (Ashton),  Puzzles: (2) ,  Puzzles: (2) ]",
+      "in": "parse|138|[Puzzles: (0), ???: [✦], Deaths: 3, Bomb Defuse: [✔] (Jor_dan), Creeper Beams: [✔] (Jordan),  Puzzles: (2) ,  Puzzles: (2) ]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1050,11 +1050,11 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|139|[Creeper Beams: [✔] (Ashton), Name-Dash: [✔],  Three Weirdos: [✖] (Bob)]",
+      "in": "parse|139|[Creeper Beams: [✔] (Jordan), Name-Dash: [✔],  Three Weirdos: [✖] (Bob)]",
       "out": "null"
     },
     {
-      "in": "parse|140|[Puzzles: (1),   Two Spaces: [✔], Puzzles: (99999999999), Water Board: [✔](x), Puzzles: (0), Quiz: [✔] (Ashton) extra, Puzzles: (0)]",
+      "in": "parse|140|[Puzzles: (1),   Two Spaces: [✔], Puzzles: (99999999999), Water Board: [✔](x), Puzzles: (0), Quiz: [✔] (Jordan) extra, Puzzles: (0)]",
       "out": "State(count=1, entries=[])"
     },
     {
@@ -1066,7 +1066,7 @@
       "out": "[§5Puzzles §8(§31§8)]"
     },
     {
-      "in": "parse|141|[Puzzles:(1), Quiz: [✔] (Ashton) extra, Tic Tac Toe: [✦],   Two Spaces: [✔], Water Board: [✔](x), Puzzles: (3)]",
+      "in": "parse|141|[Puzzles:(1), Quiz: [✔] (Jordan) extra, Tic Tac Toe: [✦],   Two Spaces: [✔], Water Board: [✔](x), Puzzles: (3)]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1090,7 +1090,7 @@
       "out": "[§5Puzzles §8(§31§8)]"
     },
     {
-      "in": "parse|143|[Tic Tac Toe: [✦], Teleport Maze: [✦] , Boulder: [?], Ice Fill: [✔]  , Creeper Beams: [✔] (Ashton),  Puzzles: (2) ]",
+      "in": "parse|143|[Tic Tac Toe: [✦], Teleport Maze: [✦] , Boulder: [?], Ice Fill: [✔]  , Creeper Beams: [✔] (Jordan),  Puzzles: (2) ]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -1114,7 +1114,7 @@
       "out": "[§5Puzzles §8(§32§8), §eWater Board§8: [§a✔§8]]"
     },
     {
-      "in": "parse|145|[ Higher Or Lower: [✖], Bomb Defuse: [✔] (Ash_ton), Puzzles: (3)]",
+      "in": "parse|145|[ Higher Or Lower: [✖], Bomb Defuse: [✔] (Jor_dan), Puzzles: (3)]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1146,7 +1146,7 @@
       "out": "[§5Puzzles §8(§32§8)]"
     },
     {
-      "in": "parse|149|[,  Three Weirdos: [✖] (Bob), Deaths: 3, Quiz: [✔] (Ashton) extra, Puzzles: (99999999999), Puzzles: (0), Boulder: [?], Water Board: [✔](x)]",
+      "in": "parse|149|[,  Three Weirdos: [✖] (Bob), Deaths: 3, Quiz: [✔] (Jordan) extra, Puzzles: (99999999999), Puzzles: (0), Boulder: [?], Water Board: [✔](x)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1154,7 +1154,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|151|[Puzzles:(1), Bomb Defuse: [✔] (Ash_ton), Water Board: [✔](x), Deaths: 3, , Puzzles: (3), Puzzles: (99999999999)]",
+      "in": "parse|151|[Puzzles:(1), Bomb Defuse: [✔] (Jor_dan), Water Board: [✔](x), Deaths: 3, , Puzzles: (3), Puzzles: (99999999999)]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1170,7 +1170,7 @@
       "out": "null"
     },
     {
-      "in": "parse|153|[Bomb Defuse: [✔] (Ash_ton), Puzzles:(1),  Three Weirdos: [✖] (Bob), puzzles: (1), Bomb Defuse: [✔] (Ash_ton), Tic Tac Toe: [✦], Puzzles: (0)]",
+      "in": "parse|153|[Bomb Defuse: [✔] (Jor_dan), Puzzles:(1),  Three Weirdos: [✖] (Bob), puzzles: (1), Bomb Defuse: [✔] (Jor_dan), Tic Tac Toe: [✦], Puzzles: (0)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1198,7 +1198,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|156|[Creeper Beams: [✔] (Ashton), Creeper Beams: [✔] (Ashton), Bomb Defuse: [✔] (Ash_ton), Teleport Maze: [✦] , Quiz: [✔] (Ashton) extra]",
+      "in": "parse|156|[Creeper Beams: [✔] (Jordan), Creeper Beams: [✔] (Jordan), Bomb Defuse: [✔] (Jor_dan), Teleport Maze: [✦] , Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
@@ -1206,7 +1206,7 @@
       "out": "null"
     },
     {
-      "in": "parse|158|[Creeper Beams: [✔] (Ashton), Teleport Maze: [✦] ]",
+      "in": "parse|158|[Creeper Beams: [✔] (Jordan), Teleport Maze: [✦] ]",
       "out": "null"
     },
     {
@@ -1238,7 +1238,7 @@
       "out": "null"
     },
     {
-      "in": "parse|162|[Name-Dash: [✔], Bomb Defuse: [✔] (Ash_ton), Puzzles:(1),  Higher Or Lower: [✖], Teleport Maze: [✦] ,  Puzzles: (2) , Puzzles:(1), Teleport Maze: [✦] ]",
+      "in": "parse|162|[Name-Dash: [✔], Bomb Defuse: [✔] (Jor_dan), Puzzles:(1),  Higher Or Lower: [✖], Teleport Maze: [✦] ,  Puzzles: (2) , Puzzles:(1), Teleport Maze: [✦] ]",
       "out": "State(count=2, entries=[Entry(name=Teleport Maze, status=OPEN, player=null)])"
     },
     {
@@ -1254,7 +1254,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|164|[Water Board: [✔](x), Puzzles: (1), Puzzles: (99999999999), Bomb Defuse: [✔] (Ash_ton), Water Board: [✔](x), Quiz: [✔] (Ashton) extra]",
+      "in": "parse|164|[Water Board: [✔](x), Puzzles: (1), Puzzles: (99999999999), Bomb Defuse: [✔] (Jor_dan), Water Board: [✔](x), Quiz: [✔] (Jordan) extra]",
       "out": "State(count=1, entries=[])"
     },
     {
@@ -1270,7 +1270,7 @@
       "out": "null"
     },
     {
-      "in": "parse|166|[Puzzles: (0), Puzzles: (3), Puzzles: (0), Puzzles: (3),  Puzzles: (2) , Deaths: 3, Quiz: [✔] (Ashton) extra]",
+      "in": "parse|166|[Puzzles: (0), Puzzles: (3), Puzzles: (0), Puzzles: (3),  Puzzles: (2) , Deaths: 3, Quiz: [✔] (Jordan) extra]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1282,7 +1282,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|167|[Puzzles: (0), , Puzzles: (3),  Higher Or Lower: [✖], Puzzles: (1), Bomb Defuse: [✔] (Ash_ton), Ice Fill: [✔]  ]",
+      "in": "parse|167|[Puzzles: (0), , Puzzles: (3),  Higher Or Lower: [✖], Puzzles: (1), Bomb Defuse: [✔] (Jor_dan), Ice Fill: [✔]  ]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1294,7 +1294,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|168|[Creeper Beams: [✔] (Ashton), Bomb Defuse: [✔] (Ash_ton), Puzzles: (99999999999), Deaths: 3, Quiz: [✔] (Ashton) extra, Puzzles: (0)]",
+      "in": "parse|168|[Creeper Beams: [✔] (Jordan), Bomb Defuse: [✔] (Jor_dan), Puzzles: (99999999999), Deaths: 3, Quiz: [✔] (Jordan) extra, Puzzles: (0)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1326,7 +1326,7 @@
       "out": "null"
     },
     {
-      "in": "parse|174|[ Puzzles: (2) , Quiz: [✔] (Ashton) extra, ,  Higher Or Lower: [✖], Puzzles: (3), Puzzles: (3), Teleport Maze: [✦] , Name-Dash: [✔]]",
+      "in": "parse|174|[ Puzzles: (2) , Quiz: [✔] (Jordan) extra, ,  Higher Or Lower: [✖], Puzzles: (3), Puzzles: (3), Teleport Maze: [✦] , Name-Dash: [✔]]",
       "out": "State(count=2, entries=[])"
     },
     {
@@ -1374,7 +1374,7 @@
       "out": "null"
     },
     {
-      "in": "parse|180|[Quiz: [✔] (Ashton) extra, ???: [✦]]",
+      "in": "parse|180|[Quiz: [✔] (Jordan) extra, ???: [✦]]",
       "out": "null"
     },
     {
@@ -1382,7 +1382,7 @@
       "out": "null"
     },
     {
-      "in": "parse|182|[Tic Tac Toe: [✦], Quiz: [✔] (Ashton) extra,  Higher Or Lower: [✖]]",
+      "in": "parse|182|[Tic Tac Toe: [✦], Quiz: [✔] (Jordan) extra,  Higher Or Lower: [✖]]",
       "out": "null"
     },
     {
@@ -1390,7 +1390,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|184|[Puzzles: (99999999999), Creeper Beams: [✔] (Ashton), Puzzles: (3), Puzzles: (1)]",
+      "in": "parse|184|[Puzzles: (99999999999), Creeper Beams: [✔] (Jordan), Puzzles: (3), Puzzles: (1)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1398,7 +1398,7 @@
       "out": "null"
     },
     {
-      "in": "parse|186|[, Creeper Beams: [✔] (Ashton), Puzzles: (0), , Quiz: [✔] (Ashton) extra, Name-Dash: [✔], Puzzles: (3), Puzzles: (0)]",
+      "in": "parse|186|[, Creeper Beams: [✔] (Jordan), Puzzles: (0), , Quiz: [✔] (Jordan) extra, Name-Dash: [✔], Puzzles: (3), Puzzles: (0)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1426,7 +1426,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|191|[Quiz: [✔] (Ashton) extra, Name-Dash: [✔], , Teleport Maze: [✦] , Puzzles: (3), Name-Dash: [✔]]",
+      "in": "parse|191|[Quiz: [✔] (Jordan) extra, Name-Dash: [✔], , Teleport Maze: [✦] , Puzzles: (3), Name-Dash: [✔]]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1442,7 +1442,7 @@
       "out": "null"
     },
     {
-      "in": "parse|193|[ Three Weirdos: [✖] (Bob), Deaths: 3, puzzles: (1), Ice Fill: [✔]  , Quiz: [✔] (Ashton) extra, Puzzles: (3), Puzzles: (3), ]",
+      "in": "parse|193|[ Three Weirdos: [✖] (Bob), Deaths: 3, puzzles: (1), Ice Fill: [✔]  , Quiz: [✔] (Jordan) extra, Puzzles: (3), Puzzles: (3), ]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1458,11 +1458,11 @@
       "out": "null"
     },
     {
-      "in": "parse|195|[Name-Dash: [✔], Tic Tac Toe: [✦], Quiz: [✔] (Ashton) extra, Creeper Beams: [✔] (Ashton),  Higher Or Lower: [✖], Bomb Defuse: [✔] (Ash_ton), Deaths: 3, Water Board: [✔](x)]",
+      "in": "parse|195|[Name-Dash: [✔], Tic Tac Toe: [✦], Quiz: [✔] (Jordan) extra, Creeper Beams: [✔] (Jordan),  Higher Or Lower: [✖], Bomb Defuse: [✔] (Jor_dan), Deaths: 3, Water Board: [✔](x)]",
       "out": "null"
     },
     {
-      "in": "parse|196|[Teleport Maze: [✦] , Deaths: 3, Puzzles:(1), Quiz: [✔] (Ashton) extra, Creeper Beams: [✔] (Ashton), Puzzles: (99999999999), Water Board: [✔](x)]",
+      "in": "parse|196|[Teleport Maze: [✦] , Deaths: 3, Puzzles:(1), Quiz: [✔] (Jordan) extra, Creeper Beams: [✔] (Jordan), Puzzles: (99999999999), Water Board: [✔](x)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1470,7 +1470,7 @@
       "out": "null"
     },
     {
-      "in": "parse|198|[Bomb Defuse: [✔] (Ash_ton), Puzzles: (99999999999)]",
+      "in": "parse|198|[Bomb Defuse: [✔] (Jor_dan), Puzzles: (99999999999)]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1478,7 +1478,7 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|200|[ Puzzles: (2) , Puzzles: (3), Ice Fill: [✔]  , Bomb Defuse: [✔] (Ash_ton), Ice Fill: [✔]  , Boulder: [?], Teleport Maze: [✦] ]",
+      "in": "parse|200|[ Puzzles: (2) , Puzzles: (3), Ice Fill: [✔]  , Bomb Defuse: [✔] (Jor_dan), Ice Fill: [✔]  , Boulder: [?], Teleport Maze: [✦] ]",
       "out": "State(count=2, entries=[Entry(name=Ice Fill, status=DONE, player=null)])"
     },
     {
@@ -1502,7 +1502,7 @@
       "out": "null"
     },
     {
-      "in": "parse|204|[Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|204|[Bomb Defuse: [✔] (Jor_dan)]",
       "out": "null"
     },
     {
@@ -1518,7 +1518,7 @@
       "out": "[§5Puzzles §8(§31§8)]"
     },
     {
-      "in": "parse|206|[  Two Spaces: [✔], ???: [✦], Quiz: [✔] (Ashton) extra, Tic Tac Toe: [✦], Tic Tac Toe: [✦],   Two Spaces: [✔]]",
+      "in": "parse|206|[  Two Spaces: [✔], ???: [✦], Quiz: [✔] (Jordan) extra, Tic Tac Toe: [✦], Tic Tac Toe: [✦],   Two Spaces: [✔]]",
       "out": "null"
     },
     {
@@ -1546,7 +1546,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|209|[Creeper Beams: [✔] (Ashton),   Two Spaces: [✔], puzzles: (1),   Two Spaces: [✔], puzzles: (1), Puzzles: (0), Tic Tac Toe: [✦], Puzzles: (0)]",
+      "in": "parse|209|[Creeper Beams: [✔] (Jordan),   Two Spaces: [✔], puzzles: (1),   Two Spaces: [✔], puzzles: (1), Puzzles: (0), Tic Tac Toe: [✦], Puzzles: (0)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1582,19 +1582,19 @@
       "out": "[§5Puzzles §8(§31§8), §eTic Tac Toe§8: [§6✦§8]]"
     },
     {
-      "in": "parse|212|[Water Board: [✔](x), Quiz: [✔] (Ashton) extra, Puzzles: (1), Bomb Defuse: [✔] (Ash_ton), Name-Dash: [✔], Ice Fill: [✔]  , Bomb Defuse: [✔] (Ash_ton), puzzles: (1)]",
-      "out": "State(count=1, entries=[Entry(name=Bomb Defuse, status=DONE, player=Ash_ton)])"
+      "in": "parse|212|[Water Board: [✔](x), Quiz: [✔] (Jordan) extra, Puzzles: (1), Bomb Defuse: [✔] (Jor_dan), Name-Dash: [✔], Ice Fill: [✔]  , Bomb Defuse: [✔] (Jor_dan), puzzles: (1)]",
+      "out": "State(count=1, entries=[Entry(name=Bomb Defuse, status=DONE, player=Jor_dan)])"
     },
     {
       "in": "render|212|t",
-      "out": "[§5Puzzles §8(§31§8), §eBomb Defuse§8: [§a✔§8] §7(§6Ash_ton§7)]"
+      "out": "[§5Puzzles §8(§31§8), §eBomb Defuse§8: [§a✔§8] §7(§6Jor_dan§7)]"
     },
     {
       "in": "render|212|f",
       "out": "[§5Puzzles §8(§31§8), §eBomb Defuse§8: [§a✔§8]]"
     },
     {
-      "in": "parse|213|[Puzzles: (0),  Higher Or Lower: [✖], Bomb Defuse: [✔] (Ash_ton),  Three Weirdos: [✖] (Bob), ???: [✦], Puzzles: (0)]",
+      "in": "parse|213|[Puzzles: (0),  Higher Or Lower: [✖], Bomb Defuse: [✔] (Jor_dan),  Three Weirdos: [✖] (Bob), ???: [✦], Puzzles: (0)]",
       "out": "State(count=0, entries=[])"
     },
     {
@@ -1606,7 +1606,7 @@
       "out": "[§5Puzzles §8(§30§8)]"
     },
     {
-      "in": "parse|214|[Tic Tac Toe: [✦], Teleport Maze: [✦] , Quiz: [✔] (Ashton) extra]",
+      "in": "parse|214|[Tic Tac Toe: [✦], Teleport Maze: [✦] , Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
@@ -1650,7 +1650,7 @@
       "out": "[§5Puzzles §8(§32§8), §eWater Board§8: [§a✔§8], §e???§8: [§6✦§8]]"
     },
     {
-      "in": "parse|219|[, Name-Dash: [✔], Puzzles: (99999999999), Tic Tac Toe: [✦], Puzzles: (0), Bomb Defuse: [✔] (Ash_ton), Boulder: [?]]",
+      "in": "parse|219|[, Name-Dash: [✔], Puzzles: (99999999999), Tic Tac Toe: [✦], Puzzles: (0), Bomb Defuse: [✔] (Jor_dan), Boulder: [?]]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1690,15 +1690,15 @@
       "out": "[§5Puzzles §8(§33§8)]"
     },
     {
-      "in": "parse|225|[ Three Weirdos: [✖] (Bob), Tic Tac Toe: [✦], Bomb Defuse: [✔] (Ash_ton),  Higher Or Lower: [✖], Name-Dash: [✔],  Higher Or Lower: [✖]]",
+      "in": "parse|225|[ Three Weirdos: [✖] (Bob), Tic Tac Toe: [✦], Bomb Defuse: [✔] (Jor_dan),  Higher Or Lower: [✖], Name-Dash: [✔],  Higher Or Lower: [✖]]",
       "out": "null"
     },
     {
-      "in": "parse|226|[  Two Spaces: [✔], Quiz: [✔] (Ashton) extra, Teleport Maze: [✦] , ???: [✦]]",
+      "in": "parse|226|[  Two Spaces: [✔], Quiz: [✔] (Jordan) extra, Teleport Maze: [✦] , ???: [✦]]",
       "out": "null"
     },
     {
-      "in": "parse|227|[Ice Fill: [✔]  , Bomb Defuse: [✔] (Ash_ton)]",
+      "in": "parse|227|[Ice Fill: [✔]  , Bomb Defuse: [✔] (Jor_dan)]",
       "out": "null"
     },
     {
@@ -1706,11 +1706,11 @@
       "out": "THROWS NumberFormatException"
     },
     {
-      "in": "parse|229|[Water Board: [✔](x), Bomb Defuse: [✔] (Ash_ton), Ice Fill: [✔]  , puzzles: (1), ]",
+      "in": "parse|229|[Water Board: [✔](x), Bomb Defuse: [✔] (Jor_dan), Ice Fill: [✔]  , puzzles: (1), ]",
       "out": "null"
     },
     {
-      "in": "parse|230|[puzzles: (1), Puzzles:(1), Name-Dash: [✔],  Three Weirdos: [✖] (Bob), Creeper Beams: [✔] (Ashton), puzzles: (1), ???: [✦], Quiz: [✔] (Ashton) extra]",
+      "in": "parse|230|[puzzles: (1), Puzzles:(1), Name-Dash: [✔],  Three Weirdos: [✖] (Bob), Creeper Beams: [✔] (Jordan), puzzles: (1), ???: [✦], Quiz: [✔] (Jordan) extra]",
       "out": "null"
     },
     {
@@ -1726,11 +1726,11 @@
       "out": "null"
     },
     {
-      "in": "parse|234|[Boulder: [?], Creeper Beams: [✔] (Ashton), Name-Dash: [✔], Deaths: 3, Quiz: [✔] (Ashton) extra,  Three Weirdos: [✖] (Bob),   Two Spaces: [✔], ]",
+      "in": "parse|234|[Boulder: [?], Creeper Beams: [✔] (Jordan), Name-Dash: [✔], Deaths: 3, Quiz: [✔] (Jordan) extra,  Three Weirdos: [✖] (Bob),   Two Spaces: [✔], ]",
       "out": "null"
     },
     {
-      "in": "parse|235|[Ice Fill: [✔]  , Puzzles: (3), Deaths: 3, Quiz: [✔] (Ashton) extra]",
+      "in": "parse|235|[Ice Fill: [✔]  , Puzzles: (3), Deaths: 3, Quiz: [✔] (Jordan) extra]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1742,7 +1742,7 @@
       "out": "[§5Puzzles §8(§33§8)]"
     },
     {
-      "in": "parse|236|[Water Board: [✔](x), Quiz: [✔] (Ashton) extra, Puzzles: (99999999999),  Puzzles: (2) , , ???: [✦]]",
+      "in": "parse|236|[Water Board: [✔](x), Quiz: [✔] (Jordan) extra, Puzzles: (99999999999),  Puzzles: (2) , , ???: [✦]]",
       "out": "THROWS NumberFormatException"
     },
     {
@@ -1762,11 +1762,11 @@
       "out": "null"
     },
     {
-      "in": "parse|241|[  Two Spaces: [✔], puzzles: (1), Bomb Defuse: [✔] (Ash_ton), Boulder: [?]]",
+      "in": "parse|241|[  Two Spaces: [✔], puzzles: (1), Bomb Defuse: [✔] (Jor_dan), Boulder: [?]]",
       "out": "null"
     },
     {
-      "in": "parse|242|[Water Board: [✔](x), ???: [✦], Bomb Defuse: [✔] (Ash_ton),  Puzzles: (2) , Teleport Maze: [✦] ]",
+      "in": "parse|242|[Water Board: [✔](x), ???: [✦], Bomb Defuse: [✔] (Jor_dan),  Puzzles: (2) , Teleport Maze: [✦] ]",
       "out": "State(count=2, entries=[Entry(name=Teleport Maze, status=OPEN, player=null)])"
     },
     {
@@ -1778,7 +1778,7 @@
       "out": "[§5Puzzles §8(§32§8), §eTeleport Maze§8: [§6✦§8]]"
     },
     {
-      "in": "parse|243|[Quiz: [✔] (Ashton) extra, Ice Fill: [✔]  , Bomb Defuse: [✔] (Ash_ton), Puzzles:(1), Quiz: [✔] (Ashton) extra, Puzzles: (3)]",
+      "in": "parse|243|[Quiz: [✔] (Jordan) extra, Ice Fill: [✔]  , Bomb Defuse: [✔] (Jor_dan), Puzzles:(1), Quiz: [✔] (Jordan) extra, Puzzles: (3)]",
       "out": "State(count=3, entries=[])"
     },
     {
@@ -1790,7 +1790,7 @@
       "out": "[§5Puzzles §8(§33§8)]"
     },
     {
-      "in": "parse|244|[Quiz: [✔] (Ashton) extra, Puzzles: (1), Puzzles:(1), ]",
+      "in": "parse|244|[Quiz: [✔] (Jordan) extra, Puzzles: (1), Puzzles:(1), ]",
       "out": "State(count=1, entries=[])"
     },
     {
@@ -1802,19 +1802,19 @@
       "out": "[§5Puzzles §8(§31§8)]"
     },
     {
-      "in": "parse|245|[Creeper Beams: [✔] (Ashton), Puzzles: (3), Bomb Defuse: [✔] (Ash_ton), Puzzles: (3), Puzzles: (1), puzzles: (1), Quiz: [✔] (Ashton) extra, Puzzles: (0)]",
-      "out": "State(count=3, entries=[Entry(name=Bomb Defuse, status=DONE, player=Ash_ton)])"
+      "in": "parse|245|[Creeper Beams: [✔] (Jordan), Puzzles: (3), Bomb Defuse: [✔] (Jor_dan), Puzzles: (3), Puzzles: (1), puzzles: (1), Quiz: [✔] (Jordan) extra, Puzzles: (0)]",
+      "out": "State(count=3, entries=[Entry(name=Bomb Defuse, status=DONE, player=Jor_dan)])"
     },
     {
       "in": "render|245|t",
-      "out": "[§5Puzzles §8(§33§8), §eBomb Defuse§8: [§a✔§8] §7(§6Ash_ton§7)]"
+      "out": "[§5Puzzles §8(§33§8), §eBomb Defuse§8: [§a✔§8] §7(§6Jor_dan§7)]"
     },
     {
       "in": "render|245|f",
       "out": "[§5Puzzles §8(§33§8), §eBomb Defuse§8: [§a✔§8]]"
     },
     {
-      "in": "parse|246|[Tic Tac Toe: [✦], Creeper Beams: [✔] (Ashton), Name-Dash: [✔], , Puzzles: (1), ???: [✦], Puzzles:(1)]",
+      "in": "parse|246|[Tic Tac Toe: [✦], Creeper Beams: [✔] (Jordan), Name-Dash: [✔], , Puzzles: (1), ???: [✦], Puzzles:(1)]",
       "out": "State(count=1, entries=[Entry(name=???, status=OPEN, player=null)])"
     },
     {
@@ -1830,7 +1830,7 @@
       "out": "null"
     },
     {
-      "in": "parse|248|[Bomb Defuse: [✔] (Ash_ton), puzzles: (1), Name-Dash: [✔], Puzzles: (1), ???: [✦]]",
+      "in": "parse|248|[Bomb Defuse: [✔] (Jor_dan), puzzles: (1), Name-Dash: [✔], Puzzles: (1), ???: [✦]]",
       "out": "State(count=1, entries=[Entry(name=???, status=OPEN, player=null)])"
     },
     {

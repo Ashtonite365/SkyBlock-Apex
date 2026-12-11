@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: neutral room-frame helpers shared by the puzzle solvers and the Secrets features (feat-secrets-1025).
- * A room frame is the room's blue-terracotta corner plus a quarter-turn rotation; it converts between real block
- * positions and room-local ones. The current room comes from DungeonRoomTracker (core detection) first, then the
- * roof-corner scan (RoomCornerFinder) for rooms it does not know.
  */
 package dev.ashtonite365.apex.features.dungeon.rooms
 

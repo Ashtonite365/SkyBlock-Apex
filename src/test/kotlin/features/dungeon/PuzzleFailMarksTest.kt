@@ -14,7 +14,7 @@ class PuzzleFailMarksTest {
 	private val tab = listOf(
 		"Party (4)", "Puzzles: (5)",
 		" Higher Or Lower: [✖]",
-		" Three Weirdos: [✔] (Ashton)",
+		" Three Weirdos: [✔] (Jordan)",
 		" Water Board: [✦]",
 		" Creeper Beams: [✖]",
 		" ???: [✦]",

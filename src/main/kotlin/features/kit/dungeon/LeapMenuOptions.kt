@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: clean-room Apex implementation of the extra Spirit Leap menu options (PuzzleSolvers spirit-leap-*):
- * a scaled 2x2 quadrant layout, one keybind per dungeon class (ManagedConfig keybinds, so they sit in the Dungeons
- * keybind group via ApexKeyBindings) and firing on key/mouse release. All off by default; the click options are
- * risky toggles. Each user key press or click sends exactly one left click (container button 0, see
- * [CONTAINER_LEFT_CLICK]); nothing is ever clicked on its own. Input matching still uses
- * InputConstants.MOUSE_BUTTON_LEFT (1 on 26.3). Teammate classes come from the dungeon scoreboard ("[M] Name").
  */
 package dev.ashtonite365.apex.features.kit.dungeon
 

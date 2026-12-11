@@ -6,7 +6,7 @@ Branch `m2-h2` (off `menus2` 42b4c372). No shared file was edited; H4 please app
 `resolve()` checks `denied(title)` BEFORE any title/slot match, so neither the menu's title regex nor a
 slotPredicate can carve the list out from inside the menu: it has to happen in `denied()`. Keep both `"harp"`
 and `"melody"` in DENY_TITLES and exempt ONLY the exact selection-window title (`Melody ♫`, dump
-ashpc-menudump-0924.log:7368, logged `-> denied`):
+client-menudump-0924.log:7368, logged `-> denied`):
 
 ```kotlin
 	/** Exact titles exempt from DENY_TITLES: Melody's song LIST (display-only Apex menu). The harp game window

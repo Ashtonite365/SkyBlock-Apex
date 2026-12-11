@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops, ImageEnhan
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 KT = ROOT / "src/main/kotlin/features/menus/skyblock/FastTravelMap.kt"
 W, H = 1280, 720
-TILE = 16
+TILE = 16  # one Kenney block drawn as 16x16 px
 
 def read_markers():
     out = []
@@ -24,6 +24,7 @@ def read_markers():
         out.append(dict(kind=m[1], id=m[2], island=m[3], x=int(m[4]), y=int(m[5])))
     return out
 
+# island -> (top textures [weights], cliff texture, label, decorations, tint)
 THEME = {
     "Hub": (["grass_top"] * 6 + ["grass1", "gravel_stone", "grass_top"], "dirt", "Hub", "village", None),
     "The Rift": (["cotton_blue"], "redstone", "The Rift", "rift", (190, 60, 255)),
@@ -45,6 +46,7 @@ THEME = {
     "Lotus Atoll": (["sand"] * 4 + ["dirt_sand"], "sand", "Lotus Atoll", "lagoon", None),
     "Galatea": (["grass_top"] * 2 + ["leaves", "leaves_orange", "grass3"], "dirt", "Galatea", "trees", None),
 }
+# extra padding (px) around an island's markers, and extra shape anchor points (purely artistic, kept off neighbours)
 PAD = {"The Rift": 11, "Dwarven Mines": 15, "Crystal Hollows": 16, "Deep Caverns": 20, "Lotus Atoll": 22,
        "Backwater Bayou": 30, "Jerry's Workshop": 30, "Gold Mine": 24, "Dungeon Hub": 26, "The Barn": 30,
        "Home": 28, "Garden": 30}
@@ -59,7 +61,7 @@ EXTRA = {
     "Home": [(940, 530), (1000, 580)], "Garden": [(1080, 580), (1140, 520)],
     "The Barn": [(900, 320), (970, 360)],
 }
-GAP = 8
+GAP = 8  # min clear gap between islands (px)
 
 def tiles(kdir):
     cache = {}
@@ -94,6 +96,7 @@ def island_mask(pts, pad, rng):
     elif len(h) == 2: d.line(h, fill=255, width=2)
     for x, y in pts: d.ellipse([x-2, y-2, x+2, y+2], fill=255)
     m = m.filter(ImageFilter.MaxFilter(3))
+    # dilate by pad with a round brush (blur + threshold), then wobble the edge a little
     m = m.filter(ImageFilter.GaussianBlur(pad * 0.6)).point(lambda v: 255 if v > 18 else 0)
     r = pad
     big = Image.new("L", (W, H), 0); bd = ImageDraw.Draw(big)
@@ -118,10 +121,12 @@ def build(kdir, out, preview):
     masks = {}
     for name, pts in islands.items():
         masks[name] = island_mask(pts + EXTRA.get(name, []), PAD.get(name, 22), rng)
+    # smaller islands carve a gap out of bigger ones (e.g. the Rift islet inside the Hub)
     order = sorted(masks, key=lambda n: sum(masks[n].histogram()[255:]))
     for i, small in enumerate(order):
         hole = dilate(masks[small], GAP)
         for big in order[i + 1:]: masks[big] = ImageChops.subtract(masks[big], hole)
+    # every marker box (+1 border) must lie fully on its own island
     for mk in markers:
         mm = masks[mk["island"]]
         for dx in range(-4, 5):
@@ -130,6 +135,7 @@ def build(kdir, out, preview):
         for other, om in masks.items():
             if other != mk["island"]: assert om.getpixel((mk["x"], mk["y"])) == 0, f"{mk['id']} also on {other}"
 
+    # background: deep-sky gradient into void, with faint stars and soft clouds
     bg = Image.new("RGBA", (W, H))
     px = bg.load()
     for y in range(H):
@@ -151,13 +157,14 @@ def build(kdir, out, preview):
         r = random.Random(seed); im = Image.new("RGBA", (W, H))
         for ty in range(0, H, TILE):
             for tx in range(0, W, TILE):
-                im.paste(tex(names[0], tint), (tx, ty))
+                im.paste(tex(names[0], tint), (tx, ty))  # base block under sprite-like tiles (wheat, mushrooms...)
                 im.alpha_composite(tex(r.choice(names), tint), (tx, ty))
         return im
 
     for name in sorted(masks, key=lambda n: -sum(masks[n].histogram()[255:])):
         tops, cliff, label, deco, tint = THEME[name]
         m = masks[name]
+        # floating look: shadow, then a cliff side (the mask pushed down, darker), then the top
         shadow = m.filter(ImageFilter.GaussianBlur(6)).point(lambda v: v * 0.5)
         bg.paste((10, 15, 35, 255), (5, 16), shadow)
         depth = 9
@@ -167,6 +174,7 @@ def build(kdir, out, preview):
         bg.paste(side_tex, (0, 0), side)
         top = tiled(tops, tint, zlib.crc32(name.encode()) + 7)
         bg.paste(top, (0, 0), m)
+        # rim: dark outline of the top surface
         rim = ImageChops.subtract(m, m.filter(ImageFilter.MinFilter(3)))
         bg.paste((25, 25, 30, 255), (0, 0), rim.point(lambda v: v * 0.7))
         decorate(bg, m, deco, islands[name], tex, rng)
@@ -212,7 +220,7 @@ def decorate(bg, m, deco, pts, tex, rng):
     if not deco: return
     d = ImageDraw.Draw(bg)
     bx = m.getbbox()
-    def free(x, y, r=9):
+    def free(x, y, r=9):  # on the island, away from every marker
         if not (0 <= x < W and 0 <= y < H) or m.getpixel((int(x), int(y))) != 255: return False
         if any(m.getpixel((int(min(W-1, max(0, x + a))), int(min(H-1, max(0, y + b))))) != 255 for a in (-6, 6) for b in (-6, 6)): return False
         return all(abs(x - px) > r + 4 or abs(y - py) > r + 4 for px, py in pts)

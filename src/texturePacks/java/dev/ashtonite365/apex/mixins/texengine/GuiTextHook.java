@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: every GUI text draw (plain, centred, word-wrapped), tooltip and hover text goes
- * through the engine's text replacements first (SPEC §2.10).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

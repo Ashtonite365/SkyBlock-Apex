@@ -1,15 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, particles from far blocks (torch flames, campfire smoke, lava pops, drips, portal
- * swirl...), so far terrain looks alive like near terrain while staying cheap.
- *
- * The blocks with a client animation are found once, when a region is meshed ([SurfaceAnimatedBlocks]); nothing scans
- * terrain at run time. Every client tick, only regions drawn last frame (on screen) are considered, each block rolls a
- * chance that falls off with distance, a hard per-tick budget caps the work, blocks the game animates itself (within its
- * own 32-block range around you, in loaded chunks) are skipped so nothing doubles, and the Particles setting (All /
- * Decreased / Minimal) applies as in the game. The block's own animation code runs (through the game's level, with the
- * real block state when its chunk is loaded); its particles go to the game's particle engine and its sounds are muted.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

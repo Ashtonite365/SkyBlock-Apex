@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: selecting and testing NBT values from pack files (written from SPEC §3.5).
  */
 package dev.ashtonite365.apex.texengine.apex
 

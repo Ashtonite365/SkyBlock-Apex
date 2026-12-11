@@ -5,19 +5,23 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import kotlin.random.Random
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
+import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
+import net.minecraft.network.chat.contents.PlainTextContents
 import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.commands.RestArgumentType
 import dev.ashtonite365.apex.commands.get
 import dev.ashtonite365.apex.commands.onArgument
 import dev.ashtonite365.apex.commands.onRun
 import dev.ashtonite365.apex.events.CommandEvent
+import dev.ashtonite365.apex.events.ModifyChatEvent
 import dev.ashtonite365.apex.events.ProcessChatEvent
 import dev.ashtonite365.apex.util.Client
 import dev.ashtonite365.apex.util.SkyBlockSession
 import dev.ashtonite365.apex.util.bareText
+import dev.ashtonite365.apex.util.mapComponentTree
 import dev.ashtonite365.apex.util.data.Config
 import dev.ashtonite365.apex.util.data.ManagedConfig
 import dev.ashtonite365.apex.util.tr
@@ -275,6 +279,8 @@ object BangShortcuts {
 
 	private const val NO_REASON = "no reason given"
 
+	// ------------------------------------------------------------------ other players' ! lines: click prompts only
+
 	data class Prompt(val sender: String, val typed: String, val command: String, val text: String)
 
 	val othersShortcuts: Set<Shortcut> = setOf(
@@ -337,6 +343,31 @@ object BangShortcuts {
 		}
 	}
 
+	fun promptClickStyle(prompt: Prompt) = net.minecraft.network.chat.Style.EMPTY
+		.withColor(ChatFormatting.YELLOW)
+		.withUnderlined(true)
+		.withClickEvent(ClickEvent.RunCommand(prompt.command))
+		.withHoverEvent(HoverEvent.ShowText(Component.literal("Send ${prompt.command}")))
+
+	fun clickifyCommand(component: Component, prompt: Prompt): Component {
+		val needle = prompt.typed
+		if (needle.isEmpty() || needle !in component.bareText) return component
+		var used = false
+		return component.mapComponentTree { node ->
+			if (used) return@mapComponentTree node
+			val text = (node.contents as? PlainTextContents)?.text() ?: return@mapComponentTree node
+			val idx = text.indexOf(needle)
+			if (idx < 0) return@mapComponentTree node
+			used = true
+			val rebuilt = Component.empty().withStyle(node.style)
+			if (idx > 0) rebuilt.append(Component.literal(text.substring(0, idx)).withStyle(node.style))
+			rebuilt.append(Component.literal(needle).withStyle(promptClickStyle(prompt)))
+			val after = idx + needle.length
+			if (after < text.length) rebuilt.append(Component.literal(text.substring(after)).withStyle(node.style))
+			rebuilt
+		}
+	}
+
 	object PromptLimit {
 		const val PER_SENDER_MS = 3_000L
 		const val WINDOW_MS = 10_000L
@@ -358,8 +389,7 @@ object BangShortcuts {
 	}
 
 	fun promptLine(prompt: Prompt): Component =
-		Component.literal("§6[Apex] §e${prompt.text} §7[click]")
-			.withStyle { it.withClickEvent(ClickEvent.RunCommand(prompt.command)).withHoverEvent(HoverEvent.ShowText(Component.literal(prompt.command))) }
+		Component.literal("§6[Apex] §e${prompt.text} §7[click]").withStyle(promptClickStyle(prompt))
 
 	fun promptLineFor(line: String): Component? {
 		val incoming = PartyCommands.parse(line) ?: return null
@@ -382,6 +412,14 @@ object BangShortcuts {
 	}
 
 	@Subscribe
+	fun onModifyChat(event: ModifyChatEvent) {
+		val incoming = PartyCommands.parse(event.bareText) ?: return
+		val prompt = promptFor(incoming) ?: return
+
+		event.replaceWith = clickifyCommand(event.replaceWith, prompt)
+	}
+
+	@Subscribe
 	fun onChat(event: ProcessChatEvent) {
 		val text = event.bareText
 		if (downtimeReminders.isNotEmpty() && isRunEnd(text)) {
@@ -389,6 +427,7 @@ object BangShortcuts {
 			clearReminders()
 			Client.showChat(tr("apex.bang-shortcuts.downtime-reminder", "Downtime reminder: $all"))
 		}
+
 		promptLineFor(text)?.let(Client::showChat)
 	}
 }

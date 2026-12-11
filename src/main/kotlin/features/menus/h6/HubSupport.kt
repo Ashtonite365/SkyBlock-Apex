@@ -279,10 +279,14 @@ abstract class HubView(screen: AbstractContainerScreen<*>, private val settings:
 
 		val wrap = wrapsTileText(m)
 		val textW = tileW - 26
-		fun lines(t: HubTile): Pair<List<String>, List<String>> = if (!wrap)
-			listOf(MenuTheme.fit(t.name, textW, ::measure)) to listOfNotNull(t.info.firstOrNull()?.let { MenuTheme.fit("§7$it", textW, ::measure) })
+		fun lines(tile: HubTile): Pair<List<String>, List<String>> {
+
+		val t = tile.copy(info = tile.info.map(dev.ashtonite365.apex.features.menus.support.MenuText::dropRequires))
+		return if (!wrap)
+			listOf(MenuTheme.fit(t.name, textW, ::measure)) to listOfNotNull(t.info.firstOrNull()?.let { MenuTheme.fit("§7" + dev.ashtonite365.apex.features.menus.support.CardText.face(it, textW - measure("§7"), ::measure), textW, ::measure) })
 		else if (wrapsAllInfo(m)) HubTileText.wrapAll(t.name, t.info, textW, ::measure)
 		else HubTileText.wrap(t.name, t.info.firstOrNull(), textW, ::measure)
+		}
 		fun rowTileH(r: Row) = if (wrap) r.tiles.maxOfOrNull { t -> lines(t).let { (n, i) -> HubTileText.height(n.size, i.size, lh) } }?.coerceAtLeast(tileH) ?: tileH else tileH
 		val heights = rows.map { if (it.head != null) 12 else rowTileH(it) + gap }
 		val view = dev.ashtonite365.apex.features.menus.MenuBounds(x + 1, top, w - 2, maxOf(0, clipY - top))
@@ -326,7 +330,8 @@ abstract class HubView(screen: AbstractContainerScreen<*>, private val settings:
 		}
 		if (inv) HubLayout.inventoryOrigin(x, y, w, h).let { (ix, iy) -> inventoryPanel(ctx, mx, my, ix, iy) }
 		hover?.let { t ->
-			val lines = (listOf(t.name) + (t.tooltip.ifEmpty { t.info })).map { Component.literal(it) }
+
+			val lines = dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(stacks[t.slot], listOf(t.name) + (t.tooltip.ifEmpty { t.info }))
 			ctx.setComponentTooltipForNextFrame(font, lines, mx, my)
 		}
 	}

@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail: short markers of what the client was doing, shown in a written trail.
  */
 package dev.ashtonite365.apex.util.trail
 

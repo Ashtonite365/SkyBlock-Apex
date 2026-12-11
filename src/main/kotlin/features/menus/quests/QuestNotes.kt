@@ -3,6 +3,8 @@
 package dev.ashtonite365.apex.features.menus.quests
 
 import com.mojang.blaze3d.platform.InputConstants
+import dev.ashtonite365.apex.util.ClipboardUtils
+import dev.ashtonite365.apex.util.TextInputEdit
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.serializer
 import dev.ashtonite365.apex.features.menus.support.MenuText
@@ -51,11 +53,21 @@ class QuestNoteEditor(val questName: String, initial: String) {
 		if (text.length + s.length <= QuestNotes.MAX_LENGTH) text += s
 	}
 
-	fun key(code: Int): Result = when (code) {
-		InputConstants.KEY_ESCAPE -> Result.CANCEL
-		InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> Result.SAVE
-		InputConstants.KEY_BACKSPACE -> { text = text.dropLast(1); Result.NONE }
-		else -> Result.NONE
+	fun key(code: Int, ctrl: Boolean = false): Result {
+		TextInputEdit.command(code, ctrl)?.let { apply(it); return Result.NONE }
+		return when (code) {
+			InputConstants.KEY_ESCAPE -> Result.CANCEL
+			InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> Result.SAVE
+			InputConstants.KEY_BACKSPACE -> { text = buf().backspace().text; Result.NONE }
+			else -> Result.NONE
+		}
+	}
+
+	private fun buf() = TextInputEdit.Buffer(text, QuestNotes.MAX_LENGTH)
+	fun apply(cmd: TextInputEdit.Command) {
+		val r = buf().apply(cmd, ClipboardUtils.getTextContents())
+		text = r.buffer.text
+		r.clipboardWrite?.let { ClipboardUtils.setTextContent(it) }
 	}
 
 	fun clear() { text = "" }

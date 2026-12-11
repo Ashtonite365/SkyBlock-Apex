@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: the player inventory screen's background and its title (SPEC §2.8, §2.9).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

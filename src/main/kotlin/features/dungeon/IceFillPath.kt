@@ -1,23 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Ice Fill puzzle, pure logic (no Minecraft world access, unit-tested on synthetic boards).
- * Written from scratch from the puzzle's rules: a layer is a set of floor tiles; you step on every tile exactly once
- * and leave on the exit tile, so the answer is a Hamiltonian path start -> exit on the 4-connected tile grid.
- *
- * [solve] is a complete depth-first search (it either returns a path, proves none exists, or reports that its
- * safety budget ran out). Pruning, all sound:
- *  - parity: the grid is bipartite, so the colour counts of the tiles still to cover (and the colours of the head
- *    and the exit) must agree; checked at every node, not only once;
- *  - connectivity: every unvisited tile must be reachable from the head through unvisited tiles;
- *  - dead ends: an unvisited tile with one free neighbour must be an end of the remaining path, so it is entered
- *    next (when beside the head) or is the exit; two such tiles, or a tile with no free neighbour, is fatal;
- *  - the exit is entered only as the very last tile;
- *  - memo: a (visited set, head) state already proven hopeless is never searched again;
- *  - Warnsdorff ordering (fewest onward moves first), so a solution is usually found without backtracking.
- * Bundled patterns are used through [matchBundled] only after they are verified as such a path on the live layer.
- * [solveLayer] never gives up on a solvable layer: after the detected start/exit pairs it falls back to every
- * possible start with an open end, which finds a path whenever any Hamiltonian path of the layer exists.
  */
 package dev.ashtonite365.apex.features.dungeon
 

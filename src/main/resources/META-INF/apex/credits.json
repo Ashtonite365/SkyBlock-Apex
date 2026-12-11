@@ -19,7 +19,7 @@
 			"licence": "GPL-3.0-or-later",
 			"link": "https://github.com/nea89o/Firmament",
 			"used": [
-				"SkyBlock Apex is a modified version of Firmament, modified by Ashton (Ashtonite365), 2026 (GPL-3.0-or-later, section 5(a) notice). Firmament is by Linnea Gräf (nea89o) and the Firmament contributors",
+				"SkyBlock Apex is a modified version of Firmament, modified by Ashtonite365, 2026 (GPL-3.0-or-later, section 5(a) notice). Firmament is by Linnea Gräf (nea89o) and the Firmament contributors",
 				"Code: SkyBlock Apex started as a fork of Firmament. The code was rewritten clean-room in Oct 2026; still Firmament-derived per the 28 Oct 2026 re-audit: the MoulConfig GUI layout XML in assets/apex/gui, some util helper signatures and data tables (util/, util/mc, util/render), the access widener entries, the mod metadata layout (fabric.mod.json) and the test item/chat fixtures (src/test/resources/testdata)"
 			]
 		},
@@ -48,7 +48,7 @@
 		},
 		{
 			"name": "SkyBlock Apex style textures",
-			"authors": "Ashton and the SkyBlock Apex contributors",
+			"authors": "Ashtonite365 and the SkyBlock Apex contributors",
 			"licence": "CC-BY-4.0",
 			"link": "",
 			"used": [

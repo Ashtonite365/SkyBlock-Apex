@@ -1,22 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: remembers which dungeon puzzle rooms FAILED so DungeonMap can draw its FAILED room state (a red X)
- * on them until the run ends. Visual only: reads the map item, the tab list and chat; never clicks or sends anything.
- *
- * Signals (most reliable first):
- *  1. Hypixel's own map: a failed puzzle room carries a red (map colour 18) cross where cleared rooms carry a
- * white/green tick. DungeonMap.roomTick reads it as Tick.FAILED (the DungeonMap draws CROSS for that colour).
- *     It names the exact room, so it is what places the X. We latch it so the X stays until the run ends.
- *  2. Tab list "Puzzles: (N)" entries " Name: [✖]" (parsed by PuzzleHud.parse). Names the puzzle, not the room:
- *     it is bound to a room through the cell where the failing player stood (from a matching chat line) or the
- *     one new map cross that appeared.
- *  3. Chat "PUZZLE FAIL! <player> ..." / Oruo's quiz fail (PlusDungeonLogic.puzzleFailer): gives the player, and for
- *     a few messages the puzzle. The player's map marker cell (if it is a puzzle-coloured room) is the room.
- * Cleared per room (hotfix3) when the failed puzzle is reset with Architect's First Draft: the chat line saying so
- * ([parseReset], tolerant: exact wording not in any log yet) or the tab entry going from [✖] back to unsolved.
- * Only puzzle rooms are cleared; a reset elsewhere does nothing.
- * Reset on the run start line (Mort), the end-of-run "> EXTRA STATS <" line and on world change.
  */
 package dev.ashtonite365.apex.features.dungeon
 

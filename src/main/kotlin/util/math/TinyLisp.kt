@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: a tiny evaluator for the Lisp-style formulas in the item repo's constants/hotmlayout.json
- * (numbers, strings, keywords, symbols, if, defun and the arithmetic the repo uses). Written for Apex;
- * no external Lisp library is used or bundled.
  */
 package dev.ashtonite365.apex.util.math
 

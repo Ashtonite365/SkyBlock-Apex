@@ -1,20 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, per-chunk frustum culling inside far regions (pure Kotlin, unit-tested).
- *
- * The renderer tests each 8x8-chunk region against the game's cull frustum first (unchanged). A region that lies only
- * partly on screen (it straddles a screen edge, or reaches behind the camera) was drawn whole; with this, each of its
- * chunks is tested on its own and a chunk that lies wholly off screen is left out.
- *
- * Own plane test: the four side planes (left, right, bottom, top) of the projection x view-rotation matrix, in
- * camera-relative coordinates. The near and far planes are not used (they depend on the depth convention, and the far
- * distance is handled elsewhere); the four side planes alone already exclude everything behind the camera. A chunk is
- * skipped only when its box (its own lowest to highest drawn block, grown by [SLACK] block on every side for models
- * and fluids that reach past their block) is wholly outside one plane even after that plane is tilted outwards by
- * [ANGLE_MARGIN] radians (view bobbing and small differences between the cull and the drawn projection). Frames where
- * the drawn view can differ a lot from the matrix (hurt / death tilt, nausea or portal warp, a captured debug
- * frustum, panoramic screenshots) do not use it at all: the caller skips the per-chunk test then.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

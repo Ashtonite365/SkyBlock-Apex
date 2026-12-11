@@ -149,12 +149,15 @@ abstract class TileMenuView<M : Any>(screen: AbstractContainerScreen<*>) : ApexV
 		if (room > 6) ctx.text(font, MenuTheme.fit(title, room, font::width), r.title.x, r.title.y, MenuTheme.WHITE)
 		if (badge != null) ctx.text(font, badge, r.title.x + r.title.w - bw, r.title.y, MenuTheme.GOLD)
 		if (t.sub != null) {
+
+			val sub = dev.ashtonite365.apex.features.menus.support.MenuText.dropRequires(t.sub)
+			val subAlts = t.subAlts.map(dev.ashtonite365.apex.features.menus.support.MenuText::dropRequires)
 			val b = r.sub
 			if (b == null) cut = true
 			else {
-				val s = TileText.pick(listOf(t.sub) + t.subAlts, b.w, font::width)
-				if (s != t.sub) cut = true
-				ctx.text(font, s ?: MenuTheme.fit(t.subAlts.lastOrNull() ?: t.sub, b.w, font::width), b.x, b.y, t.colour)
+				val s = TileText.pick(listOf(sub) + subAlts + dev.ashtonite365.apex.features.menus.support.CardText.short(sub), b.w, font::width)
+				if (s != sub) cut = true
+				ctx.text(font, s ?: MenuTheme.fit(subAlts.lastOrNull() ?: sub, b.w, font::width), b.x, b.y, t.colour)
 			}
 		}
 		if (t.fraction != null) r.bar?.let { b ->
@@ -182,7 +185,8 @@ abstract class TileMenuView<M : Any>(screen: AbstractContainerScreen<*>) : ApexV
 	protected fun tooltip(ctx: GuiGraphicsExtractor, mx: Int, my: Int) {
 		val s = hoverSlot
 		val tip = hoverTip
-		if (tip != null) ctx.setComponentTooltipForNextFrame(font, tip.map { Component.literal(it) }, mx, my)
+
+		if (tip != null) ctx.setComponentTooltipForNextFrame(font, dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(s?.let { stacks[it] }, tip), mx, my)
 		else if (s != null) stacks[s]?.let { ctx.setComponentTooltipForNextFrame(font, Screen.getTooltipFromItem(Client.game, it), mx, my) }
 		hoverSlot = null; hoverTip = null
 	}

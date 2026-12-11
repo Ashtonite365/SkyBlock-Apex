@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): pure layout helpers for the bazaar menu and its tabs (no Minecraft state, unit tested).
- * Shared by the custom menus (header columns, empty-state text); the Bazaar pages lay out with BzPageLayout.
  */
 package dev.ashtonite365.apex.features.apexbzmenu
 

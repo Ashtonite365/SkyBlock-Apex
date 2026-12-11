@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Hide Players (Render). Stops other real players from being drawn: body, armour, held items, cape,
- * cosmetics, nametag and shadow all go, because the entity is rejected at the render dispatcher's first check
- * (EntityRenderDispatcher.shouldRender, hook: dev.ashtonite365.apex.mixins.MiscRenderPatches via MiscRender.shouldHide).
- * Hypixel NPCs (UUID v2 or no tab-list entry), invisible players and the local player are never touched.
- * Render only: hit boxes, clicks, ray casts and collision are unchanged (a hidden player still blocks hits, as in
- * vanilla). Replaces the old Miscellaneous "Hide Far Players" (see [HidePlayersLogic.foldOldFarPlayers]).
- * Original implementation.
  */
 package dev.ashtonite365.apex.features.render
 

@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * APEX-26.3 PORT: optionally skip Hypixel's server resource pack. Original implementation written for this port.
  */
 package dev.ashtonite365.apex.mixins;
 

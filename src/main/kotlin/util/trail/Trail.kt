@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail: keeps a short in-memory trail of recent log output and breadcrumbs, and writes it to
- * logs/apex-trail/ only when something goes wrong (an ERROR log line, an uncaught exception, a crash report).
- * Client-only diagnostics: nothing is sent anywhere and nothing in the game changes.
  */
 package dev.ashtonite365.apex.util.trail
 

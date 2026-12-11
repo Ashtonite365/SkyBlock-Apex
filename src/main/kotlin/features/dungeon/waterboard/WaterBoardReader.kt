@@ -1,23 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Water Board reader. Written from scratch from the room as seen in game; pure (reads blocks through
- * [BlockView], so tests and saved dumps use the same code as the live game).
- *
- * Finding the board (no fixed coordinates, any rotation):
- * 1. The door row: purple/orange/blue/lime/red wool in one straight horizontal line at the foot of the board wall
- *    (wool with glass right above it is the floor pattern, not the row).
- * 2. The board side: the side of that line whose wall layers hold the most channel cells and gate blocks.
- * 3. The channel layer: the wall layer (counted from the row) with the most open cells that are closed in front
- *    (glass) and behind (back wall), plus gate blocks in it.
- * 4. The board: the connected open/gate-block region of that layer around the row. Its highest cell is the inlet.
- * 5. Gate blocks: a gate material in the channel cell = closed; the same material just behind (or in front of) an
- *    open channel cell = open. Flipping a gate lever swaps every block of that material.
- * 6. Levers: a lever on a gate material block is that gate's lever; the other lever (furthest from the wall) is the
- *    water lever. Lever "powered" = water on (cross-checked live against the inlet, see [LeverPolarity]).
- * 7. Doors: the row wool's column. Water in the board's lowest cells of that column (or next to wool inside the
- *    layer) reaches the door. Other wool of the five colours in the room (under the glass floor, the pit) is the
- *    gate state shown in the room; it changing marks a door done.
  */
 package dev.ashtonite365.apex.features.dungeon.waterboard
 

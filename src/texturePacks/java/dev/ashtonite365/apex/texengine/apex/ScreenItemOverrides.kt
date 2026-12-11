@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: item models that apply only inside screens with a matching title (SPEC §2.5).
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * APEX-26.3 PORT: parsers and data models for the upcoming Jerry, Crimson Isle and Rift features.
- * Original implementation written for this port from feature descriptions only (similar features exist in
- * and); no code copied. Pure functions only: the timers, trackers, HUDs and alerts that use
- * them will be built on the shared systems (CATEGORY-API.md) once those are on this branch's base.
- * Chat wording is best effort and still needs in-game confirmation.
  */
 package dev.ashtonite365.apex.features.parsers
 

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Builds the bundled dungeon room identity data, assets/apex/dungeon-rooms/secret-rooms.json, from the BSD-3 room list
+# (tools/secret-rooms-src/kit-rooms.json: names, types, shapes, core hashes, secret and crypt counts; see NOTICE and
+# LICENSES/BSD-3-Clause.txt). Only those fields are kept: no secret, wall or waypoint positions are bundled.
+# Usage: build-secret-rooms.py kit-rooms.json out.json
 import json, sys
 
 FIELDS = ("name", "type", "shape", "cores", "maxSecrets", "crypts")

@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Croesus menu helpers (options of the dungeon chest profit feature).
- * - Runs are tinted by state: green = no chest opened, yellow = some opened.
- * - A green "K" marks runs where a Kismet Feather was used (struck-through Kismet line).
- * - Reroll confirmation: the first click on "Reroll Chest" is swallowed with a hint; a second click within 3 s goes
- *   through. Nothing is ever clicked for the player.
  */
 package dev.ashtonite365.apex.features.dungeon
 

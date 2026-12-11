@@ -16,13 +16,17 @@ enum class Style(val id: String, val label: String) {
 	companion object { fun of(id: String?) = entries.firstOrNull { it.id == id } ?: SKYGLASS }
 }
 
-enum class StyleChoice(val label: String, val style: Style?) {
-	SKYGLASS("Skyglass", Style.SKYGLASS), FORGE("Forge", Style.FORGE), VANILLA("Vanilla", null);
+enum class StyleChoice(val id: String, val label: String, val style: Style?) {
+	SKYGLASS("skyglass", "Skyglass", Style.SKYGLASS), FORGE("forge", "Forge", Style.FORGE), HYPIXEL("hypixel", "Hypixel", null);
 	companion object {
 
-		fun of(s: StyleState): StyleChoice = if (!s.customMenus) VANILLA else if (s.style == Style.FORGE) FORGE else SKYGLASS
+		fun of(s: StyleState): StyleChoice = if (!s.customMenus) HYPIXEL else when (s.style) { Style.FORGE -> FORGE; Style.SKYGLASS -> SKYGLASS }
 
 		fun apply(s: StyleState, c: StyleChoice): StyleState = if (c.style == null) s.copy(customMenus = false) else s.copy(customMenus = true, style = c.style)
+
+		fun ofId(id: String?): StyleChoice? = when (id?.trim()?.lowercase()) {
+			"skyglass" -> SKYGLASS; "forge" -> FORGE; "hypixel", "vanilla" -> HYPIXEL; else -> null
+		}
 	}
 }
 
@@ -56,6 +60,7 @@ data class StyleState(
 object StyleCodec {
 	private val json = Json { prettyPrint = true }
 	fun encode(s: StyleState): String = json.encodeToString(JsonObject.serializer(), JsonObject(mapOf(
+		"theme" to JsonPrimitive(StyleChoice.of(s).id),
 		"style" to JsonPrimitive(s.style.id),
 		"forge-mode" to JsonPrimitive(s.forgeMode.id),
 		"animate" to JsonPrimitive(s.animate),
@@ -69,8 +74,11 @@ object StyleCodec {
 		val o = runCatching { Json.parseToJsonElement(text ?: "").jsonObject }.getOrNull() ?: return StyleState()
 		fun str(k: String) = runCatching { o[k]?.jsonPrimitive?.content }.getOrNull()
 		fun bool(k: String, d: Boolean) = runCatching { o[k]?.jsonPrimitive?.booleanOrNull }.getOrNull() ?: d
-		return StyleState(Style.of(str("style")), ForgeMode.of(str("forge-mode")), bool("animate", true),
+		val base = StyleState(Style.of(str("style")), ForgeMode.of(str("forge-mode")), bool("animate", true),
 			MenuAnim.of(str("animation")), bool("reduce-motion", false), bool("style-all-chests", true), bool("inventory-button", true), bool("custom-menus", true))
+
+		val theme = StyleChoice.ofId(str("theme")) ?: StyleChoice.ofId(str("style"))?.takeIf { it == StyleChoice.HYPIXEL }
+		return if (theme == null) base else StyleChoice.apply(base, theme)
 	}
 }
 
@@ -99,20 +107,30 @@ object MenuStyle {
 	fun setStyle(s: Style) = update { it.copy(style = s) }
 
 	fun choose(c: StyleChoice) {
-		val was = state.customMenus
+		val before = state
 		update { StyleChoice.apply(it, c) }
-		if (was == state.customMenus) return
-
-		if (state.customMenus) refreshScreen() else showVanillaInPlace()
+		themeChanged(before, state)
 	}
-	fun setCustomMenus(on: Boolean) = choose(if (on) StyleChoice.of(state.copy(customMenus = true)) else StyleChoice.VANILLA)
+	fun setCustomMenus(on: Boolean) = choose(if (on) StyleChoice.of(state.copy(customMenus = true)) else StyleChoice.HYPIXEL)
+
+	fun themeChanged(before: StyleState, after: StyleState) {
+		if (before.customMenus && !after.customMenus) showVanillaInPlace()
+		else if (!before.customMenus && after.customMenus) refreshScreen()
+		val was = StyleChoice.of(before); val now = StyleChoice.of(after)
+		if (was != now || before.forgeMode != after.forgeMode) rebuildApexScreen(was, now)
+	}
 
 	var showVanillaInPlace: () -> Unit = {
 		runCatching {
-			(dev.ashtonite365.apex.util.Client.screen as? net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<*>)?.customGui = null
+			val sc = dev.ashtonite365.apex.util.Client.screen as? net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<*>
+			if (sc != null) {
+				dev.ashtonite365.apex.features.menus.MenuSessions.retireAll(sc)
+				if (sc.customGui is dev.ashtonite365.apex.features.menus.MenuFront) sc.customGui = null
+			}
 		}
 	}
 
+	/** Custom menus turned back on: the open chest gets its Apex view again by re-initialising it client-side. Tests swap it. */
 	var refreshScreen: () -> Unit = {
 		runCatching {
 			val sc = dev.ashtonite365.apex.util.Client.screen as? net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<*>
@@ -121,18 +139,37 @@ object MenuStyle {
 		}
 	}
 
-	fun wrapAllAfter(s: StyleState, on: Boolean): StyleState = if (on) s.copy(wrapAll = true, customMenus = true) else s.copy(wrapAll = false)
-	fun setWrapAll(on: Boolean) {
-		val was = state.customMenus
-		update { wrapAllAfter(it, on) }
-		if (was != state.customMenus || state.customMenus) refreshScreen()
+	var rebuildApexScreen: (StyleChoice, StyleChoice) -> Unit = { was, now ->
+		runCatching {
+			val sc = dev.ashtonite365.apex.util.Client.screen
+			(sc as? ThemeAware)?.onThemeChanged(was, now)
+			((sc as? net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<*>)?.customGui as? ThemeAware)?.onThemeChanged(was, now)
+		}
 	}
 
-	fun toggleForgeMode() = update { it.copy(forgeMode = if (it.forgeMode == ForgeMode.DARK) ForgeMode.LIGHT else ForgeMode.DARK) }
+	fun wrapAllAfter(s: StyleState, on: Boolean): StyleState = if (on) s.copy(wrapAll = true, customMenus = true) else s.copy(wrapAll = false)
+	fun setWrapAll(on: Boolean) {
+		val before = state; val was = state.customMenus
+		update { wrapAllAfter(it, on) }
+		if (was != state.customMenus || state.customMenus) refreshScreen()
+		if (StyleChoice.of(before) != StyleChoice.of(state)) rebuildApexScreen(StyleChoice.of(before), StyleChoice.of(state))
+	}
+
+	fun toggleForgeMode() {
+		val before = state
+		update { it.copy(forgeMode = if (it.forgeMode == ForgeMode.DARK) ForgeMode.LIGHT else ForgeMode.DARK) }
+		themeChanged(before, state)
+	}
 
 	fun resetForTests() { loaded = null }
 
-	val palette: StylePalette get() = StylePalette.of(state)
+	val palette: StylePalette get() = StylePalette.forApex(state)
+
+	val apexPalette: StylePalette get() = StylePalette.forApex(state)
 
 	fun clearOutsideNow(): Boolean = palette.clearOutside && net.minecraft.client.Minecraft.getInstance().level != null
+}
+
+interface ThemeAware {
+	fun onThemeChanged(was: StyleChoice, now: StyleChoice)
 }

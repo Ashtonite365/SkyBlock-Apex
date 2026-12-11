@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: alerts when the dungeon room you are in gets its white (cleared) or green (all secrets) check mark.
- * Reads the vanilla map item in hotbar slot 9 through DungeonMap's read-only grid / tick helpers. No network.
  */
 package dev.ashtonite365.apex.features.kit.dungeon
 

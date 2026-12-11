@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: clean-room Apex implementation of the dungeon key and door helpers.
- * Key Highlight (⚠, off by default) boxes the floating Wither/Blood key; Key Spawn Alert shows a local alert when one
- * appears. Nearest Locked Door (⚠, off by default) boxes the next still-locked wither door (coal) or blood door
- * (red terracotta) reachable from the rooms you can walk to ([DoorLogic.nextDoor]), found by probing the fixed door
- * slots of the 32-block room grid. With Key Path (⚠) it also draws a walking route around walls to that door while
- * you hold its key (the shared A*, [BlockPathPlanner], limited to the rooms on the route). A door is latched as open
- * the moment it opens (chat line or falling-block animation) and is never drawn again, so the vanilla opening
- * animation renders normally. Throttled "[ApexDoorPath]" log lines explain a missing route from latest.log.
  */
 package dev.ashtonite365.apex.features.kit.dungeon
 

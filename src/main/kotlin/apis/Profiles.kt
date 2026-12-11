@@ -140,3 +140,4 @@ enum class CollectionCategory(
 }
 
 @Serializable data class MowojangNameLookup(val name: String, val id: UUID)
+

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, which blocks connect and how. Our own small rule set: one rule per block (same
- * group, optionally the same axis, a plane restriction per texture). No game client classes, so it is unit-testable.
  */
 package dev.ashtonite365.apex.features.render.connected
 
@@ -46,7 +43,7 @@ object ConnectRules {
 
 		for (stage in listOf("copper_block", "exposed_copper", "weathered_copper", "oxidized_copper"))
 			add(Def(ConnectFamily.BLOCKS, listOf(stage, "waxed_$stage"), mapOf(tex(stage) to ALL)))
-		for (b in listOf("iron_block", "gold_block", "diamond_block", "lapis_block", "netherite_block", "smooth_stone"))
+		for (b in listOf("iron_block", "gold_block", "diamond_block", "lapis_block", "netherite_block", "smooth_stone", "redstone_block", "emerald_block"))
 			add(Def(ConnectFamily.BLOCKS, listOf(b), mapOf(tex(b) to ALL)))
 		add(Def(ConnectFamily.BLOCKS, listOf("quartz_block"), mapOf(tex("quartz_block_side") to ALL, tex("quartz_block_top") to ALL)))
 		for (p in listOf("andesite", "diorite", "granite", "deepslate", "blackstone", "tuff", "cinnabar", "sulfur"))

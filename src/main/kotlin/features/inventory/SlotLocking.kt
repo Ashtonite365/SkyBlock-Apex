@@ -231,7 +231,7 @@ object SlotLocking {
 	private var slotOverride: Slot? = null
 
 	private fun hoveredSlot(screen: AbstractContainerScreen<*>): Slot? =
-		slotOverride ?: screen.castAccessor().focusedSlot_Apex
+		slotOverride ?: screen.castAccessor().apexHoveredSlot
 
 	@Subscribe
 	fun forgetGestureOnScreenChange(event: ScreenChangeEvent) = gesture.forget()
@@ -257,7 +257,7 @@ object SlotLocking {
 		val screen = Client.containerScreen ?: return
 
 		val drawn = runCatching { (screen.customGui as? MenuFront)?.session?.view?.hoveredRealSlot() }.getOrNull()
-		val slot = lockTarget(screen.castAccessor().focusedSlot_Apex, drawn)
+		val slot = lockTarget(screen.castAccessor().apexHoveredSlot, drawn)
 		apply(gesture.released(slot, event.matches(TConfig.bindKey), event.matches(TConfig.lockSlotKey)))
 	}
 
@@ -291,7 +291,7 @@ object SlotLocking {
 	fun handleLockKeyFromApexMenu(screen: AbstractContainerScreen<*>, key: net.minecraft.client.input.KeyEvent, drawnSlot: Slot? = null): Boolean {
 		val ev = HandledScreenKeyPressedEvent(screen, GenericInputAction.of(key), InputModifiers.of(key))
 		if (!isLockKey(ev)) return false
-		val target = lockTarget(screen.castAccessor().focusedSlot_Apex, drawnSlot) ?: return false
+		val target = lockTarget(screen.castAccessor().apexHoveredSlot, drawnSlot) ?: return false
 		slotOverride = target
 		try { lockKeyDown(ev); itemLockKey(ev) } finally { slotOverride = null }
 		return true
@@ -302,7 +302,7 @@ object SlotLocking {
 	@Subscribe
 	fun drawBindings(event: HandledScreenForegroundEvent) {
 		if (event.screen.customGui != null) return
-		val hovered = event.screen.castAccessor().focusedSlot_Apex
+		val hovered = event.screen.castAccessor().apexHoveredSlot
 		val boxes = SlotLinkOverlay.realSlotBoxes(event.screen)
 		val frame = SlotLinkOverlay.planFrame(boxes, SlotLinkOverlay.liveState(), SlotLinkOverlay.inventoryIndex(hovered),
 			TConfig.bindLines, SlotLinkOverlay.inventoryIndex(pendingBindSlot))

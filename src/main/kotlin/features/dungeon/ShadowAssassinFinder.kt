@@ -1,23 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Shadow Assassin Finder for SkyBlock Apex (26.3 port). Written from scratch, no code copied.
- * Risky: riskyToggle (RiskLevel.RISKY), so it is off by default, shows the ⚠ label and goes through the one-time
- * RiskDisclaimer like every other through-walls highlight (BloodMobEsp, starred mobs).
- * Dungeons only. Highlights Shadow Assassins (by name tag) and, as an option, any other invisible mob, through walls.
- * Render path: WorldDraw.box (COLORED_OMNIPRESENT_QUADS) or, as an option, the 12 box edges through
- * WorldDraw.line (OMNIPRESENT_LINES), the same paths BloodMobEsp and the starred-mob outline use.
- * Jump effect (Ashton, 18 Oct 2026; option of this feature rather than a new one, its own ⚠ toggle, off by default):
- * when a Shadow Assassin teleports (moves more than [JumpTracker.MIN_JUMP] blocks between two ticks, or vanishes and
- * reappears elsewhere within [JumpTracker.VANISH_MS]), a short tidal ripple of rings is drawn on the floor where it
- * left and where it landed, for [JumpTracker.WAVE_MS]. Dungeons only. Lines through WorldDraw.line.
- * Jump path (Ashton, 25 Oct 2026): the effect now follows the whole teleport. A pulse (a hoop facing the travel
- * direction plus a short bright streak) travels from where the Shadow Assassin left to where it landed, a faint
- * trail line joins the two for the whole effect, the departure / landing ripples are bigger, and everything fades
- * out over the last part of [TConfig.jumpDuration] instead of vanishing. Colour, line thickness and duration are
- * options. The tracker records the last position seen every tick and also catches teleports the client smooths
- * over a few ticks (the per-tick steps are each short but fast and add up to a jump), and an assassin that turns
- * invisible or despawns and reappears elsewhere within [JumpTracker.VANISH_MS].
  */
 package dev.ashtonite365.apex.features.dungeon
 

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: when the model manager switches to a newly baked model set, the engine's item
- * model index is rebuilt from that set's item models.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

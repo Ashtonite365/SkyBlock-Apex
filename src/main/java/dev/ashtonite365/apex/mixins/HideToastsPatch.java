@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): optional toast hider (see MiscExtras). Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

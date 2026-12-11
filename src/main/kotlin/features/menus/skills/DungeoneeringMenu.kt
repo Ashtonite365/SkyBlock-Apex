@@ -40,7 +40,7 @@ object DungeoneeringParser {
 		if (tracks.none { !it.isClass } && tracks.size < 2) return null
 		val extras = SkillLore.extras(slots, tracks.map { it.slot }.toSet()).filter { !it.first.equals("Not Coming Soon", true) }
 		val shown = tracks.map { it.slot }.toSet() + extras.map { it.second }
-		val tips = slots.filter { it.slot in shown }.associate { it.slot to (it.name to it.lore) }
+		val tips = slots.filter { it.slot in shown }.associate { it.slot to (it.rawName to it.rawLore) }
 		return DungeoneeringModel(tracks.filter { !it.isClass }, tracks.filter { it.isClass }, SkillLore.nav(slots), extras, tips)
 	}
 }

@@ -190,7 +190,7 @@ class SalvageView(screen: AbstractContainerScreen<*>) : HubView(screen, { Salvag
 			dev.ashtonite365.apex.Apex.logger.info("[ApexSalvage] box click '${t.name}' slot=${t.slot} button=$b container=${screen.menu.containerId} -> one click (ApexClickDelay)")
 			press(m, t, b)
 		}
-		if (hov) ctx.setComponentTooltipForNextFrame(font, (listOf(t.name) + t.tooltip.ifEmpty { t.info }).map { Component.literal(it) }, mx, my)
+		if (hov) ctx.setComponentTooltipForNextFrame(font, dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(stacks[t.slot], listOf(t.name) + t.tooltip.ifEmpty { t.info }), mx, my)
 	}
 }
 

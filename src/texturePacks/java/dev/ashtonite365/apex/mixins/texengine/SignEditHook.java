@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: a screen layout's sign background and the four sign line offsets.
- * The background replaces the vanilla board and is drawn at its own coordinates, relative to the sign centre
- * (the pose vanilla set up for the board). Each line's text, selection highlight and cursor move by the
- * line's offset, so editing still lines up with the moved text.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

@@ -65,6 +65,13 @@ object VanillaStyleDropdown {
 	fun paintHead(c: dev.ashtonite365.apex.features.menus.style.StyleCanvas, p: dev.ashtonite365.apex.features.menus.style.StylePalette?,
 		label: String, x: Int, y: Int, w: Int, h: Int, hover: Boolean, open: Boolean) {
 		val ty = y + (h - 8) / 2
+		if (p != null && p.vanilla) {
+			val st = dev.ashtonite365.apex.features.menus.style.StyleWidgets.press(hover, false, open)
+			dev.ashtonite365.apex.features.menus.style.Vanilla.button(c, x, y, w, h, "", st)
+			c.text(label, x + 6, ty, dev.ashtonite365.apex.features.menus.style.Vanilla.BUTTON_TEXT, true)
+			c.text("▾", x + w - 10, ty, dev.ashtonite365.apex.features.menus.style.Vanilla.BUTTON_TEXT, true)
+			return
+		}
 		if (p != null) {
 			val look = dev.ashtonite365.apex.features.menus.style.StyleWidgets.buttonLook(p, dev.ashtonite365.apex.features.menus.style.StyleWidgets.press(hover, false, open))
 			dev.ashtonite365.apex.features.menus.style.Shapes.pill(c, x, y, w, h, look.fill, look.border)
@@ -152,8 +159,8 @@ object VanillaStyleDropdown {
 	fun install(screen: Screen) {
 		if (screen !is AbstractContainerScreen<*>) return
 		if (!wanted(screen is InventoryScreen, screen is ContainerScreen, dev.ashtonite365.apex.util.SkyBlockSession.inSkyBlock, MenuStyle.state.customMenus)) return
-		val acc = screen as dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
-		val d = Dropdown({ intArrayOf(acc.x_Apex, acc.y_Apex, acc.backgroundWidth_Apex) }, { screen.width to screen.height })
+		val acc = screen as dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
+		val d = Dropdown({ intArrayOf(acc.apexLeft, acc.apexTop, acc.apexImageWidth) }, { screen.width to screen.height })
 		d.sync()
 		Screens.getWidgets(screen).add(d)
 		DropdownLayer.attach(screen, d)

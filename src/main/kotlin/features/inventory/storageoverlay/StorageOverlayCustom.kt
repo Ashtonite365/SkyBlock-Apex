@@ -17,7 +17,7 @@ import dev.ashtonite365.apex.features.menus.MenuPress
 import dev.ashtonite365.apex.features.menus.MenuTheme
 import dev.ashtonite365.apex.features.menus.support.InventoryPanel
 import dev.ashtonite365.apex.features.menus.support.MenuButtons
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.accessors.castAccessor
 import dev.ashtonite365.apex.util.customgui.CustomGui
 import dev.ashtonite365.apex.util.stackUnderCursor
@@ -125,8 +125,8 @@ class StorageOverlayCustom(val handler: StorageMenuHandle, val screen: Container
 		syncLivePage()
 		overview.init(screen.width, screen.height)
 		val accessor = screen.castAccessor()
-		accessor.x_Apex = overview.geometry.frameX
-		accessor.y_Apex = overview.geometry.frameY
+		accessor.apexLeft = overview.geometry.frameX
+		accessor.apexTop = overview.geometry.frameY
 
 	}
 
@@ -172,7 +172,7 @@ class StorageOverlayCustom(val handler: StorageMenuHandle, val screen: Container
 		syncLivePage()
 		with(overview) {
 			paintFrames(drawContext)
-			paintPages(drawContext, mouseX, mouseY, openPage, pageSlots, Point(accessor.x_Apex, accessor.y_Apex))
+			paintPages(drawContext, mouseX, mouseY, openPage, pageSlots, Point(accessor.apexLeft, accessor.apexTop))
 		}
 		if (onPage) drawNav(drawContext, mouseX, mouseY)
 		overview.paintBackArrow(drawContext, mouseX, mouseY)
@@ -184,8 +184,8 @@ class StorageOverlayCustom(val handler: StorageMenuHandle, val screen: Container
 		val accessor = screen.castAccessor()
 
 		val target = (placement(slot) as? StorageClickLogic.Placement.Player)?.let { overview.getPlayerInventorySlotPosition(it.index) }
-		slot.x = target?.let { it.first - accessor.x_Apex } ?: HIDDEN
-		slot.y = target?.let { it.second - accessor.y_Apex } ?: HIDDEN
+		slot.x = target?.let { it.first - accessor.apexLeft } ?: HIDDEN
+		slot.y = target?.let { it.second - accessor.apexTop } ?: HIDDEN
 	}
 
 	override fun mouseScrolled(mouseX: Double, mouseY: Double, horizontalAmount: Double, verticalAmount: Double): Boolean = when {

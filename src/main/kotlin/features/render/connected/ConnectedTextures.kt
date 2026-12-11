@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures (Render settings "Connected Glass" and "Connected Blocks"). Glass, stained glass,
- * tinted glass and panes, and a set of framed full blocks, draw as one surface with their neighbours in near terrain.
- * Apex Far Terrain draws them plain (see [FarPlain]) unless "Connected textures in far terrain" is on ([FarConnect]). Tiles are generated at runtime from the loaded textures.
- * Written from scratch; the idea is credited in the Credits menu.
  */
 package dev.ashtonite365.apex.features.render.connected
 

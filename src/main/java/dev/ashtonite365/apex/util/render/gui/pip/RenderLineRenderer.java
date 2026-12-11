@@ -3,7 +3,7 @@ package dev.ashtonite365.apex.util.render.gui.pip;
 import org.joml.Vector3f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import dev.ashtonite365.apex.mixins.accessor.AccessorGameRenderer;
+import dev.ashtonite365.apex.mixins.access.GameRendererAccess;
 import dev.ashtonite365.apex.util.render.state.gui.RenderLineState;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
 import net.minecraft.client.Minecraft;
@@ -57,7 +57,7 @@ public final class RenderLineRenderer extends PictureInPictureRenderer<RenderLin
 		var options = current.optionsRenderState;
 		var level = current.levelRenderState;
 		Vec3 camera = level.cameraRenderState != null && level.cameraRenderState.pos != null ? level.cameraRenderState.pos : Vec3.ZERO;
-		((AccessorGameRenderer) renderer).getGlobalSettingsUniform_Apex().update(
+		((GameRendererAccess) renderer).getApexGlobalSettings().update(
 			width, height, options.glintStrength, level.gameTime, level.worldPartialTicks,
 			options.menuBackgroundBlurriness, camera, options.textureFiltering == TextureFilteringMethod.RGSS);
 	}

@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons F5/M5 Livid finder, rebuilt (replaces the old one-block finder in PuzzleSolvers.kt).
- * Every re-check reads the indicator wool/stained glass above the boss room, maps its colour to the Livid, and boxes
- * that Livid's player entity (or the space under its coloured nametag). Rules are in LividLogic.kt (pure, tested).
- * Ideas and reference positions, and (see LividLogic.kt and CREDITS.md); no code copied.
- * Visual only: never clicks, attacks or sends anything. Setting: puzzle-solvers.livid (⚠ grey area, default off).
  */
 package dev.ashtonite365.apex.features.dungeon
 

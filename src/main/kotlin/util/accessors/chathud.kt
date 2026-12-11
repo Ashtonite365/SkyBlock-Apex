@@ -4,6 +4,6 @@ package dev.ashtonite365.apex.util.accessors
 
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.client.multiplayer.chat.GuiMessage
-import dev.ashtonite365.apex.mixins.accessor.AccessorChatHud
+import dev.ashtonite365.apex.mixins.access.ChatComponentAccess
 
-val ChatComponent.messages: MutableList<GuiMessage> get() = AccessorChatHud::class.java.cast(this).messages_apex
+val ChatComponent.messages: MutableList<GuiMessage> get() = ChatComponentAccess::class.java.cast(this).apexAllMessages

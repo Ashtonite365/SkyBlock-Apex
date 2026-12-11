@@ -131,7 +131,7 @@ object P2bCorpus {
 	}
 
 	private val supplyLines = List(300) {
-		val n = listOf("Ashton", "a", "x".repeat(16), "x".repeat(17), "Name_1", "", "Two Words").pick()
+		val n = listOf("Jordan", "a", "x".repeat(16), "x".repeat(17), "Name_1", "", "Two Words").pick()
 		when (r.nextInt(6)) {
 			0 -> "${ranks.pick()}$n recovered one of Elle's supplies! (${r.nextInt(0, 12)}/${r.nextInt(0, 12)})"
 			1 -> "$n recovered one of Elle's supplies! (${r.nextInt(0, 10)}/6)"

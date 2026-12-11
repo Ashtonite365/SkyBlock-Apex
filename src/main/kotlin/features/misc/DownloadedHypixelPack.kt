@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: the game side of HypixelPackDownload.kt, in every build. Replaces the bundled "Hypixel SkyBlock
- * (built-in copy)" pack: the same keep-list ([BuiltinHypixelPack.serves]) is applied to Hypixel's own pack, downloaded
- * from Hypixel's API, checked against Hypixel's SHA-1 and cached under config/apex/cache/; the cached copy is offered
- * to the client pack list exactly like the built-in copy was (required, top of the client packs, so Hypixel's live
- * server pack still sits above it and the "Skip Hypixel Resource Pack" toggles behave as before).
- * Download off the main thread with timeouts; no automatic retries. Failures fall back silently to the last good cache
- * (log only). Only with no cache at all: one toast per session; /apex hypixelpack retries and links to Hypixel.
  */
 package dev.ashtonite365.apex.features.misc
 
@@ -50,6 +42,7 @@ object DownloadedHypixelPack : RepositorySource {
 	@Volatile private var reloadPending = false
 	@Volatile private var noticePending = false
 	@Volatile private var unavailablePending = false
+	@Volatile private var recoveredPending = 0
 	private val gate = RetryGate()
 	private val policy = PackNoticePolicy()
 
@@ -75,6 +68,11 @@ object DownloadedHypixelPack : RepositorySource {
 		override fun ready(root: Path, downloaded: Boolean) {
 			if (DownloadedHypixelPack.root != root) reloadPending = true
 			DownloadedHypixelPack.root = root
+		}
+
+		override fun recovered(files: List<String>) {
+			Apex.logger.warn("Hypixel SkyBlock pack: the keep-list had dropped " + files.size + " file(s) its fonts/shaders need; recovered from the downloaded zip: " + files.joinToString(", "))
+			recoveredPending = files.size
 		}
 
 		override fun unavailable(reason: String) {
@@ -122,6 +120,13 @@ object DownloadedHypixelPack : RepositorySource {
 				tr("apex.hypixelpack.notice.title", "Hypixel SkyBlock pack"),
 				tr("apex.hypixelpack.notice", "(C) Hypixel Inc., under its own licence, downloaded from Hypixel, not distributed by Apex"))
 		}
+		if (recoveredPending > 0) {
+			val n = recoveredPending
+			recoveredPending = 0
+			SystemToast.add(Client.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+				tr("apex.hypixelpack.recovered.title", "Apex"),
+				tr("apex.hypixelpack.recovered", "Recovered missing pack files:").append(Component.literal(" " + n)))
+		}
 		if (unavailablePending) {
 			unavailablePending = false
 			SystemToast.add(Client.gui.toastManager(), SystemToast.SystemToastId.PACK_LOAD_FAILURE,
@@ -144,9 +149,11 @@ object DownloadedHypixelPack : RepositorySource {
 
 	private fun currentRoot(): Path? {
 		root?.let { return it }
+
 		return runCatching {
-			cache.verified()?.let { cache.extract(it, HypixelPackFetcher.NOTICE) }
-		}.getOrNull()?.also { root = it }
+			cache.verified()?.let { cache.extractChecked(it, HypixelPackFetcher.NOTICE) }
+		}.onFailure { if (it is PackIncomplete) Apex.logger.warn("Hypixel SkyBlock pack in the cache is incomplete, continuing without it: " + it.message) }
+			.getOrNull()?.also { if (it.recovered.isNotEmpty()) notifier.recovered(it.recovered); root = it.root }?.root
 	}
 
 	override fun loadPacks(consumer: Consumer<Pack>) {

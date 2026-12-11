@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, debug-mode diagnostics (pure Kotlin, unit-tested).
- * Counters are cheap atomics that are always updated; the overlay, periodic log lines and the dump file only exist
- * while Debug Mode is on (see SurfaceDebug).
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

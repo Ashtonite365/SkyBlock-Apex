@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, WHEN a chunk passes between far terrain and the game (pure Kotlin, unit-tested).
- *
- * [SurfaceHandoff] says whether the game has a chunk at all; this file decides the order and timing, so the chunk on
- * screen always looks fully built and there is never a frame with nothing drawn:
- *
- *  * The game's freshly built chunk fades in from the fog colour (its "chunk fade-in" option) and a chunk it just
- *    re-meshed can be missing a section for a frame. Handing off on the first compiled frame showed that as a flash.
- *    So far terrain keeps the chunk until the game has built EVERY non-empty section, uploaded and drawable, then keeps
- *    it [HOLD_MS] longer (wall clock), and until the game's fade-in is complete. A rebuild or a section going missing
- *    during the wait restarts it. While far terrain holds a chunk, the game's own sections for it are held back (not
- *    drawn), so the two never overlap; see [SurfaceHandoffGeometry] for the pre-draw before the game drops a chunk.
- *  * Taking a chunk back is immediate: the frame the game no longer has it, far terrain draws its copy.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

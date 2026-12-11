@@ -1,20 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Special Zealot alert + Special Zealot path, both part of the Dragon Tracker / Zealot Counter
- * settings (Combat, ⚠, off by default). Original implementation.
- *
- * Detection:
- *  - Hypixel's chat line "A special Zealot has spawned nearby!" (formatting stripped, case and spacing tolerant);
- *  - an Enderman in the End (combat_3, which includes the Dragon's Nest) whose carried block is END_PORTAL_FRAME.
- *    The carried-block test is an idea from another mod's Special Zealot highlighter (CREDITS.md). Idea only, no code
- *    copied.
- * One alert per Special Zealot entity id; a short cooldown keeps the chat line and the entity sighting of the same
- * zealot from both firing.
- *
- * Path: a walking route from the player to the nearest live Special Zealot, planned by the shared block A*
- * ([BlockPathPlanner], the same planner and limits as the Fairy Soul line and the dungeon Key Path) and drawn with
- * [WorldDraw] like the Key Path. Display only: it never moves or clicks for you.
  */
 package dev.ashtonite365.apex.features.misc
 

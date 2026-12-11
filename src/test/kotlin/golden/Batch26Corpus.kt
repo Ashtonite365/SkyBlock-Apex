@@ -7,8 +7,8 @@ object Batch26Misc {
 	val tabLists: List<List<String>> by lazy {
 		val r = Random(2601)
 		val pool = listOf("Puzzles: (3)", " Puzzles: (2) ", "Puzzles: (0)", "Puzzles: (99999999999)", "Puzzles: (1)", "Puzzles:(1)", "puzzles: (1)",
-			"Creeper Beams: [✔] (Ashton)", " Three Weirdos: [✖] (Bob)", "Tic Tac Toe: [✦]", "???: [✦]", "Ice Fill: [✔]  ", "Water Board: [✔](x)", "Boulder: [?]",
-			"Quiz: [✔] (Ashton) extra", "Teleport Maze: [✦] ", " Higher Or Lower: [✖]", "Bomb Defuse: [✔] (Ash_ton)", "  Two Spaces: [✔]", "Name-Dash: [✔]", "", "Deaths: 3")
+			"Creeper Beams: [✔] (Jordan)", " Three Weirdos: [✖] (Bob)", "Tic Tac Toe: [✦]", "???: [✦]", "Ice Fill: [✔]  ", "Water Board: [✔](x)", "Boulder: [?]",
+			"Quiz: [✔] (Jordan) extra", "Teleport Maze: [✦] ", " Higher Or Lower: [✖]", "Bomb Defuse: [✔] (Jor_dan)", "  Two Spaces: [✔]", "Name-Dash: [✔]", "", "Deaths: 3")
 		List(250) { List(r.nextInt(0, 9)) { pool[r.nextInt(pool.size)] } }
 	}
 	val bossLines = listOf("[BOSS] Maxor: hi", "[BOSS] The Watcher: Congratulations", "[BOSS] The Watcherx", "[BOSS]Maxor", "[BOSS] ", "[BOSS]", " [BOSS] Maxor", "[boss] Maxor", "")

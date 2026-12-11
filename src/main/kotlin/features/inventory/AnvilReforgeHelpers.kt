@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): anvil combine helper and reforge filter. Inspired by similar helpers
- * in and (feature descriptions only); original implementation, no code copied.
- * The reforge filter never rerolls for you: it only blocks the reforge button once the wanted reforge is on.
  */
 package dev.ashtonite365.apex.features.inventory
 

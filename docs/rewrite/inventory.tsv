@@ -1611,6 +1611,8 @@ profile-viewer	show-dungeon-pbs	toggle	PROFILE_VIEWER	GUI	profile-viewer	gui.pro
 profile-viewer	register-stalk	toggle	PROFILE_VIEWER	GUI	profile-viewer	gui.profile-viewer.register-stalk				src/main/kotlin/features/profileviewer/ProfileViewer.kt
 profile-viewer	party-finder-stats	toggle	PROFILE_VIEWER	GUI	profile-viewer	gui.profile-viewer.party-finder-stats				src/main/kotlin/features/profileviewer/ProfileViewer.kt
 profile-viewer	looked-at-keybind	keyBindingWithDefaultUnbound	PROFILE_VIEWER	GUI	profile-viewer	gui.profile-viewer.looked-at-keybind			keybind	src/main/kotlin/features/profileviewer/ProfileViewer.kt
+profile-viewer	hypixel-api-fallback	toggle	PROFILE_VIEWER	GUI	profile-viewer	gui.profile-viewer.hypixel-api-fallback				src/main/kotlin/features/profileviewer/ProfileViewer.kt
+profile-viewer	hypixel-api-key	string	PROFILE_VIEWER	GUI	profile-viewer	gui.profile-viewer.hypixel-api-key				src/main/kotlin/features/profileviewer/ProfileViewer.kt
 fullbright	enabled	toggle	RENDER	Miscellaneous	fullbright	misc.fullbright.enabled				src/main/kotlin/features/render/Fullbright.kt
 fullbright	toggle-key	keyBindingWithDefaultUnbound	RENDER	Miscellaneous	fullbright	misc.fullbright.toggle-key			keybind	src/main/kotlin/features/render/Fullbright.kt
 no-fog	crimson-isle	toggle	RENDER	Miscellaneous	no-fog	misc.no-fog.crimson-isle				src/main/kotlin/features/render/NoFog.kt

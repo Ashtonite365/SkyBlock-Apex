@@ -47,6 +47,18 @@ object ModuleManager {
 		return byModule.mapValues { EventHandlesBinding(it.value) }
 	}
 
+	fun masterBindings(owners: Map<Any, List<SubscribedHandle<*>>>, holders: List<ManagedConfig>, table: ModuleTable): Map<String, ModuleBinding> {
+		val withMaster = table.modules.filter { it.master.isNotEmpty() }.map { it.key }.toSet()
+		val byModule = LinkedHashMap<String, MutableList<SubscribedHandle<*>>>()
+		for ((owner, handles) in owners) {
+			val holder = holders.filter { it.javaClass.enclosingClass == owner.javaClass }.singleOrNull() ?: continue
+			if (holder.name !in withMaster) continue
+			val switchable = handles.filter { h -> (h.bus.eventType as? Class<*>)?.simpleName !in ModuleLifecycle.ALWAYS_ON_EVENTS }
+			if (switchable.isNotEmpty()) byModule.getOrPut(holder.name) { mutableListOf() } += switchable
+		}
+		return byModule.mapValues { EventHandlesBinding(it.value) }
+	}
+
 	fun switches(holders: List<ManagedConfig>, table: ModuleTable): Map<String, Boolean> {
 		val out = LinkedHashMap(ModuleSwitches.current())
 		for (m in table.modules.filter { it.master.isNotEmpty() }) {
@@ -63,7 +75,11 @@ object ModuleManager {
 		val l = ModuleLoader(graph, bindings(handlesByOwner, holders, table))
 		l.adoptActive(graph.byId.keys)
 		loader = l
+		ModuleLifecycle.install(masterBindings(handlesByOwner, holders, table),
+			table.modules.filter { it.master.isNotEmpty() }.associate { it.key to it.master })
+		ModuleLifecycle.afterChange = ::refresh
 		refresh()
+		dev.ashtonite365.apex.events.ProfileSwitchEvent.subscribe("ModuleLifecycle:profile") { refresh() }
 		ModuleSwitches.listeners += ::refresh
 		dev.ashtonite365.apex.gui.config.DangerousSettings.listeners += ::refresh
 	}
@@ -75,6 +91,7 @@ object ModuleManager {
 		val states = ModuleStates(l.graph).evaluate(switches(holders, table), dev.ashtonite365.apex.gui.config.DangerousSettings.allowed)
 		for (e in l.apply(states)) if (e is LoaderEvent.Failed) Faults.reportFault("Module ${e.id} failed to switch", e.error)
 		applyGates(states)
+		ModuleLifecycle.sync(states)
 	}
 
 	fun applyGates(states: Map<String, ModuleState>, table: ModuleTable = ModuleTable.DEFAULT) {

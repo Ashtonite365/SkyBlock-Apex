@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H3): room-local coordinates for dungeon puzzle solvers. Local coordinates are x/z
- * relative to the room's blue-terracotta corner, with absolute y. Instead of trusting one rotation
- * convention, solvers try all four quarter turns and keep the one whose expected blocks are really there.
  */
 package dev.ashtonite365.apex.features.dungeon
 

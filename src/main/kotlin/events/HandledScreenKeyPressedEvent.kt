@@ -8,7 +8,7 @@ import dev.ashtonite365.apex.keybindings.GenericInputAction
 import dev.ashtonite365.apex.keybindings.InputModifiers
 import dev.ashtonite365.apex.keybindings.SavedKeyBinding
 
-sealed interface HandledScreenInputEvent  {
+sealed interface HandledScreenInputEvent   {
 	val screen: Screen
 	val input: GenericInputAction
 	val modifiers: InputModifiers

@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: the user's texture options. The config id, the option keys, their defaults and their
- * order are the ones existing saves and the settings screen use (SPEC §6), so settings carry over unchanged.
- * `model-overrides`, `legacy-cit` and `recolor-text` are kept for saved settings only: no engine has read them on
- * 26.3 (item overrides and legacy CIT files follow `enabled`; title colours and text replacements always apply).
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): fancy auction browser panel. Idea from other mods' fancy
- * auction browsers (feature descriptions only, see CREDITS.md); original implementation,
- * no code copied. Display only: it lists and sorts the auctions on the current Hypixel page and highlights
- * the hovered one; you still click the item in the Hypixel menu yourself.
- * Drawn in the Apex menu theme (MenuTheme + the AH menu accent), full item names (wider or two-line rows,
- * tooltip on hover), placed left of the Apex AH menu (or the vanilla chest) and hidden when there is no room.
  */
 package dev.ashtonite365.apex.features.auction
 
@@ -24,7 +17,7 @@ import dev.ashtonite365.apex.events.ClientInitEvent
 import dev.ashtonite365.apex.events.HandledScreenClickEvent
 import dev.ashtonite365.apex.events.ScreenRenderPostEvent
 import dev.ashtonite365.apex.events.SlotRenderEvents
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.repo.HypixelStaticData
 import dev.ashtonite365.apex.util.ApexFormatters
 import dev.ashtonite365.apex.util.Client
@@ -183,17 +176,17 @@ object AuctionBrowserPanel {
 		val pal = AhMenuSettings.customisation.palette
 
 		val front = screen.customGui as? MenuFront
-		val anchorX = front?.session?.view?.x ?: (screen as AccessorHandledScreen).x_Apex
-		val top = front?.session?.view?.y ?: (screen as AccessorHandledScreen).y_Apex
+		val anchorX = front?.session?.view?.x ?: (screen as ContainerScreenAccess).apexLeft
+		val top = front?.session?.view?.y ?: (screen as ContainerScreenAccess).apexTop
 		val rows = rows(screen)
 		val refSources = rows.associate { r -> r.slot to screen.menu.slots.getOrNull(r.slot)?.item?.view()?.repoItemId?.skyblockId
 			?.let { referenceSource(dev.ashtonite365.apex.util.ItemId(it)) } }
 		val key = screen.title.string + "|" + rows.joinToString(",") { it.slot.toString() + it.listing.itemName }
 		scroll = scrollFor(pageKey, key, scroll); pageKey = key
 
-		val acc = screen as AccessorHandledScreen
+		val acc = screen as ContainerScreenAccess
 		val vanillaSlot = if (front != null) null else rows.firstOrNull { r -> screen.menu.slots.getOrNull(r.slot)?.let { sl ->
-			MenuTheme.inside(event.mouseX, event.mouseY, acc.x_Apex + sl.x, acc.y_Apex + sl.y, 16, 16) } == true }?.slot
+			MenuTheme.inside(event.mouseX, event.mouseY, acc.apexLeft + sl.x, acc.apexTop + sl.y, 16, 16) } == true }?.slot
 
 		val gridSlot = AhHoverLink.rowFor(rows.map { it.slot }, if (front != null) AhHoverLink.gridSlot else null, vanillaSlot)
 		val texts = rows.map { r ->

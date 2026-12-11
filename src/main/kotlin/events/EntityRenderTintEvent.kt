@@ -1,4 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ashtonite365
 // SPDX-License-Identifier: GPL-3.0-or-later
+
 package dev.ashtonite365.apex.events
 
 import net.minecraft.client.renderer.texture.OverlayTexture
@@ -9,26 +11,26 @@ import dev.ashtonite365.apex.util.render.TintOverlay
 
 class EntityRenderTintEvent(val entity: Entity, val renderState: HasTintRenderState) : ApexEvent.Cancellable() {
 	init {
-		cancelled = entity !is LivingEntity
+		if (entity !is LivingEntity) cancel()
 	}
 
-	@Suppress("PropertyName", "FunctionName")
 	interface HasTintRenderState {
 
-		var tint_apex: Int
-		var hasTintOverride_apex: Boolean
+		var apexTint: Int
 
-		var overlayTexture_apex: TintOverlay?
+		var apexTintOn: Boolean
 
-		fun reset_apex()
+		var apexOverlay: TintOverlay?
 
-		companion object Companion {
+		fun apexClearTint()
+
+		companion object {
 			@JvmStatic
 			fun cast(state: EntityRenderState): HasTintRenderState = state as HasTintRenderState
 		}
 	}
 
-	companion object Companion : ApexEventBus<EntityRenderTintEvent>() {
+	companion object : ApexEventBus<EntityRenderTintEvent>() {
 
 		@JvmField
 		var overlayOverride: OverlayTexture? = null

@@ -148,6 +148,6 @@ object DianaPlusPorts {
 
 	@Subscribe
 	fun onTint(event: EntityRenderTintEvent) {
-		if (DianaWaypoints.TConfig.highlightRareMobs && event.entity.id in tinted) event.renderState.overlayTexture_apex = pink
+		if (DianaWaypoints.TConfig.highlightRareMobs && event.entity.id in tinted) event.renderState.apexOverlay = pink
 	}
 }

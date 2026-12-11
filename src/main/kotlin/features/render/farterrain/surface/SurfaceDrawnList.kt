@@ -1,23 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, which sections the game ACTUALLY drew, frame by frame (pure Kotlin, unit-tested).
- *
- * The hand-off decides a chunk column is the game's from what the game's renderer really drew, not from a prediction:
- *  * vanilla terrain: the game's own visible-section list for the frame (the list its occlusion graph produced, which
- *    its draw-list step walks), read at the head of that step;
- *  * a replacement terrain renderer: an optional [SurfaceDrawnSource] that reads that renderer's own list. It lives in
- *    a separate source set, is found through the service loader only when its mod is installed, and is never
- *    class-loaded otherwise ([SurfaceDrawnSources]);
- *  * neither: the prediction path (built state, loaded chunks, measured geometry; see SurfaceHandoffGeometry).
- *
- * The list decides when a column becomes the game's (its surface section drawn, now or within
- * [SurfaceDrawnList.RECENT_MS]) and whether the game still draws it (any section of the column in this frame's list,
- * or within RECENT_MS for a renderer's list; see SurfaceHandoffDecider). Nothing here, nor in the hand-off, reads the
- * game's render-distance setting: where the game stops drawing is whatever the list says.
- *
- * When the camera is given to [SurfaceDrawnList.begin], the list also measures how far out the game drew this frame
- * ([SurfaceDrawnList.frameReach], in chunks), which SurfaceGameArea uses instead of a render-distance setting.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

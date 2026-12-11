@@ -206,7 +206,7 @@ class RenderGoldenTest {
 		val tex = Identifier.fromNamespaceAndPath("apex", "x")
 		for ((pi, p) in poses.withIndex()) {
 			case("untranslated $pi") { gui(p) { (this as RecGui).log!! += "u=" + hasIdentityPose() } }
-			case("sprite $pi") { gui(p) { guiSprite(tex, 1, 2, 4, 5) ; guiSprite(tex, 6, 7, 8, 9) } }
+			case("sprite $pi") { gui(p) { guiSprite(tex, 1, 2, 4, 5)  ; guiSprite(tex, 6, 7, 8, 9) } }
 			case("texture $pi") { gui(p) { textureRegion(tex, 1, 2, 0.5f, 0.25f, 10, 20, 256, 128) } }
 			case("box $pi") { gui(p) { outlineBox(3, 4, 10, 20, 0x11223344); outlineBox(0, 0, -5, 0, -1) } }
 			case("scissor $pi") {

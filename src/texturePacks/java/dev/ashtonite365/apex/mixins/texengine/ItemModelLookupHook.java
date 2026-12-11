@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: when the item model resolver reads a stack's ITEM_MODEL component, the engine's
- * model wins if it exists; otherwise the stack's own model goes through ItemModelFallback (SPEC §1).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

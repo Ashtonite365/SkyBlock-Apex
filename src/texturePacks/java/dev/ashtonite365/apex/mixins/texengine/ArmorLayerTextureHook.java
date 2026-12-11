@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: an equipment layer texture uses the old-style armour texture path
- * (`textures/models/armor/<name>_layer_1|2.png`) when a pack provides one.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

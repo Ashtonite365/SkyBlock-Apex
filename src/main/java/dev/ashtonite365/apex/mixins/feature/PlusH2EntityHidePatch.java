@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: entity-render hook for the H2 ports (dungeon/slayer/combat hiders). Original implementation.
  */
 package dev.ashtonite365.apex.mixins.feature;
 

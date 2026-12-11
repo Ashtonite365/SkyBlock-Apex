@@ -93,7 +93,7 @@ object ChatSearch {
 
 	private fun countMatches(): Int {
 		val chat = Client.hud.chat ?: return 0
-		return (chat as dev.ashtonite365.apex.mixins.accessor.AccessorChatHud).messages_apex.count { matches(it) }
+		return (chat as dev.ashtonite365.apex.mixins.access.ChatComponentAccess).apexAllMessages.count { matches(it) }
 	}
 
 	private fun showBox(screen: ChatScreen, focus: Boolean) {

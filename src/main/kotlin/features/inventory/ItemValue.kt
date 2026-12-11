@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * APEX-26.3 PORT (item value tooltips). Original implementation written for this port from feature
- * descriptions only (similar features exist in, and BazaarNotifier); no code copied.
  */
 package dev.ashtonite365.apex.features.inventory
 
@@ -15,7 +12,7 @@ import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.util.render.SidePanel
 import dev.ashtonite365.apex.events.ItemTooltipEvent
 import dev.ashtonite365.apex.events.ScreenRenderPostEvent
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.repo.HypixelStaticData
 import dev.ashtonite365.apex.repo.RepoManager
 import dev.ashtonite365.apex.util.ApexFormatters

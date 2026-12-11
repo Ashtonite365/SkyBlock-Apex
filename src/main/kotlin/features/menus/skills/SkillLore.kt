@@ -81,6 +81,9 @@ object SkillLore {
 		return clean.drop(i + 1).takeWhile { it.isNotEmpty() && !it.startsWith("Click", true) }
 	}
 
+	fun styledReward(reward: String, lore: List<String>): String =
+		lore.firstOrNull { MenuText.clean(it) == reward && it.contains('§') }?.trim()?.replace(Regex("^((?:§.)*)\\s+"), "$1") ?: reward
+
 	fun isFiller(s: SlotText) = s.cleanName.isEmpty() || s.cleanName == " "
 
 	fun extras(slots: List<SlotText>, exclude: Set<Int>): List<Pair<String, Int>> {

@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): fancy warp menu and area navigation, built on the item repo's
- * constants/islands.json (island_warps, area_names, teleporters) and the NavigationHelper.
- * Inspired by' fancy warp menu and the /navigate (descriptions only). Original implementation.
  */
 package dev.ashtonite365.apex.features.misc
 

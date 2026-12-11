@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, diagnostics. Counts what the tile source, the model wrapping and the renderers
- * actually did, logs one summary line per model reload and shows it as an F3 entry ("apex:connected_textures"),
- * so an in-game test shows at a glance which step is not happening.
  */
 package dev.ashtonite365.apex.features.render.connected
 

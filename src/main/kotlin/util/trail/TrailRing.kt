@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail: fixed-size, age-limited ring of recent events, kept in memory only.
  */
 package dev.ashtonite365.apex.util.trail
 

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: after vanilla loads item definitions, the engine may add more (legacy
- * models/item files, SPEC §2.2). Runs on the reload's background executor.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

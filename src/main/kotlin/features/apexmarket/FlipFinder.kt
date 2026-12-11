@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): flip finder. Behaviour modelled on the price tooltips and common flip finders
- * (feature descriptions only); original implementation, no code copied. Display only: it lists
- * candidates in chat with clickable /ahs or /bz shortcuts. Nothing is bought, sold or relisted.
- * Data: existing price feeds only (api.hypixel.net bazaar, api.eliteskyblock.com lowest BIN + averages).
  */
 package dev.ashtonite365.apex.features.apexmarket
 

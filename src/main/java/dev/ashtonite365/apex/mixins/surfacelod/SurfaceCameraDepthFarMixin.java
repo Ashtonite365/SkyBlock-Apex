@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: pushes the far clip plane out to Apex Far Terrain's distance while it is on
- * (features/render/farterrain/surface). Leaves vanilla's value alone while the feature is off.
  */
 package dev.ashtonite365.apex.mixins.surfacelod;
 

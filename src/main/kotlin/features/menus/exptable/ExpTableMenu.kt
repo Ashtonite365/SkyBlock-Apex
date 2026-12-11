@@ -237,6 +237,6 @@ class ExpTableView(screen: AbstractContainerScreen<*>) : SkillViewBase<ExpTableM
 			if (MenuTheme.inside(mx, my, tx, ty, cw, ch)) hover = t
 		}
 
-		hover?.let { t -> ctx.setComponentTooltipForNextFrame(font, (listOf(t.rawName) + t.rawLore).map { Component.literal(it) }, mx, my) }
+		hover?.let { t -> ctx.setComponentTooltipForNextFrame(font, dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(stacks[t.slot], listOf(t.rawName) + t.rawLore), mx, my) }
 	}
 }

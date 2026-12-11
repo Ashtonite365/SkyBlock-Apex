@@ -70,7 +70,12 @@ object StorageOverlay {
 		;
 
 		fun sprite(name: String): Identifier =
-			Identifier.fromNamespaceAndPath("apex", spritePath(name, dev.ashtonite365.apex.features.menus.style.MenuStyle.state.style))
+			Identifier.fromNamespaceAndPath("apex", spritePath(name, dev.ashtonite365.apex.features.menus.style.MenuStyle.state))
+
+		fun spritePath(name: String, state: dev.ashtonite365.apex.features.menus.style.StyleState): String =
+			"storageoverlay/" + ((folder ?: standardFolder(state))?.let { "$it/" } ?: "") + name
+
+		fun hypixelLook(state: dev.ashtonite365.apex.features.menus.style.StyleState): Boolean = folder == null && !state.customMenus
 
 		fun spritePath(name: String, style: dev.ashtonite365.apex.features.menus.style.Style): String =
 			"storageoverlay/" + ((folder ?: standardFolder(style))?.let { "$it/" } ?: "") + name
@@ -83,6 +88,11 @@ object StorageOverlay {
 
 			fun standardFolder(style: dev.ashtonite365.apex.features.menus.style.Style): String? =
 				if (style == dev.ashtonite365.apex.features.menus.style.Style.FORGE) "forge" else null
+
+			fun standardFolder(state: dev.ashtonite365.apex.features.menus.style.StyleState): String? =
+				if (!state.customMenus) HYPIXEL_FOLDER else standardFolder(state.style)
+
+			const val HYPIXEL_FOLDER = "hypixel"
 		}
 	}
 

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SkyBlock Apex: JEI '+' on the "SkyBlock Crafting" category (apex:crafting_recipe) hands the EXACT recipe
- * shown (its output and 3x3 layout) to the Apex Craft Item screen ([CraftHandoff]); /craft is sent once if that
- * window is not open. Loaded only with JEI (isolated jei source set, jei_mod_plugin entrypoint).
  */
 package dev.ashtonite365.apex.compat.jei
 

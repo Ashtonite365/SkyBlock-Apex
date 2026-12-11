@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * APEX-26.3 PORT: JEI replacement for the REI focused-stack provider, so hover features
- * (price graph keybind, item hotkeys, etc.) also work on items in JEI's ingredient list and bookmarks.
  */
 package dev.ashtonite365.apex.compat.jei
 

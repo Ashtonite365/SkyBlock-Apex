@@ -32,7 +32,7 @@ class ConnectSurfaceTilesTest {
 
 	companion object {
 		val BLOCK_TEXTURES = listOf(
-			"gold_block", "iron_block", "diamond_block", "lapis_block", "netherite_block", "copper_block", "exposed_copper",
+			"gold_block", "iron_block", "diamond_block", "lapis_block", "netherite_block", "redstone_block", "emerald_block", "copper_block", "exposed_copper",
 			"weathered_copper", "oxidized_copper", "smooth_stone", "quartz_block_side", "quartz_block_top", "polished_andesite",
 			"polished_diorite", "polished_granite", "polished_deepslate", "polished_blackstone", "polished_tuff",
 		)
@@ -338,7 +338,7 @@ class ConnectSurfaceTilesTest {
 
 	@Test fun `write before and after previews`() {
 		val dir = File(System.getProperty("user.dir"), "connblocks-preview").apply { mkdirs() }
-		val textures = listOf("gold_block", "iron_block", "diamond_block", "copper_block", "netherite_block", "lapis_block", "smooth_stone", "quartz_block_side", "polished_andesite", "polished_deepslate", "weathered_copper", "polished_granite")
+		val textures = listOf("gold_block", "iron_block", "diamond_block", "copper_block", "netherite_block", "lapis_block", "redstone_block", "emerald_block", "smooth_stone", "quartz_block_side", "polished_andesite", "polished_deepslate", "weathered_copper", "polished_granite")
 			.map(::vanilla).let { it + upscale(it[0], 2) + bevel32() }
 		val sheets = ArrayList<BufferedImage>()
 		for (t in textures) {

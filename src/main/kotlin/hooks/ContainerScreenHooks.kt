@@ -44,8 +44,8 @@ object ContainerScreenHooks {
 
 	@JvmStatic
 	fun drawSlot(g: GuiGraphicsExtractor, slot: Slot, vanilla: Runnable) {
-		dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.Before.publish(SlotRenderEvents.Before(g, slot)) }
+		dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.Before.fire(g, slot) }
 		dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.ITEMS) { if (SolidMenus.shouldHide(slot)) SolidMenus.drawHidden(g, slot) else vanilla.run() }
-		dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.After.publish(SlotRenderEvents.After(g, slot)) }
+		dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.After.fire(g, slot) }
 	}
 }

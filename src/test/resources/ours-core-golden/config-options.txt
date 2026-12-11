@@ -61,6 +61,8 @@ config auction-browser AUCTION_BAZAAR CONFIG apex.config.auction-browser apex.co
 config auction-tools AUCTION_BAZAAR CONFIG apex.config.auction-tools apex.config.auction-tools keys=[kotlin.Unit]
   opt ah-search-overlay BooleanHandler apex.config.auction-tools.ah-search-overlay apex.config.auction-tools.ah-search-overlay.description risk=NONE parent=null default=true back=true
   opt bz-search-overlay BooleanHandler apex.config.auction-tools.bz-search-overlay apex.config.auction-tools.bz-search-overlay.description risk=NONE parent=null default=true back=true
+  opt override-search-overlay BooleanHandler apex.config.auction-tools.override-search-overlay apex.config.auction-tools.override-search-overlay.description risk=NONE parent=null default=false back=false
+  opt override-search-style ChoiceHandler apex.config.auction-tools.override-search-style apex.config.auction-tools.override-search-style.description risk=NONE parent=null default="skyglass" back="skyglass"
   opt search-history-size IntegerHandler apex.config.auction-tools.search-history-size apex.config.auction-tools.search-history-size.description risk=NONE parent=null default=5 back=5
   opt keep-previous-search BooleanHandler apex.config.auction-tools.keep-previous-search apex.config.auction-tools.keep-previous-search.description risk=NONE parent=null default=false back=false
   opt search-commands BooleanHandler apex.config.auction-tools.search-commands apex.config.auction-tools.search-commands.description risk=NONE parent=null default=true back=true
@@ -213,6 +215,17 @@ config chat-links CHAT CONFIG apex.config.chat-links apex.config.chat-links keys
   opt allowed-hosts StringHandler apex.config.chat-links.allowed-hosts apex.config.chat-links.allowed-hosts.description risk=NONE parent=null default="cdn.discordapp.com,media.discordapp.com,media.discordapp.net,i.imgur.com" back="cdn.discordapp.com,media.discordapp.com,media.discordapp.net,i.imgur.com"
   opt position HudMetaHandler apex.config.chat-links.position apex.config.chat-links.position.description risk=NONE parent=null default={"x":0,"y":0,"scale":1.0} back={"x":0,"y":0,"scale":1.0}
   same=true
+config chat-notifications CHAT CONFIG apex.config.chat-notifications apex.config.chat-notifications keys=[kotlin.Unit]
+  opt egg-found BooleanHandler apex.config.chat-notifications.egg-found apex.config.chat-notifications.egg-found.description risk=NONE parent=null default=true back=true
+  opt egg-share-prompt BooleanHandler apex.config.chat-notifications.egg-share-prompt apex.config.chat-notifications.egg-share-prompt.description risk=NONE parent=null default=false back=false
+  opt new-rabbit BooleanHandler apex.config.chat-notifications.new-rabbit apex.config.chat-notifications.new-rabbit.description risk=NONE parent=null default=true back=true
+  opt duplicate-rabbit BooleanHandler apex.config.chat-notifications.duplicate-rabbit apex.config.chat-notifications.duplicate-rabbit.description risk=NONE parent=null default=false back=false
+  opt slayer-miniboss BooleanHandler apex.config.chat-notifications.slayer-miniboss apex.config.chat-notifications.slayer-miniboss.description risk=NONE parent=null default=true back=true
+  opt rare-dye BooleanHandler apex.config.chat-notifications.rare-dye apex.config.chat-notifications.rare-dye.description risk=NONE parent=null default=true back=true
+  opt time-tower-ended BooleanHandler apex.config.chat-notifications.time-tower-ended apex.config.chat-notifications.time-tower-ended.description risk=NONE parent=null default=false back=false
+  opt sound BooleanHandler apex.config.chat-notifications.sound apex.config.chat-notifications.sound.description risk=NONE parent=null default=true back=true
+  opt custom-rules StringHandler apex.config.chat-notifications.custom-rules apex.config.chat-notifications.custom-rules.description risk=NONE parent=null default="" back=""
+  same=true
 config chat-peek CHAT CONFIG apex.config.chat-peek apex.config.chat-peek keys=[kotlin.Unit]
   opt peek-key KeyBindingHandler apex.config.chat-peek.peek-key apex.config.chat-peek.peek-key.description risk=NONE parent=null default={"button":null,"modifiers":{"modifiers":0}} back={"button":null,"modifiers":{"modifiers":0}}
   same=true
@@ -272,6 +285,7 @@ config configconfig GENERAL CONFIG apex.config.configconfig apex.config.configco
   opt enable-moulconfig BooleanHandler apex.config.configconfig.enable-moulconfig apex.config.configconfig.enable-moulconfig.description risk=NONE parent=null default=true back=true
   opt wide-moulconfig BooleanHandler apex.config.configconfig.wide-moulconfig apex.config.configconfig.wide-moulconfig.description risk=NONE parent=null default=false back=false
   opt modules ClickHandler apex.config.configconfig.modules apex.config.configconfig.modules.description risk=NONE parent=null default=null back=ERR:NullPointerException
+  opt frame-time-logger BooleanHandler apex.config.configconfig.frame-time-logger apex.config.configconfig.frame-time-logger.description risk=NONE parent=null default=false back=false
   same=true
 config connected-textures RENDER CONFIG apex.config.connected-textures apex.config.connected-textures keys=[kotlin.Unit]
   opt connected-glass BooleanHandler apex.config.connected-textures.connected-glass apex.config.connected-textures.connected-glass.description risk=NONE parent=null default=true back=true
@@ -1245,6 +1259,15 @@ config dungeon-score DUNGEONS CONFIG apex.config.dungeon-score apex.config.dunge
   opt mimic-alert BooleanHandler apex.config.dungeon-score.mimic-alert apex.config.dungeon-score.mimic-alert.description risk=NONE parent=null default=false back=false
   opt spirit-pet BooleanHandler apex.config.dungeon-score.spirit-pet apex.config.dungeon-score.spirit-pet.description risk=NONE parent=null default=true back=true
   opt paul-ezpz BooleanHandler apex.config.dungeon-score.paul-ezpz apex.config.dungeon-score.paul-ezpz.description risk=NONE parent=null default=false back=false
+  opt score-sound BooleanHandler apex.config.dungeon-score.score-sound apex.config.dungeon-score.score-sound.description risk=NONE parent=null default=true back=true
+  opt prince-alert BooleanHandler apex.config.dungeon-score.prince-alert apex.config.dungeon-score.prince-alert.description risk=NONE parent=null default=false back=false
+  opt crypts-reminder IntegerHandler apex.config.dungeon-score.crypts-reminder apex.config.dungeon-score.crypts-reminder.description risk=NONE parent=null default=0 back=0
+  opt score-share-prompt BooleanHandler apex.config.dungeon-score.score-share-prompt apex.config.dungeon-score.score-share-prompt.description risk=NONE parent=null default=false back=false
+  opt score-party-message BooleanHandler apex.config.dungeon-score.score-party-message apex.config.dungeon-score.score-party-message.description risk=RISKY parent=null default=false back=false
+  opt score-party-text StringHandler apex.config.dungeon-score.score-party-text apex.config.dungeon-score.score-party-text.description risk=NONE parent=null default="{score} score reached!" back="{score} score reached!"
+  opt crypts-party-message BooleanHandler apex.config.dungeon-score.crypts-party-message apex.config.dungeon-score.crypts-party-message.description risk=RISKY parent=null default=false back=false
+  opt mimic-party-message BooleanHandler apex.config.dungeon-score.mimic-party-message apex.config.dungeon-score.mimic-party-message.description risk=RISKY parent=null default=false back=false
+  opt prince-party-message BooleanHandler apex.config.dungeon-score.prince-party-message apex.config.dungeon-score.prince-party-message.description risk=RISKY parent=null default=false back=false
   opt hud HudMetaHandler apex.config.dungeon-score.hud apex.config.dungeon-score.hud.description risk=NONE parent=null default={"x":4,"y":140,"scale":1.0} back={"x":4,"y":140,"scale":1.0}
   same=true
 config dungeon-secrets DUNGEONS CONFIG apex.config.dungeon-secrets apex.config.dungeon-secrets keys=[kotlin.Unit]
@@ -1328,6 +1351,13 @@ config dwarven-waypoints MINING CONFIG apex.config.dwarven-waypoints apex.config
 config enchant-colours INVENTORY CONFIG apex.config.enchant-colours apex.config.enchant-colours keys=[kotlin.Unit]
   opt enabled BooleanHandler apex.config.enchant-colours.enabled apex.config.enchant-colours.enabled.description risk=NONE parent=null default=false back=false
   opt rules StringHandler apex.config.enchant-colours.rules apex.config.enchant-colours.rules.description risk=NONE parent=null default="[a-zA-Z\\- ]+:>:max:c:0|[a-zA-Z\\- ]+:=:max:6:0|[a-zA-Z\\- ]+:=:max-1:5:0" back="[a-zA-Z\\- ]+:>:max:c:0|[a-zA-Z\\- ]+:=:max:6:0|[a-zA-Z\\- ]+:=:max-1:5:0"
+  opt tier-colours BooleanHandler apex.config.enchant-colours.tier-colours apex.config.enchant-colours.tier-colours.description risk=NONE parent=null default=false back=false
+  opt tier-max ColourHandler apex.config.enchant-colours.tier-max apex.config.enchant-colours.tier-max.description risk=NONE parent=null default={"h":0.111111104,"s":1.0,"b":1.0,"a":255,"c":0} back={"h":0.111111104,"s":1.0,"b":1.0,"a":255,"c":0}
+  opt tier-max-1 ColourHandler apex.config.enchant-colours.tier-max-1 apex.config.enchant-colours.tier-max-1.description risk=NONE parent=null default={"h":0.8333333,"s":1.0,"b":0.6666667,"a":255,"c":0} back={"h":0.8333333,"s":1.0,"b":0.6666667,"a":255,"c":0}
+  opt tier-max-2 ColourHandler apex.config.enchant-colours.tier-max-2 apex.config.enchant-colours.tier-max-2.description risk=NONE parent=null default={"h":0.6666667,"s":0.6666667,"b":1.0,"a":255,"c":0} back={"h":0.6666667,"s":0.6666667,"b":1.0,"a":255,"c":0}
+  opt tier-max-3 ColourHandler apex.config.enchant-colours.tier-max-3 apex.config.enchant-colours.tier-max-3.description risk=NONE parent=null default={"h":0.33333334,"s":0.6666667,"b":1.0,"a":255,"c":0} back={"h":0.33333334,"s":0.6666667,"b":1.0,"a":255,"c":0}
+  opt tier-lower ColourHandler apex.config.enchant-colours.tier-lower apex.config.enchant-colours.tier-lower.description risk=NONE parent=null default={"h":0.0,"s":0.0,"b":0.6666667,"a":255,"c":0} back={"h":0.0,"s":0.0,"b":0.6666667,"a":255,"c":0}
+  opt tier-ultimate ColourHandler apex.config.enchant-colours.tier-ultimate apex.config.enchant-colours.tier-ultimate.description risk=NONE parent=null default={"h":0.8333333,"s":0.6666667,"b":1.0,"a":255,"c":0} back={"h":0.8333333,"s":0.6666667,"b":1.0,"a":255,"c":0}
   same=true
 config etherwarp-overlay MISC CONFIG apex.config.etherwarp-overlay apex.config.etherwarp-overlay keys=[kotlin.Unit]
   opt etherwarp-overlay BooleanHandler apex.config.etherwarp-overlay.etherwarp-overlay apex.config.etherwarp-overlay.etherwarp-overlay.description risk=NONE parent=null default=false back=false
@@ -1544,6 +1574,7 @@ config garden-tools GARDEN CONFIG apex.config.garden-tools apex.config.garden-to
   opt farming-angles BooleanHandler apex.config.garden-tools.farming-angles apex.config.garden-tools.farming-angles.description risk=NONE parent=null default=false back=false
   opt pest-alert BooleanHandler apex.config.garden-tools.pest-alert apex.config.garden-tools.pest-alert.description risk=NONE parent=null default=true back=true
   opt visitor-shopping-list BooleanHandler apex.config.garden-tools.visitor-shopping-list apex.config.garden-tools.visitor-shopping-list.description risk=NONE parent=null default=true back=true
+  opt visitor-list-in-hub BooleanHandler apex.config.garden-tools.visitor-list-in-hub apex.config.garden-tools.visitor-list-in-hub.description risk=NONE parent=null default=false back=false
   opt visitor-list-position HudMetaHandler apex.config.garden-tools.visitor-list-position apex.config.garden-tools.visitor-list-position.description risk=NONE parent=null default={"x":4,"y":180,"scale":1.0} back={"x":4,"y":180,"scale":1.0}
   opt visitor-alert BooleanHandler apex.config.garden-tools.visitor-alert apex.config.garden-tools.visitor-alert.description risk=NONE parent=null default=true back=true
   opt coins-per-hour BooleanHandler apex.config.garden-tools.coins-per-hour apex.config.garden-tools.coins-per-hour.description risk=NONE parent=null default=true back=true
@@ -1669,6 +1700,17 @@ config hide-players RENDER CONFIG apex.config.hide-players apex.config.hide-play
   same=true
 config hide-weather RENDER CONFIG apex.config.hide-weather apex.config.hide-weather keys=[kotlin.Unit]
   opt enabled BooleanHandler apex.config.hide-weather.enabled apex.config.hide-weather.enabled.description risk=NONE parent=null default=false back=false
+  same=true
+config hoppity-egg-scan EVENTS CONFIG apex.config.hoppity-egg-scan apex.config.hoppity-egg-scan keys=[kotlin.Unit]
+  opt enabled BooleanHandler apex.config.hoppity-egg-scan.enabled apex.config.hoppity-egg-scan.enabled.description risk=RISKY parent=null default=false back=false
+  opt colour ColourHandler apex.config.hoppity-egg-scan.colour apex.config.hoppity-egg-scan.colour.description risk=NONE parent=null default={"h":0.111111104,"s":1.0,"b":1.0,"a":160,"c":0} back={"h":0.111111104,"s":1.0,"b":1.0,"a":160,"c":0}
+  opt through-walls BooleanHandler apex.config.hoppity-egg-scan.through-walls apex.config.hoppity-egg-scan.through-walls.description risk=NONE parent=null default=true back=true
+  opt beacon-beams BooleanHandler apex.config.hoppity-egg-scan.beacon-beams apex.config.hoppity-egg-scan.beacon-beams.description risk=NONE parent=null default=true back=true
+  opt max-distance IntegerHandler apex.config.hoppity-egg-scan.max-distance apex.config.hoppity-egg-scan.max-distance.description risk=NONE parent=null default=160 back=160
+  opt hide-found BooleanHandler apex.config.hoppity-egg-scan.hide-found apex.config.hoppity-egg-scan.hide-found.description risk=NONE parent=null default=true back=true
+  opt hide-within IntegerHandler apex.config.hoppity-egg-scan.hide-within apex.config.hoppity-egg-scan.hide-within.description risk=NONE parent=null default=3 back=3
+  opt line-to-nearest BooleanHandler apex.config.hoppity-egg-scan.line-to-nearest apex.config.hoppity-egg-scan.line-to-nearest.description risk=NONE parent=null default=false back=false
+  opt line-colour ColourHandler apex.config.hoppity-egg-scan.line-colour apex.config.hoppity-egg-scan.line-colour.description risk=NONE parent=null default={"h":0.11965811,"s":0.7647059,"b":1.0,"a":255,"c":0} back={"h":0.11965811,"s":0.7647059,"b":1.0,"a":255,"c":0}
   same=true
 config hotbar-storage-selector INVENTORY CONFIG apex.config.hotbar-storage-selector apex.config.hotbar-storage-selector keys=[kotlin.Unit]
   opt enabled BooleanHandler apex.config.hotbar-storage-selector.enabled apex.config.hotbar-storage-selector.enabled.description risk=NONE parent=null default=false back=false
@@ -1959,6 +2001,7 @@ config misc-render MISC CONFIG apex.config.misc-render apex.config.misc-render k
   opt hide-enderman-particles BooleanHandler apex.config.misc-render.hide-enderman-particles apex.config.misc-render.hide-enderman-particles.description risk=NONE parent=null default=false back=false
   opt zoom-key KeyBindingHandler apex.config.misc-render.zoom-key apex.config.misc-render.zoom-key.description risk=NONE parent=null default={"button":null,"modifiers":{"modifiers":0}} back={"button":null,"modifiers":{"modifiers":0}}
   opt zoom-factor IntegerHandler apex.config.misc-render.zoom-factor apex.config.misc-render.zoom-factor.description risk=NONE parent=null default=4 back=4
+  opt zoom-scale-sensitivity BooleanHandler apex.config.misc-render.zoom-scale-sensitivity apex.config.misc-render.zoom-scale-sensitivity.description risk=NONE parent=null default=true back=true
   opt item-glow BooleanHandler apex.config.misc-render.item-glow apex.config.misc-render.item-glow.description risk=GREY_AREA parent=null default=false back=false
   opt entity-outlines BooleanHandler apex.config.misc-render.entity-outlines apex.config.misc-render.entity-outlines.description risk=GREY_AREA parent=null default=false back=false
   opt hide-exp-orbs BooleanHandler apex.config.misc-render.hide-exp-orbs apex.config.misc-render.hide-exp-orbs.description risk=GREY_AREA parent=null default=false back=false
@@ -2008,6 +2051,7 @@ config modules MISC CONFIG apex.config.modules apex.config.modules keys=[kotlin.
   opt centuryraffle BooleanHandler apex.config.modules.centuryraffle apex.config.modules.centuryraffle.description risk=NONE parent=null default=true back=true
   opt chat-extras BooleanHandler apex.config.modules.chat-extras apex.config.modules.chat-extras.description risk=NONE parent=null default=true back=true
   opt chat-links BooleanHandler apex.config.modules.chat-links apex.config.modules.chat-links.description risk=NONE parent=null default=true back=true
+  opt chat-notifications BooleanHandler apex.config.modules.chat-notifications apex.config.modules.chat-notifications.description risk=NONE parent=null default=true back=true
   opt chat-peek BooleanHandler apex.config.modules.chat-peek apex.config.modules.chat-peek.description risk=NONE parent=null default=true back=true
   opt combat-extras BooleanHandler apex.config.modules.combat-extras apex.config.modules.combat-extras.description risk=NONE parent=null default=true back=true
   opt commissions BooleanHandler apex.config.modules.commissions apex.config.modules.commissions.description risk=NONE parent=null default=true back=true
@@ -2186,6 +2230,7 @@ config modules MISC CONFIG apex.config.modules apex.config.modules keys=[kotlin.
   opt slayer-extras BooleanHandler apex.config.modules.slayer-extras apex.config.modules.slayer-extras.description risk=NONE parent=null default=true back=true
   opt slot-locking BooleanHandler apex.config.modules.slot-locking apex.config.modules.slot-locking.description risk=NONE parent=null default=true back=true
   opt solid-menus BooleanHandler apex.config.modules.solid-menus apex.config.modules.solid-menus.description risk=NONE parent=null default=true back=true
+  opt sounds BooleanHandler apex.config.modules.sounds apex.config.modules.sounds.description risk=NONE parent=null default=true back=true
   opt stack-size-numbers BooleanHandler apex.config.modules.stack-size-numbers apex.config.modules.stack-size-numbers.description risk=NONE parent=null default=true back=true
   opt stat-bars-action-bar BooleanHandler apex.config.modules.stat-bars-action-bar apex.config.modules.stat-bars-action-bar.description risk=NONE parent=null default=true back=true
   opt stat-bars-vanilla BooleanHandler apex.config.modules.stat-bars-vanilla apex.config.modules.stat-bars-vanilla.description risk=NONE parent=null default=true back=true
@@ -2357,6 +2402,8 @@ config profile-viewer PROFILE_VIEWER CONFIG apex.config.profile-viewer apex.conf
   opt register-stalk BooleanHandler apex.config.profile-viewer.register-stalk apex.config.profile-viewer.register-stalk.description risk=NONE parent=null default=true back=true
   opt party-finder-stats BooleanHandler apex.config.profile-viewer.party-finder-stats apex.config.profile-viewer.party-finder-stats.description risk=NONE parent=null default=true back=true
   opt looked-at-keybind KeyBindingHandler apex.config.profile-viewer.looked-at-keybind apex.config.profile-viewer.looked-at-keybind.description risk=NONE parent=null default={"button":null,"modifiers":{"modifiers":0}} back={"button":null,"modifiers":{"modifiers":0}}
+  opt hypixel-api-fallback BooleanHandler apex.config.profile-viewer.hypixel-api-fallback apex.config.profile-viewer.hypixel-api-fallback.description risk=NONE parent=null default=true back=true
+  opt hypixel-api-key StringHandler apex.config.profile-viewer.hypixel-api-key apex.config.profile-viewer.hypixel-api-key.description risk=NONE parent=null default="" back=""
   same=true
 config puzzle-solvers DUNGEONS CONFIG apex.config.puzzle-solvers apex.config.puzzle-solvers keys=[kotlin.Unit]
   opt three-weirdos BooleanHandler apex.config.puzzle-solvers.three-weirdos apex.config.puzzle-solvers.three-weirdos.description risk=GREY_AREA parent=null default=false back=false
@@ -2720,6 +2767,9 @@ config solid-menus MISC CONFIG apex.config.solid-menus apex.config.solid-menus k
   opt hide-timers-in-menus BooleanHandler apex.config.solid-menus.hide-timers-in-menus apex.config.solid-menus.hide-timers-in-menus.description risk=NONE parent=null default=true back=true
   opt static-after-click BooleanHandler apex.config.solid-menus.static-after-click apex.config.solid-menus.static-after-click.description risk=NONE parent=null default=true back=true
   same=true
+config sounds MISC CONFIG apex.config.sounds apex.config.sounds keys=[kotlin.Unit]
+  opt mute-vacuum-sound BooleanHandler apex.config.sounds.mute-vacuum-sound apex.config.sounds.mute-vacuum-sound.description risk=NONE parent=null default=false back=false
+  same=true
 config spirit-bear-timer DUNGEONS CONFIG apex.config.spirit-bear-timer apex.config.spirit-bear-timer keys=[kotlin.Unit]
   opt enabled BooleanHandler apex.config.spirit-bear-timer.enabled apex.config.spirit-bear-timer.enabled.description risk=NONE parent=null default=false back=false
   opt hud HudMetaHandler apex.config.spirit-bear-timer.hud apex.config.spirit-bear-timer.hud.description risk=NONE parent=null default={"x":200,"y":180,"scale":1.0} back={"x":200,"y":180,"scale":1.0}
@@ -2749,6 +2799,9 @@ config stat-bars HUD CONFIG apex.config.stat-bars apex.config.stat-bars keys=[ko
   opt show-numbers BooleanHandler apex.config.stat-bars.show-numbers apex.config.stat-bars.show-numbers.description risk=NONE parent=null default=true back=true
   opt absorption-tint BooleanHandler apex.config.stat-bars.absorption-tint apex.config.stat-bars.absorption-tint.description risk=NONE parent=null default=true back=true
   opt regen-animation BooleanHandler apex.config.stat-bars.regen-animation apex.config.stat-bars.regen-animation.description risk=NONE parent=null default=true back=true
+  opt predict-bars BooleanHandler apex.config.stat-bars.predict-bars apex.config.stat-bars.predict-bars.description risk=NONE parent=null default=true back=true
+  opt predict-log BooleanHandler apex.config.stat-bars.predict-log apex.config.stat-bars.predict-log.description risk=NONE parent=null default=true back=true
+  opt run-one-step-behind BooleanHandler apex.config.stat-bars.run-one-step-behind apex.config.stat-bars.run-one-step-behind.description risk=NONE parent=null default=true back=true
   opt health-style ChoiceHandler apex.config.stat-bars.health-style apex.config.stat-bars.health-style.description risk=NONE parent=null default="classic" back="classic"
   opt health-colour ChoiceHandler apex.config.stat-bars.health-colour apex.config.stat-bars.health-colour.description risk=NONE parent=null default="default" back="default"
   opt mana-style ChoiceHandler apex.config.stat-bars.mana-style apex.config.stat-bars.mana-style.description risk=NONE parent=null default="classic" back="classic"

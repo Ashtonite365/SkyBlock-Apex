@@ -1,17 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later AND BSD-3-Clause
- *
- * SkyBlock Apex: dungeon room identity data + room detection. The one room detection in Apex; DungeonRoomTracker runs
- * it on the live world and the Secrets features, Breakable Walls read it.
- *
- * Data (bundled, read from the jar only): assets/apex/dungeon-rooms/secret-rooms.json, built offline by
- * tools/build-secret-rooms.py: room names, types, shapes, core hashes, secret and crypt counts. No positions.
- *
- * The core hash format (String.hashCode of a cell's core column at x/z = cell * 32 - 185, y 140 down to 12, plus the
- * highest block), the clay corner / rotation rules and the room list follow a third-party BSD-3-Clause source
- * (CREDITS.md, NOTICE, LICENSES/BSD-3-Clause.txt).
- * Apex differences: the room's cells come from RoomCornerFinder (roof + wall gaps) instead of map tiles, one known
- * core among them is enough, and the block id string is built from the registry id ("Block{minecraft:stone}").
  */
 package dev.ashtonite365.apex.features.dungeon
 

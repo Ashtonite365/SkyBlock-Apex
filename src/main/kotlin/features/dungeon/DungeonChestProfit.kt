@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex dungeon / Kuudra chest profit panel.
- * Reads the Croesus chest overview or an opened reward chest and lists value, cost and profit beside it.
- * Display only: nothing here clicks, closes or sends anything.
- * Line parsing and book naming live in ChestLootPricing.kt and repo/EnchantedBookNames.kt.
  */
 package dev.ashtonite365.apex.features.dungeon
 

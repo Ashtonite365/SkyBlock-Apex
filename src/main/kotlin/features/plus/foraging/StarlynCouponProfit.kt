@@ -103,7 +103,7 @@ object StarlynCouponProfit {
 		text.add("§eProfit per Coupon")
 		for (row in rows.take(TConfig.lines)) text.add("§f${row.name}§7: §6${ApexFormatters.compactNumber(row.perCoupon)}")
 		val width = text.maxOf { Client.font.width(it) }
-		val left = maxOf(bounds.x_Apex - 6 - width, 2)
-		for ((i, t) in text.withIndex()) event.context.text(Client.font, t, left, bounds.y_Apex + 4 + i * 10, -1, true)
+		val left = maxOf(bounds.apexLeft - 6 - width, 2)
+		for ((i, t) in text.withIndex()) event.context.text(Client.font, t, left, bounds.apexTop + 4 + i * 10, -1, true)
 	}
 }

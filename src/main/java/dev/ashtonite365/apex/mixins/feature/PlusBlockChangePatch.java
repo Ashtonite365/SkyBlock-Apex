@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: server block-change hook (single + section updates) for the Rift ports
- * (the ServerBlockChangeEvent). Fires before the client applies the change, so the old state is still readable.
  */
 package dev.ashtonite365.apex.mixins.feature;
 

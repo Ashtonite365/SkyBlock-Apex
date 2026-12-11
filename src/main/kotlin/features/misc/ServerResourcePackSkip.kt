@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): optionally skip Hypixel's server resource pack. Original implementation.
  */
 package dev.ashtonite365.apex.features.misc
 

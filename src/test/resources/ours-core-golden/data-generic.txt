@@ -22,6 +22,12 @@ generic dev.ashtonite365.apex.features.debug.DebugLogger$EnabledLogs prefix=Debu
   other-key true
   junk ERR:JsonDecodingException
   cleared loaded=false data=ERR:IllegalStateException save=ERR:IllegalStateException
+generic dev.ashtonite365.apex.features.events.hoppity.EggScan$Store prefix=hoppity-egg-textures storage=STORAGE dataHolder=true keys=[kotlin.Unit]
+  default keys=[hoppity-egg-textures] sha=e907f0c3a82332edb0f80606
+  empty keys=[hoppity-egg-textures] sha=e907f0c3a82332edb0f80606
+  other-key true
+  junk ERR:JsonDecodingException
+  cleared loaded=false data=ERR:IllegalStateException save=ERR:IllegalStateException
 generic dev.ashtonite365.apex.features.garden.GardenPests$PestProfitData prefix=garden-pest-profit storage=STORAGE dataHolder=true keys=[kotlin.Unit]
   default keys=[garden-pest-profit] sha=c3749ff2dd21dc06cb5191cd
   empty keys=[garden-pest-profit] sha=c3749ff2dd21dc06cb5191cd
@@ -101,8 +107,8 @@ generic dev.ashtonite365.apex.features.plus.rift.PlusRiftExtras$DConfig prefix=r
   junk ERR:JsonDecodingException
   cleared loaded=false data=ERR:IllegalStateException save=ERR:IllegalStateException
 generic dev.ashtonite365.apex.features.plus.slayer.SlayerPlusMerges$ProfitData prefix=slayer-profit storage=STORAGE dataHolder=true keys=[kotlin.Unit]
-  default keys=[slayer-profit] sha=cdb0f7320c6684924689a06e
-  empty keys=[slayer-profit] sha=cdb0f7320c6684924689a06e
+  default keys=[slayer-profit] sha=1914a77bd508ccab3839811d
+  empty keys=[slayer-profit] sha=1914a77bd508ccab3839811d
   other-key true
   junk ERR:JsonDecodingException
   cleared loaded=false data=ERR:IllegalStateException save=ERR:IllegalStateException

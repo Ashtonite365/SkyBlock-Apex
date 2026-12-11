@@ -105,6 +105,7 @@ object ApexConfigLoader {
 		}
 		if (FreshInstallDefaults.shouldApply(folderExisted, runCatching { settingsMigration.firstRun() }.getOrNull()))
 			applyFreshInstallDefaults()
+		dev.ashtonite365.apex.modules.ModuleManager.refresh()
 	}
 
 	private fun applyFreshInstallDefaults() {

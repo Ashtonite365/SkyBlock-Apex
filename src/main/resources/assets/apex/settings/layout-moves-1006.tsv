@@ -178,7 +178,7 @@ fishing.fishing-helper.hook-timer	timers.fishing.hook-timer
 fishing.fishing-helper.hotspot-waypoint	waypoints.wp-fishing.hotspot-waypoint
 fishing.fishing-helper.hud	fishing.catching.hud
 fishing.fishing-helper.kill-time-message	fishing.sea-creatures.kill-time-message
-fishing.fishing-helper.mute-banshee	fishing.fishing-hides.mute-banshee
+fishing.fishing-helper.mute-banshee	sounds.fishing.mute-banshee
 fishing.fishing-helper.nearby-creatures	fishing.sea-creatures.nearby-creatures
 fishing.fishing-helper.nearby-creatures-rare-first	fishing.sea-creatures.nearby-creatures-rare-first
 fishing.fishing-helper.nearby-creatures-separate	fishing.sea-creatures.nearby-creatures-separate
@@ -219,7 +219,7 @@ misc.galatea.hotf-total-progress	misc.foraging.hotf-total-progress
 misc.galatea.hud	misc.foraging.hud
 misc.galatea.hunting-box-value	misc.hunting.hunting-box-value
 misc.galatea.lasso-alert	misc.hunting.lasso-alert
-misc.galatea.mute-phantoms	misc.foraging.mute-phantoms
+misc.galatea.mute-phantoms	sounds.foraging.mute-phantoms
 misc.galatea.shard-tracker	misc.hunting.shard-tracker
 misc.galatea.shard-value	misc.hunting.shard-value
 misc.galatea.shulker-colour	misc.hunting.shulker-colour
@@ -448,7 +448,7 @@ misc.misc-extras.hidden-particles	misc.sounds-particles.hidden-particles
 misc.misc-extras.hide-toasts	misc.sounds-particles.hide-toasts
 misc.misc-extras.keep-system-toasts	misc.sounds-particles.keep-system-toasts
 misc.misc-extras.limbo-timer	misc.server-lobby.limbo-timer
-misc.misc-extras.muted-sounds	misc.sounds-particles.muted-sounds
+misc.misc-extras.muted-sounds	sounds.custom.muted-sounds
 misc.misc-extras.volume-boost	misc.sounds-particles.volume-boost
 misc.misc-render.entity-outlines	misc.outlines-glow.entity-outlines
 misc.misc-render.far-entity-distance	misc.visibility.far-entity-distance
@@ -641,8 +641,8 @@ misc.foraging-profit.hud	misc.trackers.hud
 misc.foraging-extras.beacon-ready-alert	misc.foraging.beacon-ready-alert
 misc.foraging-extras.hide-tree-blocks	misc.foraging.hide-tree-blocks
 misc.foraging-extras.honeyhive-reminder	misc.foraging.honeyhive-reminder
-misc.foraging-extras.mute-fusion-machine	misc.foraging.mute-fusion-machine
-misc.foraging-extras.mute-tree-breaking	misc.foraging.mute-tree-breaking
+misc.foraging-extras.mute-fusion-machine	sounds.foraging.mute-fusion-machine
+misc.foraging-extras.mute-tree-breaking	sounds.foraging.mute-tree-breaking
 misc.foraging-extras.queen-bee-alert	misc.foraging.queen-bee-alert
 misc.foraging-extras.tutorial-quest-waypoint	waypoints.wp-foraging.tutorial-quest-waypoint
 misc.hunting-profit.enabled	misc.trackers.hunting-profit.enabled
@@ -818,3 +818,7 @@ dungeons.puzzle-solvers.spirit-leap-key-*	dungeons.spirit-leap.spirit-leap-key-*
 fishing.fishing-helper.nearby-creatures-health	fishing.sea-creatures.nearby-creatures-health
 fishing.fishing-helper.nearby-creatures-hud	fishing.sea-creatures.nearby-creatures-hud
 fishing.fishing-helper.nearby-creatures-limit	fishing.sea-creatures.nearby-creatures-limit
+farming.composter.no-more-noises	sounds.garden.no-more-noises
+misc.diana.mute-bugged-spade	sounds.diana.mute-bugged-spade
+secrets.mute-secret-sound.enabled	sounds.dungeons.mute-secret-sounds
+misc.rift-dreadfarm.mute-berberis	sounds.rift.mute-berberis

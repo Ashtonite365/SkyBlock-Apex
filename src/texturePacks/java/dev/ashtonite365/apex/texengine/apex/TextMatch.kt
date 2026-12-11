@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: text matching for pack files (written from SPEC §3.3).
  */
 package dev.ashtonite365.apex.texengine.apex
 

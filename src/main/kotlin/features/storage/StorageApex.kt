@@ -14,7 +14,7 @@ import dev.ashtonite365.apex.features.inventory.storageoverlay.StorageOverlay
 import dev.ashtonite365.apex.features.inventory.storageoverlay.StorageOverlayScreen
 import dev.ashtonite365.apex.features.inventory.storageoverlay.StorageOverviewScreen
 import dev.ashtonite365.apex.features.inventory.storageoverlay.StoragePageSlot
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.Client
 import dev.ashtonite365.apex.util.ScreenUtil
 import dev.ashtonite365.apex.util.mc.NeedsComponents
@@ -43,7 +43,7 @@ object StorageApex {
 
 	fun hoveredPage(screen: AbstractContainerScreen<*>): StoragePageSlot? {
 		if (StorageMenuHandle.fromScreen(screen) !is StorageMenuHandle.Overview) return null
-		val slot = (screen as AccessorHandledScreen).focusedSlot_Apex ?: return null
+		val slot = (screen as ContainerScreenAccess).apexHoveredSlot ?: return null
 		if (slot.container is Inventory) return null
 		if (slot.item.isEmpty || slot.item.item in StorageOverviewScreen.placeholderPanes) return null
 		return StoragePageSlot.fromOverviewSlotIndex(slot.containerSlot)

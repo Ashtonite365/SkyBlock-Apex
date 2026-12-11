@@ -21,6 +21,7 @@ class BuildResourcesTest {
 		assertNull(loader.getResource("META-INF/apex/LICENSES/LicenseRef-Hypixel-SkyBlock-Pack.txt"))
 		assertFalse(File(project, "src/main/resources/resourcepacks/hypixel_skyblock").exists())
 
+		File(project, "reference/hypixel_skyblock-trimmed").let { if (it.exists()) assertTrue(File(it, "pack.mcmeta").isFile) }
 		assertTrue(File(project, "LICENSES/LicenseRef-Hypixel-SkyBlock-Pack.txt").isFile)
 
 		assertNotNull(loader.getResource("assets/apex/textures/gui/apex/fast_travel_map.png"))
@@ -90,6 +91,6 @@ class BuildResourcesTest {
 	}
 
 	companion object {
-		const val S5A = "SkyBlock Apex is a modified version of Firmament, modified by Ashton (Ashtonite365), 2026"
+		const val S5A = "SkyBlock Apex is a modified version of Firmament, modified by Ashtonite365, 2026"
 	}
 }

@@ -255,6 +255,8 @@ gui	inventory	inventory-extras	inventory-extras.evolving-time-left
 gui	inventory	inventory-extras	inventory-extras.museum-highlight
 gui	auction-bazaar	auction-tools	auction-tools.ah-search-overlay
 gui	auction-bazaar	auction-tools	auction-tools.bz-search-overlay
+gui	auction-bazaar	auction-tools	auction-tools.override-search-overlay
+gui	auction-bazaar	auction-tools	auction-tools.override-search-style
 gui	auction-bazaar	auction-tools	auction-tools.search-history-size
 gui	auction-bazaar	auction-tools	auction-tools.keep-previous-search
 gui	auction-bazaar	auction-tools	auction-tools.bin-warning
@@ -338,6 +340,13 @@ gui	items	lore	plus-lore.stat-icons-strip-units
 gui	items	lore	plus-lore.chimera-fix
 gui	items	enchant-colours	enchant-colours.enabled
 gui	items	enchant-colours	enchant-colours.rules
+gui	items	enchant-colours	enchant-colours.tier-colours
+gui	items	enchant-colours	enchant-colours.tier-max
+gui	items	enchant-colours	enchant-colours.tier-max-1
+gui	items	enchant-colours	enchant-colours.tier-max-2
+gui	items	enchant-colours	enchant-colours.tier-max-3
+gui	items	enchant-colours	enchant-colours.tier-lower
+gui	items	enchant-colours	enchant-colours.tier-ultimate
 gui	items	item-rarity-cosmetics	item-rarity-cosmetics.background
 gui	items	item-rarity-cosmetics	item-rarity-cosmetics.background-hotbar
 gui	items	missing-enchantments	missing-enchantments.enabled
@@ -429,6 +438,8 @@ gui	menus	profile-viewer	profile-viewer.profile-menu-button
 gui	menus	profile-viewer	profile-viewer.show-dungeon-pbs
 gui	menus	profile-viewer	profile-viewer.party-finder-stats
 gui	menus	profile-viewer	profile-viewer.looked-at-keybind
+gui	menus	profile-viewer	profile-viewer.hypixel-api-fallback
+gui	menus	profile-viewer	profile-viewer.hypixel-api-key
 hud		style	hud.editor-snap
 hud		style	hud-style.theme
 hud		style	hud-style.background-opacity
@@ -504,6 +515,9 @@ hud		stat-bars	stat-bars.show-icons
 hud		stat-bars	stat-bars.show-numbers
 hud		stat-bars	stat-bars.absorption-tint
 hud		stat-bars	stat-bars.regen-animation
+hud		stat-bars	stat-bars.predict-bars
+hud		stat-bars	stat-bars.predict-log
+hud		stat-bars	stat-bars.run-one-step-behind
 hud		stat-bars	stat-bars.health-style
 hud		stat-bars	stat-bars.health-colour
 hud		stat-bars	stat-bars.mana-style
@@ -822,6 +836,15 @@ dungeons		run-huds	dungeon-score.alert-300
 dungeons		run-huds	dungeon-score.show-crypts
 dungeons		run-huds	dungeon-score.show-secrets
 dungeons		run-huds	dungeon-score.mimic-alert
+dungeons		run-huds	dungeon-score.score-sound
+dungeons		run-huds	dungeon-score.prince-alert
+dungeons		run-huds	dungeon-score.crypts-reminder
+dungeons		run-huds	dungeon-score.score-share-prompt
+dungeons		run-huds	dungeon-score.score-party-message
+dungeons		run-huds	dungeon-score.score-party-text
+dungeons		run-huds	dungeon-score.crypts-party-message
+dungeons		run-huds	dungeon-score.mimic-party-message
+dungeons		run-huds	dungeon-score.prince-party-message
 dungeons		run-huds	dungeon-score.spirit-pet
 dungeons		run-huds	dungeon-score.paul-ezpz
 dungeons		run-huds	dungeon-score.hud
@@ -938,7 +961,6 @@ secrets		room-clear-alert	dungeon-extras.room-clear
 secrets		room-clear-alert	dungeon-extras.room-clear-mode
 secrets		room-ticks	dungeon-map.room-ticks
 secrets		secret-chime	dungeon-tweaks.secret-chime
-secrets		mute-secret-sound	dungeon-tweaks.mute-secret-sounds
 secrets		run-summary	dungeon-splits.run-summary
 mining		solvers	fossil-excavator.solver
 mining		solvers	metal-detector.enabled
@@ -998,6 +1020,7 @@ mining		trackers	pristine-profit.fine-gemstones
 farming		visitors	garden-tools.visitor-prices
 farming		visitors	garden-tools.copper-value
 farming		visitors	garden-tools.visitor-shopping-list
+farming		visitors	garden-tools.visitor-list-in-hub
 farming		visitors	garden-tools.visitor-list-position
 farming		visitors	garden-tools.visitor-alert
 farming		visitors	garden-tools.visitor-full-at
@@ -1056,7 +1079,6 @@ farming		composter	garden-tools.composter-low-thousands
 farming		composter	garden-tools.composter-overlay
 farming		composter	garden-tools.composter-upgrade-costs
 farming		composter	garden-tools.composter-inventory-numbers
-farming		composter	composter.no-more-noises
 farming		farming-huds	garden-tools.farming-hud
 farming		farming-huds	garden-tools.farming-hud-position
 farming		farming-huds	garden-tools.coins-per-hour
@@ -1133,7 +1155,6 @@ fishing		sea-creatures	sea-creature-settings.title-names
 fishing		sea-creatures	sea-creature-settings.sound-names
 fishing		sea-creatures	sea-creature-settings.highlight-names
 fishing		fishing-hides	fishing-helper.hide-other-bobbers
-fishing		fishing-hides	fishing-helper.mute-banshee
 fishing		fishing-hides	fishing-helper.hide-chum-buckets
 fishing		fishing-hides	fishing-helper.hide-own-chum-bucket
 fishing		fishing-hides	fishing-extras.hide-flaming-flay
@@ -1773,6 +1794,34 @@ experimentation	experiments	ultrasequencer	experimentation-table.ultrasequencer-
 experimentation	experiments	ultrasequencer	experimentation-table.ultrasequencer-show-next
 experimentation	experiments	ultrasequencer	experimentation-table.ultrasequencer-numbers
 experimentation	experiments	ultrasequencer	experimentation-table.ultrasequencer-debug-log
+sounds		garden	composter.no-more-noises
+sounds		garden	sounds.mute-vacuum-sound
+sounds		dungeons	dungeon-tweaks.mute-secret-sounds
+sounds		fishing	fishing-helper.mute-banshee
+sounds		foraging	galatea.mute-phantoms
+sounds		foraging	foraging-extras.mute-fusion-machine
+sounds		foraging	foraging-extras.mute-tree-breaking
+sounds		diana	diana.mute-bugged-spade
+sounds		rift	rift-dreadfarm.mute-berberis
+sounds		custom	misc-extras.muted-sounds
+
+resources		custom-skyblock-textures	custom-skyblock-textures.enabled
+resources		custom-skyblock-textures	custom-skyblock-textures.skulls-enabled
+resources		custom-skyblock-textures	custom-skyblock-textures.cache-forever
+resources		custom-skyblock-textures	custom-skyblock-textures.cache-duration
+resources		custom-skyblock-textures	custom-skyblock-textures.model-overrides
+resources		custom-skyblock-textures	custom-skyblock-textures.armor-overrides
+resources		custom-skyblock-textures	custom-skyblock-textures.block-overrides
+resources		custom-skyblock-textures	custom-skyblock-textures.legacy-minecraft-path-support
+resources		custom-skyblock-textures	custom-skyblock-textures.legacy-cit
+resources		custom-skyblock-textures	custom-skyblock-textures.recolor-text
+resources		custom-skyblock-textures	custom-skyblock-textures.screen-layouts
+resources		hypixel-resource-pack	hypixel-resource-pack.skip-pack
+resources		hypixel-resource-pack	hypixel-resource-pack.classic-item-looks
+resources		hypixel-resource-pack	hypixel-resource-pack.keep-new-item-textures
+resources		connected-textures	connected-textures.connected-glass
+resources		connected-textures	connected-textures.connected-blocks
+resources		connected-textures	connected-textures.connected-far-terrain
 misc	general	data-repo	repo.repos
 misc	general	data-repo	repo.autoUpdate
 misc	general	data-repo	repo.bundle-manifest
@@ -1800,9 +1849,6 @@ misc	general	fixes	fixes.disable-hurt-cam
 misc	general	fixes	fixes.hide-slot-highlights
 misc	general	fixes	fixes.hide-recipe-book
 misc	general	fixes	fixes.hide-off-hand
-misc	general	hypixel-resource-pack	hypixel-resource-pack.skip-pack
-misc	general	hypixel-resource-pack	hypixel-resource-pack.classic-item-looks
-misc	general	hypixel-resource-pack	hypixel-resource-pack.keep-new-item-textures
 misc	general	configconfig	configconfig.enable-yacl
 misc	general	configconfig	configconfig.enable-moulconfig
 misc	general	configconfig	configconfig.wide-moulconfig
@@ -1873,6 +1919,15 @@ misc	chat	compact-chat	plus-chat-compact.compact-jacob
 misc	chat	compact-chat	plus-chat-compact.compact-stash
 misc	chat	chat-alerts	chat-extras.rare-drop-banner
 misc	chat	chat-alerts	chat-extras.price-alerts
+misc	chat	chat-alerts	chat-notifications.egg-found
+misc	chat	chat-alerts	chat-notifications.egg-share-prompt
+misc	chat	chat-alerts	chat-notifications.new-rabbit
+misc	chat	chat-alerts	chat-notifications.duplicate-rabbit
+misc	chat	chat-alerts	chat-notifications.slayer-miniboss
+misc	chat	chat-alerts	chat-notifications.rare-dye
+misc	chat	chat-alerts	chat-notifications.time-tower-ended
+misc	chat	chat-alerts	chat-notifications.sound
+misc	chat	chat-alerts	chat-notifications.custom-rules
 misc	chat	item-pickup-log	item-pickup-log.enabled
 misc	chat	item-pickup-log	item-pickup-log.display-seconds
 misc	chat	item-pickup-log	item-pickup-log.max-lines
@@ -1967,12 +2022,10 @@ misc	render	camera-zoom	camera-tweaks.custom-distance
 misc	render	camera-zoom	camera-tweaks.distance
 misc	render	camera-zoom	misc-render.zoom-key
 misc	render	camera-zoom	misc-render.zoom-factor
+misc	render	camera-zoom	misc-render.zoom-scale-sensitivity
 misc	render	lighting-overlays	misc-render.fire-overlay
 misc	render	lighting-overlays	fullbright.enabled
 misc	render	lighting-overlays	fullbright.toggle-key
-misc	render	textures-terrain	connected-textures.connected-glass
-misc	render	textures-terrain	connected-textures.connected-blocks
-misc	render	textures-terrain	connected-textures.connected-far-terrain
 misc	render	textures-terrain	apex-far-terrain.enabled
 misc	render	textures-terrain	apex-far-terrain.unlimited-distance
 misc	render	textures-terrain	apex-far-terrain.distance
@@ -2058,7 +2111,6 @@ misc	slayers	slayer-overlay	slayer-overlay.reset-pbs
 misc	events	diana	diana.ancestral-spade
 misc	events	diana	diana.ancestral-teleport
 misc	events	diana	diana.chain-alerts
-misc	events	diana	diana.mute-bugged-spade
 misc	events	diana	diana.griffin-pet-warning
 misc	events	diana	diana.highlight-rare-mobs
 misc	events	diana	diana.rare-mob-alert
@@ -2074,6 +2126,15 @@ misc	events	chocolate	plus-events.hoppity-egg-sound
 misc	events	chocolate	plus-events.hoppity-compact-chat
 misc	events	chocolate	plus-events.hoppity-call-warning
 misc	events	chocolate	plus-events.mythic-rabbit-warning
+misc	events	chocolate	hoppity-egg-scan.enabled
+misc	events	chocolate	hoppity-egg-scan.colour
+misc	events	chocolate	hoppity-egg-scan.through-walls
+misc	events	chocolate	hoppity-egg-scan.beacon-beams
+misc	events	chocolate	hoppity-egg-scan.max-distance
+misc	events	chocolate	hoppity-egg-scan.hide-found
+misc	events	chocolate	hoppity-egg-scan.hide-within
+misc	events	chocolate	hoppity-egg-scan.line-to-nearest
+misc	events	chocolate	hoppity-egg-scan.line-colour
 misc	events	spooky	great-spook.math-solver
 misc	events	spooky	plus-seasonal.spooky-chest-alert
 misc	events	spooky	plus-seasonal.spooky-chest-compact
@@ -2097,11 +2158,8 @@ misc	foraging	foraging	galatea.tree-progress
 misc	foraging	foraging	galatea.sweep-display
 misc	foraging	foraging	galatea.hotf-level-as-amount
 misc	foraging	foraging	galatea.hotf-total-progress
-misc	foraging	foraging	galatea.mute-phantoms
 misc	foraging	foraging	galatea.compact-sweep-details
 misc	foraging	foraging	galatea.compact-starlyn-contest
-misc	foraging	foraging	foraging-extras.mute-fusion-machine
-misc	foraging	foraging	foraging-extras.mute-tree-breaking
 misc	foraging	foraging	foraging-extras.hide-tree-blocks
 misc	foraging	foraging	foraging-extras.beacon-ready-alert
 misc	foraging	foraging	foraging-extras.honeyhive-reminder
@@ -2189,7 +2247,6 @@ misc	rift	rift-dreadfarm	rift-dreadfarm.wilted-berberis
 misc	rift	rift-dreadfarm	rift-dreadfarm.berberis-sequence
 misc	rift	rift-dreadfarm	rift-dreadfarm.only-on-farmland
 misc	rift	rift-dreadfarm	rift-dreadfarm.hide-berberis-particles
-misc	rift	rift-dreadfarm	rift-dreadfarm.mute-berberis
 misc	rift	rift-effigies	rift-effigies.enabled
 misc	rift	rift-effigies	rift-effigies.respawning-soon
 misc	rift	rift-effigies	rift-effigies.respawning-soon-minutes
@@ -2216,7 +2273,6 @@ misc	misc	item-helpers	gap-extras.thunder-bottle
 misc	misc	item-helpers	gap-extras.thunder-hud
 misc	misc	item-helpers	plus-misc.gfs-piggy-bank
 misc	misc	item-helpers	plus-misc.charge-bottle
-misc	misc	sounds-particles	misc-extras.muted-sounds
 misc	misc	sounds-particles	misc-extras.volume-boost
 misc	misc	sounds-particles	misc-extras.boost-${it.getName()}
 misc	misc	sounds-particles	misc-extras.hidden-particles

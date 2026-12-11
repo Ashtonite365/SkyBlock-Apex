@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, the shared far-terrain vertex buffer and the per-frame draw data streams (pure
- * Kotlin over a small buffer interface, unit-tested with a fake; the GPU side is SurfaceRenderer.GpuBuffers).
- *
- * [SurfaceVertexArena]: every resident region's vertices live in ONE GPU buffer, sub-allocated with
- * [SurfaceArenaAllocator] in whole vertices. A region gets one range for all its layers, written in place (no buffer
- * created per region and layer). When a mesh does not fit, the buffer grows (half again, at least [growStep]): a new,
- * larger buffer, the used part copied over on the GPU, the old one closed. Offsets never move, so nothing that points
- * into the arena has to change. It never shrinks (the island's far terrain comes back the same size) until [close].
- *
- * [SurfaceFrameStream]: small per-frame data (region offsets, indirect draw commands) in a ring of three buffers, so
- * a write never lands in a buffer an earlier frame may still be reading. Unchanged data (the camera and the drawn set
- * did not change) is not written again: the last slice is reused.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

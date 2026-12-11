@@ -28,10 +28,10 @@ object Batch25Misc {
 			Triple(corner, air, boulders)
 		}
 	}
-	val chatLines = listOf("Party > [MVP+] Ashton: hello", "P > Ashton: hi", "Guild > [VIP] Bob [Officer]: yo", "From [MVP++] Alice: dm", "To [MVP++] Alice: dm", "Co-op > Carl: coop msg",
-		"Party > [302] ♲ [MVP+] Ashton ⚒: with emblem", "Party > Ashton:no space", "Party > Ashton: ", "Party > Ashton:", "Guild > Bob ⚒ [Member]: x", "Party > [MVP+]Ashton: tight rank",
-		"Party > ThisNameIsWayTooLongForMC: x", "Party > a b: x", "Party > [12345] Ashton: lvl5", "party > Ashton: lower", " Party > Ashton: lead space", "Party > Ashton: a: b: c",
-		"Co-op > [123] Ⓑ Carl: emb", "From Ashton: !warp", "Guild > Ashton: :star:", "", "Party >", "Party > [YOUTUBE] _x_: hi", "Party > Ash-ton: dash", "From [ADMIN] Hypixel: msg\nnext")
+	val chatLines = listOf("Party > [MVP+] Jordan: hello", "P > Jordan: hi", "Guild > [VIP] Bob [Officer]: yo", "From [MVP++] Alice: dm", "To [MVP++] Alice: dm", "Co-op > Carl: coop msg",
+		"Party > [302] ♲ [MVP+] Jordan ⚒: with emblem", "Party > Jordan:no space", "Party > Jordan: ", "Party > Jordan:", "Guild > Bob ⚒ [Member]: x", "Party > [MVP+]Jordan: tight rank",
+		"Party > ThisNameIsWayTooLongForMC: x", "Party > a b: x", "Party > [12345] Jordan: lvl5", "party > Jordan: lower", " Party > Jordan: lead space", "Party > Jordan: a: b: c",
+		"Co-op > [123] Ⓑ Carl: emb", "From Jordan: !warp", "Guild > Jordan: :star:", "", "Party >", "Party > [YOUTUBE] _x_: hi", "Party > Ash-ton: dash", "From [ADMIN] Hypixel: msg\nnext")
 	val emoteMsgs = listOf("<3", "hello <3 there", "ez", "EZ", "ez ez", ":star::star:", "/pc :star:", "/pc", "/w Bob o/", "/warp ez", "/msg Bob :shrug:", "/r h/", "/gc ez gg", "/cc :dab:",
 		"/ac  :yes:", " :yes:", ":yes: ", "", "/", "/p ez", "no emotes here", ":tableflip: :tableflip:", "/pc\tez", "o/ o/", "/PC ez", "ez\nez")
 }

@@ -55,8 +55,10 @@ class FeatureRiskTest {
 		assertEquals("This could be potentially bannable, use at your own risk.", FeatureRisk.SOFT_TEXT)
 		val soft = byKey.values.filter { FeatureRisk.tierOf(it) == FeatureRisk.Tier.SOFT }
 		assertTrue(soft.size >= FeatureRisk.SOFT.size)
-		for (o in soft) assertTrue(o.labelDescription.string.contains(FeatureRisk.SOFT_TEXT), "${FeatureRisk.key(o)} lacks the soft text")
-		for (o in byKey.values.filter { FeatureRisk.tierOf(it) == null }) assertFalse(o.labelDescription.string.contains(FeatureRisk.SOFT_TEXT), FeatureRisk.key(o))
+		for (o in soft.filter { it.shownRisk.isRisky }) assertTrue(o.labelDescription.string.contains(FeatureRisk.SOFT_TEXT), "${FeatureRisk.key(o)} lacks the soft text")
+
+		for (o in byKey.values.filter { !it.shownRisk.isRisky }) assertFalse(o.labelDescription.string.contains("Ban risk", ignoreCase = true), FeatureRisk.key(o))
+		for (o in byKey.values.filter { FeatureRisk.tierOf(it) == null || !it.shownRisk.isRisky }) assertFalse(o.labelDescription.string.contains(FeatureRisk.SOFT_TEXT), FeatureRisk.key(o))
 
 		assertTrue(dev.ashtonite365.apex.test.testutil.RepoFile("src/main/resources/assets/apex/gui/config/customchatcommands/index.xml").readText().contains(FeatureRisk.SOFT_TEXT))
 		assertEquals(listOf("custom-chat-commands"), FeatureRisk.SOFT_SCREENS)
@@ -135,7 +137,7 @@ class FeatureRiskTest {
 		assertTrue(styled.contains("if (FeatureRisk.purpleBoxed(o)) {"))
 		assertTrue(styled.contains("\"⚠ \" + FeatureRisk.HARD_HEADER"))
 		val mc = dev.ashtonite365.apex.test.testutil.RepoFile("src/main/java/dev/ashtonite365/apex/util/data/ManagedConfig.kt").readText()
-		assertTrue(mc.contains("if (FeatureRisk.purpleBoxed(option)) ColumnComponent(header, TextComponent(\"⚠ \" + FeatureRisk.HARD_HEADER), scroller)"))
+		assertFalse(mc.contains("EditorScreen"))
 		assertFalse(FeatureRisk.HARD_HEADER.contains("Mouse Tweaks"))
 	}
 

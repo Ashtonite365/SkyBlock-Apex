@@ -13,7 +13,7 @@ import net.minecraft.network.chat.ComponentSerialization
 import net.minecraft.world.scores.PlayerTeam
 import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.events.TickEvent
-import dev.ashtonite365.apex.mixins.accessor.AccessorPlayerListHud
+import dev.ashtonite365.apex.mixins.access.TabOverlayAccess
 import dev.ashtonite365.apex.util.intoOptional
 
 object TabListReader {
@@ -45,7 +45,7 @@ object TabListReader {
 		cachedSnapshot = null
 	}
 
-	fun PlayerTabOverlay.asAccessor(): AccessorPlayerListHud = this as AccessorPlayerListHud
+	fun PlayerTabOverlay.asAccessor(): TabOverlayAccess = this as TabOverlayAccess
 
 	private fun lineFor(info: PlayerInfo): Component =
 		info.tabListDisplayName ?: PlayerTeam.formatNameForTeam(info.team, Component.literal(info.profile.name()))
@@ -57,9 +57,9 @@ object TabListReader {
 		if (game.player?.connection == null) return TabSnapshot.EMPTY
 		val overlay = hud.tabList.asAccessor()
 		return TabSnapshot(
-			overlay.header_apex.intoOptional(),
-			overlay.footer_apex.intoOptional(),
-			overlay.collectPlayerEntries_apex().map(::lineFor),
+			overlay.apexHeader.intoOptional(),
+			overlay.apexFooter.intoOptional(),
+			overlay.apexSortedRows().map(::lineFor),
 		)
 	}
 }

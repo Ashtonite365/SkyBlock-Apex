@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): current mining event and Sky Mall perk on the shared Timers HUD.
- * Idea 's mining event display and Sky Mall reminder (research-mods-A #17); written from scratch,
- * no code copied. Display only; reads chat and the tab list.
  */
 package dev.ashtonite365.apex.features.mining
 

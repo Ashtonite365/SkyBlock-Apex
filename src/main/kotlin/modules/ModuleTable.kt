@@ -51,7 +51,7 @@ data class ModuleRow(
 
 	val master: String,
 
-	val askAshton: Boolean,
+	val askMaintainer: Boolean,
 	val note: String,
 ) {
 
@@ -100,7 +100,7 @@ class ModuleTable(val rows: List<ModuleRow>, val sourceSha256: String?) {
 				require(f.size == COLUMNS.size) { "module table line ${n + 1}: ${f.size} columns" }
 				rows += ModuleRow(
 					key = f[0], kind = RowKind.of(f[1]), category = f[2], tag = ModuleTag.of(f[3]), effective = ModuleTag.of(f[4]),
-					rule = f[5], deps = f[6].split(',').filter { it.isNotEmpty() }, master = f[7], askAshton = f[8] == "ashton", note = f[9],
+					rule = f[5], deps = f[6].split(',').filter { it.isNotEmpty() }, master = f[7], askMaintainer = f[8] == "maintainer", note = f[9],
 				)
 			}
 			requireNotNull(header) { "module table has no header" }

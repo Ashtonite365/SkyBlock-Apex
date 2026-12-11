@@ -4,10 +4,13 @@
 package dev.ashtonite365.apex.test.util
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import dev.ashtonite365.apex.features.garden.GardenHelpers
 import dev.ashtonite365.apex.features.garden.GardenProgress
+import dev.ashtonite365.apex.util.SkyBlockIsland
 
 class GardenHelpersTest {
 	@Test
@@ -44,5 +47,34 @@ class GardenHelpersTest {
 		assertEquals(mapOf(GardenProgress.Crop.WHEAT to 500000L, GardenProgress.Crop.SUGAR_CANE to 1500000L),
 			GardenProgress.parseThresholds("WHEAT=500k, sugar cane=1.5m, bogus=3"))
 		assertEquals(5, GardenProgress.visitorCount(listOf("Visitors: (5)", "x")))
+	}
+
+	@Test
+	fun visitorCompletedFromChatAndTab() {
+		assertEquals("Jacob", GardenHelpers.parseVisitorCompleted("OFFER ACCEPTED with Jacob (UNCOMMON)"))
+		assertEquals("Anita", GardenHelpers.parseVisitorCompleted("You served Anita!"))
+		assertEquals("Pablo", GardenHelpers.parseVisitorCompleted("Pablo has been served"))
+		assertNull(GardenHelpers.parseVisitorCompleted("OFFER REFUSED with Jacob (UNCOMMON)"))
+		assertNull(GardenHelpers.parseVisitorCompleted("You refused Jacob's offer"))
+		val wanted = mutableMapOf("Jacob" to mutableMapOf("Wheat" to 1), "Anita" to mutableMapOf("Carrot" to 2))
+		assertTrue(GardenHelpers.removeWanted(wanted, "Jacob"))
+		assertEquals(setOf("Anita"), wanted.keys)
+		assertFalse(GardenHelpers.removeWanted(wanted, "Nobody"))
+		val names = GardenHelpers.parseVisitorNames(listOf("Area: The Garden", "Visitors: (2)", " Jacob", " Anita", "Next Visitor: 4m"))
+		assertEquals(listOf("Jacob", "Anita"), names)
+		assertNull(GardenHelpers.parseVisitorNames(listOf("Area: Hub", "Players: 3")))
+		assertEquals("Jacob", GardenHelpers.completedByLeavingTab("Jacob", listOf("Anita")))
+		assertNull(GardenHelpers.completedByLeavingTab("Jacob", listOf("Jacob", "Anita")), "still on the tab list")
+		assertNull(GardenHelpers.completedByLeavingTab("Jacob", null), "tab widget missing: do not guess")
+		assertNull(GardenHelpers.completedByLeavingTab(null, listOf("Anita")), "no Accept Offer click pending")
+	}
+
+	@Test
+	fun shoppingListVisibleInHubOnlyWhenToggled() {
+		assertTrue(GardenHelpers.shoppingListVisible(SkyBlockIsland.GARDEN, listOn = true, hubOn = false))
+		assertFalse(GardenHelpers.shoppingListVisible(SkyBlockIsland.HUB, listOn = true, hubOn = false))
+		assertTrue(GardenHelpers.shoppingListVisible(SkyBlockIsland.HUB, listOn = true, hubOn = true))
+		assertFalse(GardenHelpers.shoppingListVisible(SkyBlockIsland.HUB, listOn = false, hubOn = true))
+		assertFalse(GardenHelpers.shoppingListVisible(SkyBlockIsland.DUNGEON_HUB, listOn = true, hubOn = true))
 	}
 }

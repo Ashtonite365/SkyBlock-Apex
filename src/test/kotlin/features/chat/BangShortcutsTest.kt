@@ -212,7 +212,7 @@ class BangShortcutsTest {
 	@Test fun nothingIsSentWithoutATypedMessage() {
 		set("others-prompts", false); set("dm-invite-prompt", false)
 		type("!dt food")
-		for (line in listOf("Party > [MVP+] Foo: !warp", "Party > Foo: !kick Ashton", "Guild > Bar [Member]: !coords",
+		for (line in listOf("Party > [MVP+] Foo: !warp", "Party > Foo: !kick Jordan", "Guild > Bar [Member]: !coords",
 			"From Baz: !inv", "Party > Foo: !f7", "                             > EXTRA STATS <")) {
 			BangShortcuts.onChat(ProcessChatEvent(Component.literal(line), false))
 		}
@@ -290,7 +290,7 @@ class BangShortcutsTest {
 			assertEquals(cmd, BangShortcuts.modified(cmd))
 		}
 		val src = dev.ashtonite365.apex.test.testutil.RepoFile("src/main/kotlin/features/chat/BangShortcuts.kt").readText()
-		val promptPart = src.substringAfter("data class Prompt(")
+		val promptPart = src.substringAfter("other players' ! lines: click prompts only")
 		for (bad in listOf("runCommand(", "sendCommand(", "sendChat(", "chatAsPlayer", "sendUnattended", "connection"))
 			assertFalse(promptPart.contains(bad), bad)
 
@@ -346,5 +346,38 @@ class BangShortcutsTest {
 		assertEquals(BangShortcuts.PromptLimit.BURST, shown)
 		FakeEnv.clock += 10_000
 		assertTrue(BangShortcuts.promptLineFor("Party > P9: !coords") != null)
+	}
+
+	@Test fun clickifyPutsRunCommandOnTheBangSpan() {
+		val prompt = party("Foo", "!warp")!!
+		val line = Component.literal("Party > [MVP+] Foo: ").append(Component.literal("!warp"))
+		val out = BangShortcuts.clickifyCommand(line, prompt)
+		assertEquals("Party > [MVP+] Foo: !warp", out.string)
+		fun findClick(c: net.minecraft.network.chat.Component): ClickEvent? {
+			c.style.clickEvent?.let { return it }
+			for (s in c.siblings) findClick(s)?.let { return it }
+			return null
+		}
+		val click = findClick(out)
+		assertTrue(click is ClickEvent.RunCommand, "$click")
+		assertEquals("/p warp", (click as ClickEvent.RunCommand).command())
+		val hover = run {
+			fun findHover(c: net.minecraft.network.chat.Component): String? {
+				val h = c.style.hoverEvent
+				if (h is net.minecraft.network.chat.HoverEvent.ShowText) return h.value.string
+				for (s in c.siblings) findHover(s)?.let { return it }
+				return null
+			}
+			findHover(out)
+		}
+		assertEquals("Send /p warp", hover)
+
+		assertEquals("/p warp", prompt.command)
+	}
+
+	@Test fun clickifyLeavesUnrelatedChatAlone() {
+		val prompt = party("Foo", "!warp")!!
+		val line = Component.literal("Party > Foo: gg everyone")
+		assertTrue(BangShortcuts.clickifyCommand(line, prompt) === line || BangShortcuts.clickifyCommand(line, prompt).string == line.string)
 	}
 }

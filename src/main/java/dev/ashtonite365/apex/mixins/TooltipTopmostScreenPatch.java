@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: postpone the screen's deferred tooltip pass until every after-screen overlay has drawn
- * (see TooltipTopLayer). Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

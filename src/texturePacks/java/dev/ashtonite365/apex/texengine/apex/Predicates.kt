@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: item predicates from pack JSON (written from SPEC §3.1, §3.2, §3.6, §3.7).
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -42,7 +42,7 @@ class WeirdosLogicTest {
 		assertEquals("Hope", WeirdosLogic.correctNpc(l))
 	}
 
-	@Test fun ashtonExampleAsWritten() {
+	@Test fun jordanExampleAsWritten() {
 		val l = listOf("[NPC] A: The reward isn't in any of our chests", "[NPC] B: The reward is in my chest", "[NPC] C: The reward is not in my chest").map { WeirdosLogic.parse(it)!! }
 		assertEquals("A", WeirdosLogic.correctNpc(l))
 	}
@@ -52,5 +52,5 @@ class WeirdosLogicTest {
 		assertEquals(listOf(Kind.SOLUTION, Kind.SOLUTION), l.map { it.kind })
 		assertNull(WeirdosLogic.correctNpc(l))
 	}
-	@Test fun solvedMessage() = assertEquals(true, WeirdosLogic.isSolved("§a§lPUZZLE SOLVED! §r§bAshton §r§ewasn't fooled by §r§cBaxter§r§e! §r§4G§r§co§r§6o§r§ed§r§a!"))
+	@Test fun solvedMessage() = assertEquals(true, WeirdosLogic.isSolved("§a§lPUZZLE SOLVED! §r§bJordan §r§ewasn't fooled by §r§cBaxter§r§e! §r§4G§r§co§r§6o§r§ed§r§a!"))
 }

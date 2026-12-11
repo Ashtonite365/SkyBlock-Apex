@@ -1,4 +1,5 @@
 
+
 package dev.ashtonite365.apex.features.enchanting
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -8,7 +9,7 @@ import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.events.ItemTooltipEvent
 import dev.ashtonite365.apex.features.experiments.ExperimentationTable
 import dev.ashtonite365.apex.features.inventory.TooltipFit
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.Client
 import dev.ashtonite365.apex.util.bareText
 
@@ -46,10 +47,10 @@ object ExperimentTooltips {
 		val screen = Client.screen as? AbstractContainerScreen<*> ?: return
 		val game = gameOf(screen.title.bareText) ?: return
 		if (!enabledFor(game)) return
-		val acc = screen as AccessorHandledScreen
+		val acc = screen as ContainerScreenAccess
 		val chest = screen.menu.slots.filter { it.container !is Inventory }
-		gridRect(chest.map { acc.x_Apex + it.x }, chest.map { acc.y_Apex + it.y })?.let { TooltipFit.avoidFor(it) }
-		val hovered = acc.focusedSlot_Apex ?: return
+		gridRect(chest.map { acc.apexLeft + it.x }, chest.map { acc.apexTop + it.y })?.let { TooltipFit.avoidFor(it) }
+		val hovered = acc.apexHoveredSlot ?: return
 		if (hovered.container is Inventory || hovered.item !== event.stack) return
 		val hidden = isHidden(BuiltInRegistries.ITEM.getKey(event.stack.item).path, event.stack.hoverName.bareText)
 		val kept = trim(event.lines.toList(), hidden)

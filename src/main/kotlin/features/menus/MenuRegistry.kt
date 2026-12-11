@@ -196,6 +196,8 @@ object MenuRegistry {
 				var lateTicks = 0
 				ScreenEvents.afterTick(screen).register(ScreenEvents.AfterTick { _ ->
 					if (generic != null || claimedBySlots || ++lateTicks > SLOT_MATCH_TICKS) return@AfterTick
+
+					if (!dev.ashtonite365.apex.features.menus.style.MenuStyle.state.customMenus) return@AfterTick
 					if (dev.ashtonite365.apex.features.menus.generic.GenericWrapper.lateAttach(generic != null, genericOk(false)))
 						generic = attachGeneric(screen, screen.width, screen.height)
 				})
@@ -206,6 +208,8 @@ object MenuRegistry {
 				var done = false
 				ScreenEvents.afterTick(screen).register(ScreenEvents.AfterTick { _ ->
 					if (done || ++ticks > SLOT_MATCH_TICKS || !hasSlotMatchers()) return@AfterTick
+
+					if (!dev.ashtonite365.apex.features.menus.style.MenuStyle.state.customMenus) return@AfterTick
 					val texts = runCatching { dev.ashtonite365.apex.features.menus.support.MenuSlots.snapshot(screen).first }.getOrNull() ?: return@AfterTick
 					if (texts.isEmpty()) return@AfterTick
 					val r2 = resolve(raw, texts) { it.create(screen) }

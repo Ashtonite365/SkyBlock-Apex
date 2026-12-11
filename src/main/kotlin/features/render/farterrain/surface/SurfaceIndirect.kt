@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, one draw call per layer for all regions (pure Kotlin, unit-tested).
- *
- * With every region's vertices in the shared buffer ([SurfaceVertexArena]), a layer's ranges from ALL drawn regions
- * can go out as one indirect multi-draw: a list of draw commands in a GPU buffer (indices, instances, first index,
- * base vertex, first instance; five 32-bit words each, the layout the graphics APIs define), drawn by one call. Each
- * region is one "instance": its offset from the camera comes from a per-instance vertex attribute (RegionOffset,
- * [SurfaceInstances]) picked by the command's first instance, instead of a uniform set per region. [SurfaceCommandList]
- * builds this frame's commands for all layers into one reused direct buffer, layer after layer, in the same order the
- * per-region path drew them (opaque near first, translucent far first), so the result on screen is the same.
- *
- * Only used where the game itself draws its terrain this way ([SurfaceIndirect.allowed]); everything else keeps the
- * per-region path.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 
@@ -100,3 +87,4 @@ class SurfaceCommandList(layers: Int) {
 
 	fun word(i: Int, w: Int): Int = data.getInt(i * SurfaceIndirect.COMMAND_BYTES + w * 4)
 }
+

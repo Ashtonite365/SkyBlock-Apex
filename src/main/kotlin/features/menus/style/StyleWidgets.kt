@@ -23,6 +23,7 @@ object StyleWidgets {
 	}
 
 	fun button(c: StyleCanvas, p: StylePalette, x: Int, y: Int, w: Int, h: Int, label: String, s: Press) {
+		if (p.vanilla) return Vanilla.button(c, x, y, w, h, label, s)
 		val l = buttonLook(p, s)
 		val r = p.controlRadius
 		if (l.edge) Shapes.round(c, x, y + 1, w, h, r, p.buttonEdge)
@@ -32,6 +33,7 @@ object StyleWidgets {
 	}
 
 	fun card(c: StyleCanvas, p: StylePalette, x: Int, y: Int, w: Int, h: Int, hot: Boolean = false, fill: Int = p.card, frosted: Boolean = true) {
+		if (p.vanilla) return Vanilla.panel(c, x, y, w, h)
 		val r = p.cardRadius
 		if (p.style == Style.SKYGLASS) {
 			Shapes.round(c, x - 1, y + 1, w + 2, h + 2, r + 1, p.shadow)
@@ -48,6 +50,7 @@ object StyleWidgets {
 	}
 
 	fun toggle(c: StyleCanvas, p: StylePalette, x: Int, y: Int, t: Double) {
+		if (p.vanilla) return c.sprite(if (t >= 0.5) "widget/checkbox_selected" else "widget/checkbox", x + 5, y - 2, 13, 13)
 		val h = if (p.style == Style.SKYGLASS) 12 else 10
 		val on = t >= 0.5
 		val track = if (on) p.accent else p.well

@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): shared side-panel renderer + layout manager. Original implementation.
  */
 package dev.ashtonite365.apex.util.render
 

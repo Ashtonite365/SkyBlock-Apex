@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: item definitions made from old-style `models/item/<name>.json` files (SPEC §2.2).
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -1,16 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, cached per-region draw decisions (pure Kotlin, unit-tested).
- *
- * A region layer's draw ranges only change when one of these changes: its mesh (a new upload: a new
- * [SurfaceRegionDrawCache], its upload id), the face directions block face culling keeps ([SurfaceFaceCull.visibleMask],
- * or [SurfaceFaceCull.ALL] with the setting off) or the chunk slots left out this frame, as two 64-bit masks: the
- * skip mask (the hand-off and the distance: never drawn) and the off-screen mask (per-chunk frustum culling,
- * SurfaceChunkFrustum: chunks wholly off screen, left out but short stretches of them drawn through, see
- * [SurfaceDrawRuns.bucketRuns]). [SurfaceDrawPlan] keeps the runs for the last (face mask, skip mask, off-screen mask)
- * together with the arrays one multi-draw submission takes (index count and base vertex per run, in direct buffers that
- * are reused), so an unchanged region costs three compares per layer and frame.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

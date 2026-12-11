@@ -166,3 +166,4 @@ object Client {
 val Coordinate.blockPos: BlockPos get() = BlockPos(x, y, z)
 
 fun BlockPos.center(): Vec3 = Vec3.atCenterOf(this)
+

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: marks the `texturePacks` source set (the texture engine) for the compat loader. It has no optional
- * dependency, so it always loads.
  */
 package dev.ashtonite365.apex.texengine
 

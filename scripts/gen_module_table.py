@@ -17,12 +17,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DECISIONS = ROOT / 'scripts/modules/module-decisions.tsv'
 OUT = ROOT / 'src/main/resources/assets/apex/modules/modules.tsv'
 KINDS = ('module', 'core', 'excluded', 'option', 'screen')
-TAGS = ('allowed', 'red', 'purple')
+TAGS = ('allowed', 'red', 'purple')  # ordered by rank
 RULE = re.compile(r'^(-|A[0-6]|R[1-4]|P[1-4]|C[12])(/(A[0-6]|R[1-4]|P[1-4]|C[12]))*$')
 MASTERS = ('enabled', 'enable', 'enabled-toggle')
-SKIP_SETS = ('test', 'gametest')
+SKIP_SETS = ('test', 'gametest')  # every other source set under src/ can register holders (main, compat/*, texturePacks, ...)
 
 CFG = re.compile(r'(?:object|class)\s+(\w+)\s*(?:\([^)]*\))?\s*:\s*(?:[\w.]+\.)?ManagedConfig\(\s*(?:name\s*=\s*)?([^,]+?)\s*,\s*(?:category\s*=\s*)?(?:ManagedConfig\.)?Category\.(\w+)\s*\)')
+# the same holder written with named arguments in the other order: ManagedConfig(category = Category.X, name = ...)
 CFG_NAMED = re.compile(r'(?:object|class)\s+(\w+)\s*(?:\([^)]*\))?\s*:\s*(?:[\w.]+\.)?ManagedConfig\(\s*category\s*=\s*(?:ManagedConfig\.)?Category\.(\w+)\s*,\s*name\s*=\s*([^,)]+?)\s*\)')
 MENU = re.compile(r'object\s+(\w+)\s*:\s*MenuSettings\(\s*"([^"]+)"')
 OPT = re.compile(r'\b(toggle|riskyToggle|riskySubToggle|customMenuAutoClick|autoClick|choice|integer|integerInput|duration|position|keyBinding|keyBindingWithDefaultUnbound|keyBindingWithOutDefaultModifiers|colour|string|button|dynamicButton)\s*(?:<[^>]*>)?\(\s*"([^"]+)"')
@@ -85,7 +86,7 @@ def build():
 		if r['kind'] not in KINDS: errors.append(f"{k}: unknown kind {r['kind']}")
 		if r['tag'] not in TAGS: errors.append(f"{k}: unknown tag {r['tag']}")
 		if not RULE.match(r['rule']): errors.append(f"{k}: unknown rule {r['rule']}")
-		if r['ask'] not in ('', 'ashton'): errors.append(f"{k}: ask must be empty or 'ashton'")
+		if r['ask'] not in ('', 'maintainer'): errors.append(f"{k}: ask must be empty or 'maintainer'")
 	top = {r['key']: r for r in rows if r['kind'] in ('module', 'core', 'excluded')}
 	for name in sorted(set(holders) - set(top)): errors.append(f'holder {name} ({holders[name][0]}) has no decisions row')
 	for name in sorted(set(top) - set(holders)): errors.append(f'decisions row {name} names no holder in src/')
@@ -99,6 +100,7 @@ def build():
 		if deps and r['kind'] != 'module': errors.append(f"{r['key']}: only modules have dependencies")
 		if r['master'] and r['kind'] != 'module': errors.append(f"{r['key']}: only modules have a master")
 		elif r['master'] and r['master'] not in holders.get(r['key'], ('', []))[1]: errors.append(f"{r['key']}: master {r['master']} is not an option")
+	# cycles
 	graph = {k: [d for d in r['deps'].split(',') if d] for k, r in top.items()}
 	state = {}
 	def visit(k, path):

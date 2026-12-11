@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: prepares Apex Far Terrain's frame (uploads, buffer growth, indirect commands, uniforms) just before
- * vanilla opens its main render pass (features/render/farterrain/surface/SurfaceFrameSchedule.kt): the game refuses
- * buffer writes while a pass is open. Optional (require = 0): without it the frame is prepared after the main pass
- * (END_MAIN) and drawn in far terrain's own pass.
  */
 package dev.ashtonite365.apex.mixins.surfacelod;
 

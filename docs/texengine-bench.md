@@ -5,7 +5,7 @@ Baseline for the texture engine rewrite (TEST-PLAN.md §3). Run with the `benchT
 the thread allocation counter. Machine: the shared build box (8 vCPU Xeon, JDK 25), `--max-workers=2`, so treat the
 numbers as relative, not absolute.
 
-Baseline taken Mon 26 Oct 2026, 22:53 AEDT, inherited engine, branch feat-texengine-1026 (M2).
+Baseline: inherited engine, branch feat-texengine-1026 (M2).
 
 The inherited engine was removed in M10 (27 Oct 2026). Its columns below are kept as the historical baseline; the bench
 tests now run the Apex engine only.
@@ -58,7 +58,7 @@ rounds after 5 warm-up rounds (`benchTest --tests '*PackJsonBench'`, JDK 25, box
 Old (inherited) engine vs Apex engine on the same synthetic packs and stacks (`src/test/kotlin/texengine/ArmorBench.kt`,
 `benchTest --tests '*ArmorBench'`, raw output `build/bench/b-arm.txt`). Same harness as above (5 warm-up, 10 measured
 rounds, median). Packs: 125 armour sets x 4 pieces = 500 `overrides/armor_models` files, each with a `layers` base and
-5 display-name variants. Taken Mon 26 Oct 2026, ~23:58 AEDT, box, JDK 25.
+5 display-name variants. Taken with JDK 25.
 
 B-ARM one op = choosing the armour look for one worn piece (what the armour layer asks per piece per frame).
 B-ARM-RLD one op = loading all armour override files once (a resource reload, F3+T).
@@ -82,7 +82,7 @@ Notes:
 
 Old (inherited) engine vs Apex engine on the same synthetic packs and texts (`src/test/kotlin/texengine/ScreensBench.kt`,
 `benchTest --tests '*ScreensBench'`, raw output `build/bench/b-scr.txt`). Same harness (5 warm-up, 10 measured rounds,
-median). Taken Tue 27 Oct 2026, ~00:55 AEDT, box, JDK 25.
+median). Taken with JDK 25.
 
 B-TEXT one op = one GUI text draw through text replacement. Text packs: N files, each matching `.*Coins.*` and
 replacing `([0-9]+) Coins`. B-COL one op = one container-title colour lookup (20 overrides). B-SCR one op = choosing the
@@ -114,7 +114,7 @@ Notes:
 
 Old (inherited) engine vs Apex engine on the same synthetic packs and the same 16^3 section of 64 kinds of block
 (`src/test/kotlin/texengine/BlocksBench.kt`, `benchTest --tests '*BlocksBench'`, raw output `build/bench/b-blk.txt`).
-Same harness (5 warm-up, 10 measured rounds, median). Taken Tue 27 Oct 2026, ~01:35 AEDT, box, JDK 25.
+Same harness (5 warm-up, 10 measured rounds, median). Taken with JDK 25.
 
 One op = one block. B-BLK-HOOK is the whole chunk-renderer path per block: fallback scope around the game's own model
 lookup with the position-less hook inside it, then the positioned lookup, with one reused `MutableBlockPos` (as vanilla

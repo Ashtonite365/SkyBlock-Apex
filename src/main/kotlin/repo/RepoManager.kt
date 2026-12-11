@@ -26,7 +26,7 @@ import dev.ashtonite365.apex.util.data.Config
 import dev.ashtonite365.apex.util.data.ManagedConfig
 import dev.ashtonite365.apex.util.tr
 
-object RepoManager  {
+object RepoManager   {
 	@Config
 	object TConfig : ManagedConfig("repo", Category.GENERAL) {
 
@@ -85,7 +85,30 @@ object RepoManager  {
 		dev.ashtonite365.apex.repo.mobs.MobIndex,
 	)
 
+	internal fun preferCanonicalItemFiles(repo: NEURepository) {
+		val dir = repo.baseFolder.resolve("items")
+		if (!java.nio.file.Files.isDirectory(dir)) return
+		@Suppress("UNCHECKED_CAST")
+		val items = (repo.items.items as MutableMap<String, NEUItem>?) ?: return
+		val collided = linkedSetOf<String>()
+		java.nio.file.Files.list(dir).use { stream ->
+			stream.forEach { path ->
+				val name = path.fileName.toString()
+				if (!name.endsWith(".json", ignoreCase = true) || !java.nio.file.Files.isRegularFile(path)) return@forEach
+				val stem = name.substring(0, name.length - 5)
+				if (stem in items) return@forEach
+				val id = runCatching { repo.file("items/$name")?.json(NEUItem::class.java)?.skyblockItemId }.getOrNull()
+				if (id != null && id in items) collided += id
+			}
+		}
+		for (id in collided) {
+			val item = runCatching { repo.file("items/$id.json")?.json(NEUItem::class.java) }.getOrNull() ?: continue
+			items[id] = item
+		}
+	}
+
 	fun makeCoreRepository(path: Path): NEURepository = NEURepository.of(path).also { repo ->
+		repo.registerReloadListener { preferCanonicalItemFiles(it) }
 		derivedCaches().forEach(repo::registerReloadListener)
 		ReloadRegistrationEvent.publish(ReloadRegistrationEvent(repo))
 		repo.registerReloadListener { _ -> if (!TestUtil.isInTest) requestRecipeResyncLater() }

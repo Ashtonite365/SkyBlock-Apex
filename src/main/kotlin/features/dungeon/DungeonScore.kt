@@ -16,6 +16,8 @@ import dev.ashtonite365.apex.util.bareText
 import dev.ashtonite365.apex.util.Alerts
 import dev.ashtonite365.apex.util.render.drawHudLines
 import net.minecraft.network.chat.Component
+import dev.ashtonite365.apex.gui.config.RiskLevel
+import dev.ashtonite365.apex.util.runsOnClick
 
 object DungeonScore {
 	val identifier: String
@@ -32,6 +34,24 @@ object DungeonScore {
 		val mimicAlert by toggle("mimic-alert") { false }
 		val spiritPet by toggle("spirit-pet") { true }
 		val paulEzpz by toggle("paul-ezpz") { false }
+
+		val scoreSound by toggle("score-sound") { true }
+
+		val princeAlert by toggle("prince-alert") { false }
+
+		val cryptsReminder by integer("crypts-reminder", 0, 300) { 0 }
+
+		val scoreSharePrompt by toggle("score-share-prompt") { false }
+
+		val scorePartyMessage by riskyToggle("score-party-message", RiskLevel.RISKY)
+
+		val scorePartyText by string("score-party-text") { "{score} score reached!" }
+
+		val cryptsPartyMessage by riskyToggle("crypts-party-message", RiskLevel.RISKY)
+
+		val mimicPartyMessage by riskyToggle("mimic-party-message", RiskLevel.RISKY)
+
+		val princePartyMessage by riskyToggle("prince-party-message", RiskLevel.RISKY)
 		val hud by position("hud", 120, 60) { Vector2i(4, 140) }
 	}
 
@@ -45,6 +65,8 @@ object DungeonScore {
 	private var mimicKilled = false
 	private var alerted270 = false
 	private var alerted300 = false
+	private var alertedCrypts = false
+	private var princeKilled = false
 	private val floorRegex = "The Catacombs \\((\\w+)\\)".toRegex()
 
 	@Subscribe
@@ -53,8 +75,16 @@ object DungeonScore {
 		if ((t.contains("Mimic dead!", true) || t.contains("Mimic Killed!", true)) && !mimicKilled) {
 			mimicKilled = true
 			if (TConfig.mimicAlert) Alerts.show(Component.literal("§aMimic killed"))
+			if (TConfig.mimicPartyMessage) partyChat("Mimic killed!")
 		}
-		if (t.contains("Here, I found this map when I first entered the dungeon.")) { mimicKilled = false; alerted270 = false; alerted300 = false }
+		if (isPrinceLine(t) && !princeKilled) {
+			princeKilled = true
+			if (TConfig.princeAlert) Alerts.show(Component.literal("§aPrince killed"))
+			if (TConfig.princePartyMessage) partyChat("Prince killed!")
+		}
+		if (t.contains("Here, I found this map when I first entered the dungeon.")) {
+			mimicKilled = false; princeKilled = false; alerted270 = false; alerted300 = false; alertedCrypts = false
+		}
 	}
 
 	fun requiredSecretFraction(floor: String): Double = when (floor) {
@@ -129,12 +159,34 @@ object DungeonScore {
 		)
 	}
 
+	fun isPrinceLine(t: String) = t.trim().startsWith("A Prince falls.")
+
+	fun cryptsReminderDue(threshold: Int, score: Int, crypts: Int) = threshold > 0 && score >= threshold && crypts < 5
+
+	fun partyText(template: String, score: Int): String =
+		template.ifBlank { "{score} score reached!" }.replace("{score}", score.toString()).take(240)
+
+	private fun partyChat(text: String) = Client.runCommand("pc $text")
+
+	private fun scoreReached(score: Int, colour: String) {
+		Alerts.show(Component.literal("$colour$score score reached"), sound = TConfig.scoreSound)
+		val text = partyText(TConfig.scorePartyText, score)
+		if (TConfig.scorePartyMessage) partyChat(text)
+		else if (TConfig.scoreSharePrompt)
+			Client.showChat(Component.literal("§e[SkyBlock Apex] §a[Click to share in all chat: $text]").runsOnClick(dev.ashtonite365.apex.features.chat.ChatNotifications.shareCommand(text)))
+	}
+
 	@Subscribe
 	fun onHud(event: HudRenderEvent) {
 		if (!TConfig.enabled) return
 		val b = estimate() ?: return
-		if (b.total >= 270 && !alerted270) { alerted270 = true; if (TConfig.alert270) Alerts.show(Component.literal("§e270 score reached")) }
-		if (b.total >= 300 && !alerted300) { alerted300 = true; if (TConfig.alert300) Alerts.show(Component.literal("§6300 score reached")) }
+		if (b.total >= 270 && !alerted270) { alerted270 = true; if (TConfig.alert270) scoreReached(270, "§e") }
+		if (b.total >= 300 && !alerted300) { alerted300 = true; if (TConfig.alert300) scoreReached(300, "§6") }
+		if (cryptsReminderDue(TConfig.cryptsReminder, b.total, b.crypts) && !alertedCrypts) {
+			alertedCrypts = true
+			Alerts.show(Component.literal("§cOnly ${b.crypts}/5 crypts"), sound = TConfig.scoreSound)
+			if (TConfig.cryptsPartyMessage) partyChat("Only ${b.crypts}/5 crypts found!")
+		}
 		event.drawHudLines(TConfig.hud, listOf(
 			Component.literal("§eScore: §f${b.total} ${b.rank}"),
 			Component.literal("§7Skill ${b.skill}  Explore ${b.explore}"),

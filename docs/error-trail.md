@@ -31,7 +31,7 @@ then the trail, oldest first.
 Triggers held back by the rate limits are counted and the count goes into the next file. ERROR-line files are written
 on a background thread; crash and uncaught-exception files are written immediately. `-Dapex.trail=off` disables it.
 
-## Overhead (B-TRAIL, `benchTest --tests '*TrailBench'`, box, JDK 25, 27 Oct 2026 ~00:30 AEDT)
+## Overhead (B-TRAIL, `benchTest --tests '*TrailBench'`, JDK 25)
 | Case | ns/op | B/op |
 |---|---:|---:|
 | crumb, trail off | 7.0 | 0 |

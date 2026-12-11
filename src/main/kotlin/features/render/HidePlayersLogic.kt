@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Hide Players, the pure decision logic (no Minecraft types, unit tested). The game side
- * ([HidePlayers]) feeds it the facts about one player entity and the current settings snapshot.
- * Original implementation.
  */
 package dev.ashtonite365.apex.features.render
 

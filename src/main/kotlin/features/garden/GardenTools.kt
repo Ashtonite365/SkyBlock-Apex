@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex garden tools: coin values next to visitor requirements and copper rewards, a farming-tool
- * counter HUD (counter, crops per minute and the lines other garden modules contribute) and a pest-spawn alert.
- * Display only. The config object below also holds the ids of the other garden modules.
  */
 package dev.ashtonite365.apex.features.garden
 
@@ -46,6 +42,7 @@ object GardenTools {
 		val farmingAngles by toggle("farming-angles") { false }
 		val pestAlert by toggle("pest-alert") { true }
 		val visitorShoppingList by toggle("visitor-shopping-list") { true }
+		val visitorListInHub by toggle("visitor-list-in-hub") { false }
 		val visitorListPosition by position("visitor-list-position", 160, 60) { Vector2i(4, 180) }
 		val visitorAlert by toggle("visitor-alert") { true }
 		val coinsPerHour by toggle("coins-per-hour") { true }

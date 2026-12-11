@@ -1,15 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (bazaar-1031): the Apex Bazaar. Clean-room implementation (no code from any other mod).
- *
- * A different DRAWING of Hypixel's real Bazaar chest and nothing else. It is hosted by the custom menus framework
- * (MenuRegistry): Hypixel's chest stays open underneath and every page change is Hypixel's own. Each Apex button is
- * exactly one click on the real slot it shows, re-checked by item name at the moment of the click ([BzPages]).
- * Pages it cannot read fall back to the generic styled wrapper, then vanilla. It never sends a command, never types
- * into a sign, never chains clicks and never reopens anything. Picking "Vanilla" in the style dropdown (or this
- * menu's Normal mode / the overlay switch) simply shows Hypixel's normal chest: the registry stops attaching it.
- * Open / close animations are the framework's (world <-> menu only).
  */
 package dev.ashtonite365.apex.features.apexbzmenu
 
@@ -100,15 +90,17 @@ class BzPageView(screen: AbstractContainerScreen<*>) : ApexViewBase<BzPage>(scre
 
 	override fun palette() = MenuStyle.palette.theme()
 
-	init { inventoryTabOn = openState(inventoryTabOn, lastSeenMs, System.currentTimeMillis()) }
+	init { val now = System.currentTimeMillis(); inventoryTabOn = openState(inventoryTabOn, lastSeenMs, now, searchPending(now)) }
 
 	override fun draw(ctx: GuiGraphicsExtractor, m: BzPage, mx: Int, my: Int) {
 		lastSeenMs = System.currentTimeMillis()
+		val searchPage = BzPages.isSearchTitle(m.title)
+		if (searchPage) searchClickMs = 0L
 		val sp = MenuStyle.palette
 		val look = bzLook()
 		ctx.text(font, BzPageLayout.fit(m.title, w - 2 * BzPageLayout.PAD - 4, font::width), x + BzPageLayout.PAD + 2, y + BzPageLayout.PAD + 4, sp.accent, false)
 		pageKind = m.kind
-		val inv = if (m.kind == BzPageKind.CATEGORY) inventoryTabOn else null
+		val inv = if (m.kind == BzPageKind.CATEGORY) inventoryTabOn && !searchPage else null
 		val r = BzPageLayout.place(m, look, x, y, w, h, scroll, font::width, inv)
 		scroll = scroll.coerceIn(0, maxOf(0, r.contentHeight - r.content[3]))
 		contentHeight = r.contentHeight; contentH = r.content[3]
@@ -266,10 +258,10 @@ class BzPageView(screen: AbstractContainerScreen<*>) : ApexViewBase<BzPage>(scre
 
 			if (action != null && t.actionY != null) ctx.text(font, BzPageLayout.fit(action, p.w - 8, font::width), p.x + 4, t.actionY, sp.accent, false)
 		}
-		if (b.role == BzRole.INV_TAB) area(p.x, p.y, p.w, p.h) { inventoryTabOn = true; scroll = 0 }
+		if (b.role == BzRole.INV_TAB) area(p.x, p.y, p.w, p.h) { inventoryTabOn = true; scroll = 0 } // Apex state only: nothing is sent
 		else area(p.x, p.y, p.w, p.h) { button ->
 
-			if (leavesInventory(b)) { inventoryTabOn = false; scroll = 0 }
+			if (leavesInventory(b)) { inventoryTabOn = false; scroll = 0; if (b.name.contains("Search", true)) searchClickMs = System.currentTimeMillis() }
 			click(b, button)
 		}
 	}
@@ -295,7 +287,16 @@ class BzPageView(screen: AbstractContainerScreen<*>) : ApexViewBase<BzPage>(scre
 		private var lastSeenMs = 0L
 		const val REOPEN_MS = 1500L
 
-		fun openState(current: Boolean, lastSeen: Long, now: Long): Boolean = if (now - lastSeen > REOPEN_MS) true else current
+		fun openState(current: Boolean, lastSeen: Long, now: Long, searching: Boolean = false): Boolean = when {
+			searching -> false
+			now - lastSeen > REOPEN_MS -> true
+			else -> current
+		}
+
+		private var searchClickMs = 0L
+		const val SEARCH_PENDING_MS = 120_000L
+
+		fun searchPending(now: Long, clickedAt: Long = searchClickMs) = clickedAt != 0L && now - clickedAt in 0..SEARCH_PENDING_MS
 
 		fun leavesInventory(b: BzButton) = b.role == BzRole.CATEGORY || (b.role == BzRole.NAV && b.name.contains("Search", true))
 		private val INV_ICON by lazy { net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHEST) }

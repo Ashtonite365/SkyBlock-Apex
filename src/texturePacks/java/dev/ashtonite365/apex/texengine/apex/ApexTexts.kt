@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: text replacements for GUI text (SPEC §2.10).
  */
 package dev.ashtonite365.apex.texengine.apex
 

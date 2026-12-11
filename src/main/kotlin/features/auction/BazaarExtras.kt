@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: bazaar extras. Ideas from other bazaar mods (see CREDITS.md), merged
- * into one feature; original implementation written from feature descriptions only, no code copied. Settings live next to the order tracker in BazaarOrders.TConfig (AH & Bazaar).
  */
 package dev.ashtonite365.apex.features.auction
 

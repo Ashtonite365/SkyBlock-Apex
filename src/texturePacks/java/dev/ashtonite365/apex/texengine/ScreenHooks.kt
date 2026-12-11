@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: what the screen and text hooks ask the active engine, in one place.
  */
 package dev.ashtonite365.apex.texengine
 

@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Blaze puzzle ("Higher Or Lower") solver, rebuilt from scratch (replaces the old
- * PuzzleSolvers armor-stand sorter). Visual only: it draws a box on the blaze to shoot now and a text label on the
- * next one. It never attacks, clicks or sends packets. Rules live in BlazeOrder.kt (pure, unit-tested).
  */
 package dev.ashtonite365.apex.features.dungeon
 

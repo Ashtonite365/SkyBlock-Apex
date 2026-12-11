@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: the user's texture settings (config id `custom-skyblock-textures`, SPEC §6).
  */
 package dev.ashtonite365.apex.texengine.apex
 

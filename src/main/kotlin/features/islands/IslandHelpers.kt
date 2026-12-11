@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * APEX-26.3 PORT: Jerry, Crimson Isle and Rift helpers. Original implementation written for this port
- * from feature descriptions only (similar features exist in and); no code copied.
- * Built on the shared Timers, SessionTracker, HudStyle (drawHudLines) and Alerts systems.
  */
 package dev.ashtonite365.apex.features.islands
 

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (atoll-1031): the status effect panels next to the inventory use the selected menu style's frame and
- * text colours (InventoryWidgetStyle) when custom menus are on; vanilla's sprite and colours otherwise. Original.
  */
 package dev.ashtonite365.apex.mixins;
 

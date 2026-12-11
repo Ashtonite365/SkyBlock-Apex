@@ -8,7 +8,7 @@ of chunks the client has loaded, meshes it off-thread with the real block models
 the game is not drawing terrain, through Minecraft's own render API. It never reads Minecraft's render distance
 (section 6.1).
 
-## 0. Requirements checklist (Ashton's spec)
+## 0. Requirements checklist (the maintainer's spec)
 
 | # | Requirement | How the design meets it |
 |---|---|---|
@@ -77,7 +77,7 @@ files still decode (they never hold spans).
 
 ### 1.2 Face culling (`SurfaceFaces`, pure, unit-tested)
 
-Ashton's rule: a face is hidden only when the neighbouring block's face on that side completely covers it; otherwise
+the maintainer's rule: a face is hidden only when the neighbouring block's face on that side completely covers it; otherwise
 it is drawn, whether the neighbour is air, see-through or only partly covering. All six directions are treated
 alike (undersides included). The decision is `SurfaceFaces.quadVisible(world, classifier, shapes, self, x, y, z,
 dir, onFace)`, used by the mesher for every quad:
@@ -91,7 +91,7 @@ dir, onFace)`, used by the mesher for every quad:
   Examples: a stair's full back against a wall hides both the back and the wall face; a stair's open notch facing a
   block leaves that block's face drawn; a floor slab on the ground hides the slab's bottom and the ground's top.
 * Quads inside the block (not on the boundary in their direction, e.g. a stair's step top or a bottom slab's top)
-  are always drawn, with one explicit exception (Ashton's rule 2): a bottom slab's UP quad is dropped when a full
+  are always drawn, with one explicit exception (the maintainer's rule 2): a bottom slab's UP quad is dropped when a full
   opaque cube (or hidden ground) sits directly on it. The block above still draws its own bottom over the slab, since
   the slab's empty top face does not cover it.
 * `mask` / `forEachVisible` apply the same test to the six boundary faces (DOWN included) so blocks whose only
@@ -242,7 +242,7 @@ Implemented:
 * Pure core (unit-tested): `SurfaceChunk` + codec, `SurfaceExtractor`, `SurfaceFaces`, `SurfaceStore` (region files,
   NEW/CHANGED/SAME by content hash, atomic flush, eviction that never drops unsaved data), `SurfaceIslandKeys`,
   `SurfaceRegions` / `SurfaceDrawRuns`, `SurfaceStats` (debug counters, event ring, dump text).
-* Game side (compiles; full suite green on the box, not yet tested in game): `SurfaceCapture` (loaded chunk + neighbour borders ->
+* Game side (compiles; unit suite green, not yet checked in game): `SurfaceCapture` (loaded chunk + neighbour borders ->
   `SurfaceChunk`, state classifier), `SurfaceMesher` (vanilla model + fluid tessellation over the stored view, per-chunk
   vertex ranges, shape-based culling of every quad, undersides over air drawn), `SurfaceRenderer` (uploads, frustum + distance culling, vanilla-chunk cut-outs, in-pass
   draw + own-pass fallback), the two `require = 0` mixins, `SurfaceManager` (settings, per-island sessions, capture

@@ -99,7 +99,7 @@ class SurfaceNoRendererModTest {
 	fun rendererOnlyMixinsApplyOnlyWithTheirMod() {
 		val none: java.util.function.Predicate<String> = java.util.function.Predicate { false }
 		val all: java.util.function.Predicate<String> = java.util.function.Predicate { true }
-		for (name in listOf("sodium.accessor.AccessorSodiumWorldRenderer", "dev.ashtonite365.apex.mixins.sodium.texengine.SodiumBlockModelHook")) {
+		for (name in listOf("sodium.access.SodiumRendererAccess", "dev.ashtonite365.apex.mixins.sodium.texengine.SodiumBlockModelHook")) {
 			assertFalse(MixinPlugin.requiredModPresent(name, none), name)
 			assertTrue(MixinPlugin.requiredModPresent(name, all), name)
 		}

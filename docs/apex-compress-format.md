@@ -9,7 +9,7 @@ The design goal is decode speed first and size second: the whole content is the 
 canonical prefix codes (no arithmetic or ANS state), and the commonest sequence costs one table lookup for both lengths
 plus one for the offset.
 
-## Status: adopted (Ashton 28 Oct 2026, F)
+## Status: adopted
 
 Apex uses this format for repo data and wherever it packs or caches data itself:
 
@@ -28,7 +28,7 @@ The differential tests (`ZstdDecoderTest`, `ApexPackTest`) and the speed check (
 are from before the decision.
 
 Measured on the live repo bundle (35,317,039 bytes of JSON; `scripts/bench-compress.sh`, 7 JVM forks, 20 warm-up and
-30 timed decodes each, median of the fork medians, shared 8-core box, 28 Oct 2026, after the zstd decoder's
+30 timed decodes each, median of the fork medians, shared 8-core machine, after the zstd decoder's
 32-byte match copy, interleaved 4-stream literals and one-pass Huffman table build):
 
 | decoder | input | size (bytes) | one-shot decode (ms) | streaming (ms) |
@@ -39,7 +39,7 @@ Measured on the live repo bundle (35,317,039 bytes of JSON; `scripts/bench-compr
 | our pack decoder (`ApexPack`) | pack, `encode --max` | 2,715,052 (-4.6%) | 19.6 | 31.1 |
 
 Fork ranges: our zstd 17.5-18.7 ms, aircompressor 19.0-20.8 ms, so our decoder is faster than the dependency it
-replaced in every fork (it was 25.5 vs 23.1 ms before these changes, under a busier box). The pack is smaller than
+replaced in every fork (it was 25.5 vs 23.1 ms before these changes, under a busier machine). The pack is smaller than
 zstd -19 but now decodes at about the speed of our zstd decoder, and reference zstd decodes its file about 1.6x
 faster, so by the adoption rule (decode definitely faster than zstd, at most 5% larger) the published bundle stays
 zstd, decoded by our own decoder. The pack's checksum costs about 1.5-2 ms (the published zstd has none; downloads are

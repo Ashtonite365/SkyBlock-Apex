@@ -1,23 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, GPU side (render thread only).
- *
- * Every region's vertices live in one shared GPU buffer ([SurfaceVertexArena]: one range per region, its layers back
- * to back; a region that does not fit even the largest allowed buffer gets a buffer of its own). Each frame: upload a
- * few finished region meshes ([SurfaceUploadQueue]: a per-frame budget, the regions near the camera first), pick the
- * regions inside the far distance and the view frustum, cut out the chunks vanilla is drawing itself
- * ([SurfaceDrawRuns]) and draw the rest with Minecraft's standard pipeline API (BLOCK vertex format, sequential quad
- * index buffer, plain GLSL 330). A region layer's ranges are cached between frames ([SurfaceRegionDrawCache]).
- *
- * Draw paths, best first:
- *  1. Shared buffer, indirect ([SurfaceIndirect]): where the game draws its own terrain with indirect multi-draw, each
- *     layer's ranges from ALL drawn regions go out in one call (a command list in a GPU buffer; each region's offset
- *     from the camera is a per-instance attribute). The per-frame data (offsets, commands) is only written when it
- *     changed ([SurfaceFrameStream]).
- *  2. Per region layer, one multi-draw submission where the device has it (OpenGL: glMultiDrawElementsBaseVertex),
- *  3. else one draw per range with the state set once per region layer.
- * Paths 2 and 3 draw from the same shared buffer (the region's slice of it) with a transform per region, as before.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

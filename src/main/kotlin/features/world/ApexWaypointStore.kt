@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex Waypoints: the pure part (model, per-island storage, coordinate and command parsing). No Minecraft
- * classes, so it is unit tested without the game. The game side lives in ApexWaypoints.kt (render, commands, the
- * DataHolder) and ApexWaypointManagerUi.kt (the settings manager list). Part of the single waypoint feature that
- * also owns the route/import waypoints (Waypoints.kt, WaypointRouteManager.kt, CoordListWaypoints.kt,
- * TemporaryWaypoints.kt).
  */
 package dev.ashtonite365.apex.features.world
 

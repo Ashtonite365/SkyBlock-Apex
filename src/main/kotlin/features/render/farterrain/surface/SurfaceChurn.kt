@@ -1,21 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, telling real block changes from capture noise (pure Kotlin, unit-tested).
- *
- * Why so many chunks counted as "changed": the same chunk captured twice rarely gives identical data even when nothing
- * was built or broken.
- *  1. Neighbour knowledge. A chunk captured while a neighbour was not loaded assumes level ground on that side, so its
- *     border columns stop shallow; captured again with the neighbour loaded, the same columns reach down a cliff. Either
- *     order made a "change", and a shallow capture could even overwrite a better one.
- *  2. Ticking block properties: crop / sapling age and stage, farmland moisture, leaf distance and persistence, the
- *     level of flowing water and lava, redstone power. They change on their own, all the time, without changing what
- *     far terrain looks like.
- *  3. Edge chunks at the edge of what the server sends were re-captured every 5 seconds forever, waiting for
- *     neighbours that never load, and each re-capture could hit (1) or (2).
- * So a new capture is compared column by column with those properties left out: a column that is only a shallower
- * version of the stored one keeps the stored run, a deeper version refines it (stored and re-meshed, not counted as a
- * change), and only a real difference counts as "changed".
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

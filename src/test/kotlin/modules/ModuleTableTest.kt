@@ -18,7 +18,7 @@ class ModuleTableTest {
 	private val sample = table(
 		"mixed\tmodule\tDungeons\tallowed\tpurple\tA0\t\tenabled\t\t",
 		"mixed.blocker\toption\t\tpurple\tpurple\tP2\t\t\t\t",
-		"whole\tmodule\tMining\tred\tred\tR1\tmixed\t\tashton\tnote here",
+		"whole\tmodule\tMining\tred\tred\tR1\tmixed\t\tmaintainer\tnote here",
 		"repo\tcore\tMiscellaneous > Misc\tallowed\tallowed\t-\t\t\t\t",
 	)
 
@@ -28,7 +28,7 @@ class ModuleTableTest {
 		assertEquals(listOf("mixed", "whole", "repo"), sample.holders.map { it.key })
 		val w = sample.byKey.getValue("whole")
 		assertEquals(listOf("mixed"), w.deps)
-		assertTrue(w.askAshton)
+		assertTrue(w.askMaintainer)
 		assertEquals("note here", w.note)
 		assertEquals(RowKind.OPTION, sample.byKey.getValue("mixed.blocker").kind)
 		assertEquals("blocker", sample.byKey.getValue("mixed.blocker").option)
@@ -64,7 +64,7 @@ class ModuleTableTest {
 
 		val t = ModuleTable.DEFAULT
 		val eff = t.modules.groupingBy { it.effective }.eachCount()
-		assertEquals(22, eff[ModuleTag.RED])
+		assertEquals(24, eff[ModuleTag.RED])
 		assertEquals(5, eff[ModuleTag.PURPLE])
 		assertEquals(listOf("apex-far-terrain"), t.rows.filter { it.kind == RowKind.EXCLUDED }.map { it.key })
 

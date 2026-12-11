@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# SkyBlock Apex (pvslots-1031): faint 16x16 silhouettes for the EMPTY armour / equipment slots of the player profile
+# menu. Original pixel art drawn here from scratch (outlines only, white; the menu tints them faint).
+# Run from the repo root: python3 tools/gen_pv_slot_icons_1031.py
 from PIL import Image
 SPR = 'src/main/resources/assets/apex/textures/gui/sprites/'
+# '#' = outline, '+' = soft inner shade
 ICONS = {
  'helmet': [
   "................", "................", "....########....", "...#++++++++#...", "..#++++++++++#..", "..#++++++++++#..",

@@ -10,6 +10,6 @@ object RepoItemTypeCache : io.github.moulberry.repo.IReloadable {
 	var byItemType: Map<ItemType?, List<NEUItem>> = emptyMap()
 
 	override fun reload(repository: NEURepository): Unit {
-		byItemType = repository.items.itemsSafe.values.groupBy { ItemType.fromEscapeCodeLore(it.lore.lastOrNull() ?: "") }
+		byItemType = repository.items.itemsSafe.values.groupBy { ItemType.fromEscapeCodeLore(it.lore.lastOrNull() ?: "") }.mapValues { (_, v) -> v.sortedBy { it.skyblockItemId } }
 	}
 }

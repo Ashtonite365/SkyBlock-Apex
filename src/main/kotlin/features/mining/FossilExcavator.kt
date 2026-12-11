@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): Fossil Excavator solver.
- * Fossil shapes, tile counts and progress percentages are data
- * (de/hysky/skyblocker/skyblock/dwarven/fossil/FossilTypes.java, LGPL-3.0); the slot meaning
- * (white pane = fossil, brown pane = undug) follows the FossilCalculations.java.
- * The solver itself (placement enumeration and per-tile probability) is an original implementation.
  */
 package dev.ashtonite365.apex.features.mining
 

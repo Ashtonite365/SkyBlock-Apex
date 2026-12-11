@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: which name tags the starred-mob highlighter (PuzzleSolvers options) boxes, and the box outline edges.
  */
 package dev.ashtonite365.apex.features.kit.puzzles
 

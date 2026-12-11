@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (Timers > Slayer): state of the single slayer timer. Behaviour: the quest starts from the
- * "SLAYER QUEST STARTED!" chat line, or from the scoreboard when you join mid-quest; the boss spawn comes from the
- * scoreboard; each boss counts as one kill (the two kill messages are not counted twice); the boss time is compared
- * against the PB snapshot taken at spawn, and the last kill stays on the HUD for 30 s. PBs are stored by
- * SlayerOverlay (slayer-pbs) and only read here.
  */
 package dev.ashtonite365.apex.features.timers
 

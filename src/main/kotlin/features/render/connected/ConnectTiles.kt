@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, the neighbour mask and the mask -> tile table. Pure code (no game classes), used by
- * near terrain (through the Fabric renderer API); Apex Far Terrain never connects.
  */
 package dev.ashtonite365.apex.features.render.connected
 

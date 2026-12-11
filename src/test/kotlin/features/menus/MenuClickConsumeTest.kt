@@ -186,7 +186,7 @@ class MenuClickConsumeTest {
 		Assertions.assertEquals(setOf("MenuHost.kt", "StorageOverlayCustom.kt", "HotmPresets.kt"), guis, "a new menu-over-container must use MenuSession")
 
 		val mouse = sources().filter { it.readText().contains("ScreenMouseEvents.allowMouse") }.map { it.name }.toSet()
-		Assertions.assertEquals(setOf("MenuHost.kt", "AccessoryBagHelper.kt", "MuseumHelper.kt", "AuctionBrowserPanel.kt", "ViewerTabs.kt", "InventoryKeyClose.kt"), mouse)
+		Assertions.assertEquals(setOf("MenuHost.kt", "AccessoryBagHelper.kt", "MuseumHelper.kt", "AuctionBrowserPanel.kt", "ViewerTabs.kt", "InventoryKeyClose.kt", "EditBoxMenus.kt"), mouse)
 
 		val handled = text("java/dev/ashtonite365/apex/mixins/MixinHandledScreen.java")
 		Assertions.assertTrue(Regex("""slotClicked\(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;\)V"[^\n]*\n[^\n]*apex\${'$'}guardSlotClick[^\n]*\n[^\n]*ContainerScreenHooks\.dropSlotClick\(""").containsMatchIn(handled))

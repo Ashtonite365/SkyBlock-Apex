@@ -12,11 +12,7 @@ object ApexCommands {
 
 	fun <S> registerAlias(dispatcher: com.mojang.brigadier.CommandDispatcher<S>, alias: String, target: String): Boolean {
 		val node = dispatcher.root.getChild(ROOT)?.getChild(target) ?: return false
-
-		val b = com.mojang.brigadier.builder.LiteralArgumentBuilder.literal<S>(alias).requires(node.requirement)
-		node.command?.let { b.executes(it) }
-		node.children.forEach { b.then(it) }
-		dispatcher.register(b)
+		dispatcher.register(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal<S>(alias).executes(node.command).redirect(node))
 		return true
 	}
 

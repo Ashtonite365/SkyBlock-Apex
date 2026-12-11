@@ -8,9 +8,9 @@ import dev.ashtonite365.apex.features.misc.CompactTabList
 class TabListPlayersTest {
 	@Test
 	fun parse() {
-		assertEquals(302 to "Ashton", CompactTabList.parsePlayer("[302] Ashton ♲"))
+		assertEquals(302 to "Jordan", CompactTabList.parsePlayer("[302] Jordan ♲"))
 		assertEquals(null, CompactTabList.parsePlayer("Players (12)"))
-		assertEquals("Ashton ♲", CompactTabList.cleanPlayerText("[302] Ashton ♲", true, false))
-		assertEquals("[302] Ashton", CompactTabList.cleanPlayerText("[302] Ashton ♲", false, true))
+		assertEquals("Jordan ♲", CompactTabList.cleanPlayerText("[302] Jordan ♲", true, false))
+		assertEquals("[302] Jordan", CompactTabList.cleanPlayerText("[302] Jordan ♲", false, true))
 	}
 }

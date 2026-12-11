@@ -35,7 +35,7 @@ class SettingsRewriteTest {
 
 	@Test
 	fun sectionsAreInSpecOrderWithMiscLast() {
-		assertEquals(listOf("timers", "gui", "hud", "waypoints", "dungeons", "secrets", "mining", "farming", "fishing", "custom_menus", "experimentation", "misc"),
+		assertEquals(listOf("timers", "gui", "hud", "waypoints", "dungeons", "secrets", "mining", "farming", "fishing", "custom_menus", "experimentation", "sounds", "resources", "misc"),
 			MainSection.entries.map { it.id })
 	}
 

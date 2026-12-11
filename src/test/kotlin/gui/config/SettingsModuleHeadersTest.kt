@@ -16,12 +16,16 @@ class SettingsModuleHeadersTest {
 		assertEquals(1, StyledSettingsScreen.moduleRuns(listOf("x.1", "x.2")) { it.substringBefore('.') }.size, "one module: no headers")
 	}
 
-	@Test fun texturesAndFarTerrainSplitsIntoItsTwoModules() {
+	@Test fun texturesTerrainKeepsOnlyFarTerrain() {
 		val view = pages.flatMap { it.subsections }.single { it.subsection.main.name == "MISC" && it.subsection.id == "textures-terrain" }
 		val runs = StyledSettingsScreen.moduleRuns(view.items) { it.element.name }
-		assertEquals(listOf("connected-textures", "apex-far-terrain"), runs.map { it.first })
-		assertEquals(setOf("connected-glass", "connected-blocks", "connected-far-terrain"), runs[0].second.map { it.propertyName }.toSet())
-		assertTrue(runs[1].second.map { it.propertyName }.containsAll(listOf("enabled", "unlimited-distance", "distance", "debug", "debug-chunk-map", "debug-hud")))
+		assertEquals(listOf("apex-far-terrain"), runs.map { it.first })
+		assertTrue(runs[0].second.map { it.propertyName }.containsAll(listOf("enabled", "unlimited-distance", "distance", "debug", "debug-chunk-map", "debug-hud")))
+	}
+
+	@Test fun connectedTexturesMovedToResources() {
+		val view = pages.flatMap { it.subsections }.single { it.subsection.main.name == "RESOURCES" && it.subsection.id == "connected-textures" }
+		assertEquals(setOf("connected-glass", "connected-blocks", "connected-far-terrain"), view.items.map { it.propertyName }.toSet())
 	}
 
 	@Test fun everyMultiModuleCardGetsHeadersAndNoSettingIsLost() {

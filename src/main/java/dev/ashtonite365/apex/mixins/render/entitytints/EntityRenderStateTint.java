@@ -12,21 +12,21 @@ import org.spongepowered.asm.mixin.Unique;
 	@Unique TintOverlay apexOverlay;
 	@Unique boolean apexTinted;
 
-	@Override public int getTint_apex() { return apexTint; }
+	@Override public int getApexTint() { return apexTint; }
 
 	@Override
-	public void setTint_apex(int argb) {
+	public void setApexTint(int argb) {
 		apexTinted = true;
 		apexTint = argb;
 	}
 
-	@Override public boolean getHasTintOverride_apex() { return apexTinted; }
+	@Override public boolean getApexTintOn() { return apexTinted; }
 
-	@Override public void setHasTintOverride_apex(boolean on) { apexTinted = on; }
+	@Override public void setApexTintOn(boolean on) { apexTinted = on; }
 
-	@Override public void reset_apex() { apexOverlay = null; apexTinted = false; }
+	@Override public void apexClearTint() { apexOverlay = null; apexTinted = false; }
 
-	@Override public @Nullable TintOverlay getOverlayTexture_apex() { return apexOverlay; }
+	@Override public @Nullable TintOverlay getApexOverlay() { return apexOverlay; }
 
-	@Override public void setOverlayTexture_apex(@Nullable TintOverlay next) { apexOverlay = next; }
+	@Override public void setApexOverlay(@Nullable TintOverlay next) { apexOverlay = next; }
 }

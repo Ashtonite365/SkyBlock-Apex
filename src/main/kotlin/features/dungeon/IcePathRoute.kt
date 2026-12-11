@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Ice Path (silverfish) puzzle, pure logic, written from scratch and unit-tested on synthetic boards.
- * Hitting the silverfish sends it sliding in one direction until the next cell is a block or the board edge. A
- * breadth-first search over those slide moves gives the fewest hits from the silverfish's cell to an exit cell.
- * Room layout facts (17x17 board at the reward chest's height, the chest beside the board's row-0 edge, the exit
- * cells on row 0 next to the chest's column) were learned from other dungeon
- * mods (see CREDITS.md); no code copied.
  */
 package dev.ashtonite365.apex.features.dungeon
 

@@ -1,13 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: the anvil's name field position/size and its repair-cost text (SPEC §2.8, §2.9).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen;
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess;
 import dev.ashtonite365.apex.texengine.LayoutMover;
 import dev.ashtonite365.apex.texengine.ScreenHooks;
 import dev.ashtonite365.apex.texengine.TitleMover;
@@ -32,9 +30,9 @@ public abstract class AnvilScreenHook {
 	private void apex$nameField(CallbackInfo ci) {
 		LayoutMover target = ScreenHooks.INSTANCE.nameField();
 		if (target == null || name == null) return;
-		AccessorHandledScreen origin = (AccessorHandledScreen) (Screen) (Object) this;
-		name.setX(origin.getX_Apex() + target.getX());
-		name.setY(origin.getY_Apex() + target.getY());
+		ContainerScreenAccess origin = (ContainerScreenAccess) (Screen) (Object) this;
+		name.setX(origin.getApexLeft() + target.getX());
+		name.setY(origin.getApexTop() + target.getY());
 		Integer wide = target.getWidth();
 		Integer tall = target.getHeight();
 		if (wide != null) name.setWidth(wide);

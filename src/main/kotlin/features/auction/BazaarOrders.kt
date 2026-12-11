@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * APEX-26.3 PORT (AH/BZ extras). Original implementation written for this port from feature
- * descriptions only (similar features exist in, and BazaarNotifier); no code copied.
  */
 package dev.ashtonite365.apex.features.auction
 

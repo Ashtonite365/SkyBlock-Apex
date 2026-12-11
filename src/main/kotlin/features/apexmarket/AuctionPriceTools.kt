@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): AH price tools. Original implementation.
- * - Sales/day tooltip line (bazaar items: weekly moving volume / 7 from api.hypixel.net).
- * - "Still lowest BIN?" line on your own auctions in Manage Auctions.
- * - LBIN-1 pre-fill: when the price sign opens from "Create BIN Auction", the lowest BIN minus 1 is typed
- *   into the first line. It is never submitted; you confirm or edit it yourself.
- * - Price paid: remembers what you paid for an item bought from the AH (by item UUID) and shows it.
  */
 package dev.ashtonite365.apex.features.apexmarket
 

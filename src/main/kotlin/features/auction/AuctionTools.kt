@@ -36,6 +36,9 @@ object AuctionTools {
 	object TConfig : ManagedConfig(category = Category.AUCTION_BAZAAR, name = identifier) {
 		val ahSearchOverlay by toggle("ah-search-overlay") { true }
 		val bzSearchOverlay by toggle("bz-search-overlay") { true }
+
+		val overrideSearchOverlay by toggle("override-search-overlay") { false }
+		val overrideStyle by choice("override-search-style") { SearchOverlayStyle.SKYGLASS }
 		val searchHistorySize by integer("search-history-size", 0, 20) { 5 }
 		val keepPreviousSearch by toggle("keep-previous-search") { false }
 		val searchCommands by toggle("search-commands") { true }
@@ -86,6 +89,7 @@ object AuctionTools {
 	fun onScreenChange(event: ScreenChangeEvent) {
 		val old = event.old
 		if (old is AbstractContainerScreen<*>) lastContainerTitle = old.title.bareText.trim()
+		SignSuggestionList.detach()
 		val new = event.new as? AbstractSignEditScreen ?: return
 		if (!SkyBlockSession.inSkyBlock) return
 		val kind = detectSearchSign(new, lastContainerTitle) ?: return
@@ -93,6 +97,7 @@ object AuctionTools {
 			SearchKind.AUCTION -> if (!TConfig.ahSearchOverlay) return
 			SearchKind.BAZAAR -> if (!TConfig.bzSearchOverlay) return
 		}
+
 		val accessor = new as AccessorSignEditScreen
 		event.overrideScreen = SignSearchScreen(kind, accessor.sign_Apex.blockPos, accessor.slot_Apex)
 	}

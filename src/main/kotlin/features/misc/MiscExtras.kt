@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): general/misc extras: sound mixer with per-island mutes, particle hider,
- * toast hider, auto-join SkyBlock, limbo timer and utility commands (calc, wiki, todo). Inspired by,
- *, Enhanced Sound Control and Stfu feature descriptions only. Original implementation, no code copied.
  */
 package dev.ashtonite365.apex.features.misc
 

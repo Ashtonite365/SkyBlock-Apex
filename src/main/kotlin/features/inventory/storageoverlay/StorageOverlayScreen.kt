@@ -207,8 +207,11 @@ class StorageOverlayScreen : Screen(Component.literal("")), dev.ashtonite365.ape
 	}
 
 	private fun pageTitleColour(): Int =
-		if (StorageOverlay.TConfig.textureStyle.followsMenuStyle) dev.ashtonite365.apex.features.menus.style.MenuStyle.palette.text
+		if (hypixelLook()) HYPIXEL_TITLE
+		else if (StorageOverlay.TConfig.textureStyle.followsMenuStyle) dev.ashtonite365.apex.features.menus.style.MenuStyle.palette.text
 		else 0xFF404040.toInt()
+
+	private fun hypixelLook(): Boolean = StorageOverlay.TConfig.textureStyle.hypixelLook(dev.ashtonite365.apex.features.menus.style.MenuStyle.state)
 
 	fun getPlayerInventorySlotPosition(int: Int): Pair<Int, Int> = geometry.playerSlot(int)
 
@@ -260,13 +263,16 @@ class StorageOverlayScreen : Screen(Component.literal("")), dev.ashtonite365.ape
 			return null
 		}
 		val rows = liveRows ?: inventory!!.rows
+		if (hypixelLook()) StorageHypixelLook.chest(box.x, box.y, box.width, StorageOverlayGeometry.Page.outline(box.x, box.y, rows, lineHeight)).let {
+			context.guiSprite(style.sprite("page_background"), it[0], it[1], it[2], it[3])
+		}
 		if (open && StorageOverlay.TConfig.outlineActiveStoragePage) {
 			val edge = StorageOverlayGeometry.Page.outline(box.x, box.y, rows, lineHeight)
 			context.outlineBox(edge.x, edge.y, edge.width, edge.height,
 				StorageOverlay.TConfig.outlineActiveStoragePageColour.getEffectiveColourRGB())
 		}
 		val label = StorageOverlay.Data.data.labelFor(page.slot)
-		context.text(font, label, titleX, titleY, if (open) 0xFFFFFF55.toInt() else pageTitleColour(), false)
+		context.text(font, label, titleX, titleY, if (open) (if (hypixelLook()) HYPIXEL_OPEN_TITLE else 0xFFFFFF55.toInt()) else pageTitleColour(), false)
 		val grid = StorageOverlayGeometry.Page.grid(box.x, box.y, rows, lineHeight)
 		for (row in 0 until rows)
 			context.guiSprite(style.sprite("storage_row"), grid.x, grid.y + row * StorageOverlayGeometry.SLOT, grid.width, StorageOverlayGeometry.SLOT)
@@ -285,12 +291,12 @@ class StorageOverlayScreen : Screen(Component.literal("")), dev.ashtonite365.ape
 			if (y + 16 < panel.y || y > panel.y + panel.height) continue
 			val stack = kept.current()
 			val fake = FakeSlot(stack, x, y)
-			dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.Before.publish(SlotRenderEvents.Before(context, fake)) }
+			dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.Before.fire(context, fake) }
 			if (!stack.isEmpty) dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.ITEMS) {
 				context.item(stack, x, y)
 				context.itemDecorations(font, stack, x, y)
 			}
-			dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.After.publish(SlotRenderEvents.After(context, fake)) }
+			dev.ashtonite365.apex.features.debug.FrameProfiler.time(dev.ashtonite365.apex.features.debug.FrameProfiler.Phase.SLOT_LISTENERS) { SlotRenderEvents.After.fire(context, fake) }
 			if (!stack.isEmpty && mouseX >= x && mouseX < x + 16 && mouseY >= y && mouseY < y + 16) under = stack
 		}
 		return under

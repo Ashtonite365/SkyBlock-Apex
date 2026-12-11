@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: block event / item pickup / entity status packets as WorldActionPacketEvent (Secrets: opened
- * chests). Read-only; fires after the thread hop, before the client handles the packet (the picked-up item still
- * exists, so its position is readable).
  */
 package dev.ashtonite365.apex.mixins.feature;
 

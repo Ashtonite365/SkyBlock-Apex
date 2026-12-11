@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: the player inventory background follows the selected menu style (Skyglass / Forge) when custom
- * menus are on; vanilla's texture otherwise. The dark-grey "Crafting" label follows the style too, so it stays
- * readable on the Skyglass glass (unchanged with custom menus off). Choice in InventoryTexture. Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

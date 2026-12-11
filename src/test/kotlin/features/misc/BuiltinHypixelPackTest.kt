@@ -51,7 +51,7 @@ class BuiltinHypixelPackTest {
 
 		val project = File(System.getProperty("apex.projectDir") ?: error("apex.projectDir not set by the build"))
 		val root = File(project, "reference/hypixel_skyblock-trimmed")
-		org.junit.jupiter.api.Assumptions.assumeTrue(root.isDirectory, "reference copy not in this source tree")
+		org.junit.jupiter.api.Assumptions.assumeTrue(root.isDirectory, "the Hypixel pack reference copy is not part of the public source")
 		val files = root.walkTopDown().filter { it.isFile }.map { it.relativeTo(root).invariantSeparatorsPath }.toList()
 		assertTrue(files.contains("assets/minecraft/font/default.json"))
 		val bad = files.filterNot { BuiltinHypixelPack.serves(it, true) && BuiltinHypixelPack.serves(it, false) }

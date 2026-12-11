@@ -17,7 +17,7 @@ class MuseumLiveFixtureTest {
 	private val eleven = listOf("Combat", "Farming", "Mining", "Fishing", "Foraging", "Dungeoneering", "Hunting",
 		"Special Items", "Museum Milestones", "Museum Search", "Museum Appraisal Services")
 	private val slotOf = mapOf("Combat" to 19, "Farming" to 20, "Mining" to 21, "Fishing" to 22, "Foraging" to 23,
-		"Dungeoneering" to 24, "Hunting" to 25, "Special Items" to 32 , "Museum Milestones" to 40,
+		"Dungeoneering" to 24, "Hunting" to 25, "Special Items" to 32  , "Museum Milestones" to 40,
 		"Museum Search" to 50, "Museum Appraisal Services" to 51)
 
 	private val statsItem = SlotText(4, "§aMuseum", listOf(

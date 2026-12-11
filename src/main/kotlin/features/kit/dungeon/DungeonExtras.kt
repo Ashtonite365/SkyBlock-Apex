@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons-category options for room-clear alerts, the mage beam trail, Wither/Blood key highlight
- * and the nearest-door highlight/path.
  */
 package dev.ashtonite365.apex.features.kit.dungeon
 

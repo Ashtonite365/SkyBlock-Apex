@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): mining extras. Inspired by,, and
- * PartlySaneSkies (worm warning, mineshaft helpers, ghost tracker, disabled HOTM perk and commission mob
- * highlights; feature descriptions only). Original implementation, no code copied.
  */
 package dev.ashtonite365.apex.features.mining
 

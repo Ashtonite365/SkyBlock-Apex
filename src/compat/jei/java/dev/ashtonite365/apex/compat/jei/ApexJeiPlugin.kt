@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * APEX-26.3 PORT: JEI plugin replacing ApexReiPlugin (REI was dropped at the user's request).
- * Provides: the SkyBlock item list (custom ingredient type, vanilla items hidden like the REI plugin did),
- * crafting/forge/essence/reforge/mob-drop/NPC-shop recipe categories, and exclusion zones.
- * Not ported (REI-only features): Kat upgrade category, collapsible item groups, the REI transfer handler
- * (super-craft / /viewrecipe), focused-stack provider.
  */
 package dev.ashtonite365.apex.compat.jei
 

@@ -51,6 +51,10 @@ class ConnectRulesTest {
 		assertTrue(joins("minecraft:waxed_oxidized_copper", "minecraft:oxidized_copper"))
 		assertFalse(joins("minecraft:copper_block", "minecraft:exposed_copper"))
 		assertFalse(joins("minecraft:iron_block", "minecraft:gold_block"))
+		assertTrue(joins("minecraft:redstone_block", "minecraft:redstone_block"))
+		assertTrue(joins("minecraft:emerald_block", "minecraft:emerald_block"))
+		assertFalse(joins("minecraft:redstone_block", "minecraft:emerald_block"))
+		assertFalse(joins("minecraft:redstone_block", "minecraft:iron_block"))
 		assertFalse(joins("minecraft:polished_andesite", "minecraft:polished_diorite"))
 	}
 
@@ -72,7 +76,7 @@ class ConnectRulesTest {
 
 	@Test fun `every listed block exists in this game version`() {
 		val ids = ConnectRules.blockIds.keys
-		assertEquals(35 + 8 + 6 + 1 + 8 + 2 + 1 + 1, ids.size, ids.toString())
+		assertEquals(35 + 8 + 8 + 1 + 8 + 2 + 1 + 1, ids.size, ids.toString())
 		assertTrue(ConnectRules.textures.keys.all { it.startsWith("minecraft:block/") })
 		assertEquals(ConnectTiles.PLANE_ALL, ConnectRules.textures["minecraft:block/glass"])
 	}

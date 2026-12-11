@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: the two item-model types packs can use in item definition files (`items/`) (SPEC §2.3).
- *  - predicates/legacy: { fallback, overrides: [ { model, predicate } ] }; the LAST matching override is used.
- *  - head_model: { head, regular }; `head` while the engine resolves a worn head, `regular` otherwise.
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: draws the mage beam as one clean line in place of its firework particle trail. Uses the existing
- * ParticleSpawnEvent hook (no new mixin). Cosmetic only.
  */
 package dev.ashtonite365.apex.features.kit.dungeon
 

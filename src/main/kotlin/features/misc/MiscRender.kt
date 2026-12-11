@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: visual tweaks. Damage splash hiding, hiding players that stand next to NPCs (hiding players in
- * general is Render > Hide Players, features/render/HidePlayers.kt), player armour hiding, the fire overlay mode
- * (normal / Low on Fire / hidden), Enderman portal particles, a zoom key, and the risky dropped-item glow, entity and
- * party outlines, far-entity, exp-orb, particle and temporary armour stand hiders. The Low on Fire mode is inspired by
- * the "Low On Fire" resource pack by Haikis (idea only, no assets used). Apex implementation.
  */
 package dev.ashtonite365.apex.features.misc
 
@@ -50,6 +44,7 @@ object MiscRender {
 		val hideEndermanParticles by toggle("hide-enderman-particles") { false }
 		val zoomKey by keyBindingWithDefaultUnbound("zoom-key")
 		val zoomFactor by integer("zoom-factor", 2, 10) { 4 }
+		val zoomScaleSensitivity by toggle("zoom-scale-sensitivity") { true }
 		val itemGlow by riskyToggle("item-glow", RiskLevel.GREY_AREA)
 		val entityOutlines by riskyToggle("entity-outlines", RiskLevel.GREY_AREA)
 		val hideExpOrbs by riskyToggle("hide-exp-orbs", RiskLevel.GREY_AREA)
@@ -183,6 +178,15 @@ object MiscRender {
 	}
 
 	fun zoomFov(fov: Float, zooming: Boolean, factor: Int): Float = if (zooming) fov / factor.coerceAtLeast(1) else fov
+
+	fun zoomSensitivityScale(zooming: Boolean, factor: Int, enabled: Boolean): Double =
+		if (enabled && zooming) 1.0 / factor.coerceAtLeast(1) else 1.0
+
+	@JvmStatic
+	fun zoomSensitivityScale(): Double = runCatching {
+		val zooming = Client.screen == null && TConfig.zoomKey.isPressed()
+		zoomSensitivityScale(zooming, TConfig.zoomFactor, TConfig.zoomScaleSensitivity)
+	}.getOrDefault(1.0)
 
 	private fun isPartyMember(entity: Entity): Boolean {
 		if (!isRealPlayer(entity) || entity === Client.player) return false

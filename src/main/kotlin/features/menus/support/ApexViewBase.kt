@@ -2,6 +2,8 @@
 
 package dev.ashtonite365.apex.features.menus.support
 
+import dev.ashtonite365.apex.util.TextInputEdit
+
 import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -139,7 +141,17 @@ abstract class ApexViewBase<M : Any>(val screen: AbstractContainerScreen<*>) : M
 		var shown = q + if (search.focused) "_" else ""
 		while (shown.isNotEmpty() && font.width(shown) > bw - 8) shown = shown.drop(1)
 		ctx.text(font, if (q.isEmpty() && !search.focused) "§8$hint" else "§f$shown", bx + 4, by + 3, MenuTheme.WHITE)
-		area(bx, by, bw, 14) { search.focused = true }
+		area(bx, by, bw, 14) { btn ->
+			search.focused = true
+			if (btn == 1) search.menu = TextInputEdit.menuAt(bx, by + 14)
+		}
+		search.menu?.let { m ->
+			MenuTheme.frame(ctx, m.x, m.y, m.x + m.width, m.y + m.height, MenuTheme.FILL, MenuTheme.BORDER)
+			TextInputEdit.MENU.forEachIndexed { i, cmd ->
+				ctx.text(font, "§f" + TextInputEdit.label(cmd), m.x + 4, m.rowTop(i) + 3, MenuTheme.WHITE)
+				area(m.x, m.rowTop(i), m.width, m.rowH) { search.contextCommand(cmd); search.menu = null }
+			}
+		}
 		if (q.isNotEmpty()) button(ctx, mx, my, bx + bw + 4, by, 14, 14, "x") { search.clear() }
 		return 14
 	}

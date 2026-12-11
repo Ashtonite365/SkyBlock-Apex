@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: draws SkyBlock items with their pre-resource-pack look while Hypixel's pack is skipped.
- * Original implementation. Data: assets/apex/old_look/old_look.json (see OldLookData.kt and the Credits menu).
  */
 package dev.ashtonite365.apex.features.misc.oldlook
 

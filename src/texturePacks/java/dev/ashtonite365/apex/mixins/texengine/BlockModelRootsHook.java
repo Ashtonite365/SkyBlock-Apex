@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: block replacement models are added to model discovery so they get loaded and
- * baked with the game's own (SPEC §2.7.2 step 3).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

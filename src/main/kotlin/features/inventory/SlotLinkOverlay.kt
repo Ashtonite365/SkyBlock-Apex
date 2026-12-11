@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.inventory.Slot
 import dev.ashtonite365.apex.features.inventory.BindLinkStyle
 import dev.ashtonite365.apex.features.menus.support.InventoryPanel
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.accessors.castAccessor
 import dev.ashtonite365.apex.util.customgui.CustomGui
 import dev.ashtonite365.apex.util.render.outlineBox
@@ -186,7 +186,7 @@ object SlotLinkOverlay {
 	fun realSlotBoxes(screen: AbstractContainerScreen<*>): Map<Int, SlotBox> {
 		val acc = screen.castAccessor()
 		val slots = screen.menu.slots.mapNotNull { s -> inventoryIndex(s)?.let { Triple(it, s.x, s.y) } }
-		return fromRealSlots(slots, acc.x_Apex, acc.y_Apex)
+		return fromRealSlots(slots, acc.apexLeft, acc.apexTop)
 	}
 
 	@JvmStatic
@@ -196,7 +196,7 @@ object SlotLinkOverlay {
 			val boxes = gui.slotLinkBoxes(hs)
 			if (boxes.isEmpty()) return
 			val acc = hs.castAccessor()
-			val hovered = inventoryIndex(acc.focusedSlot_Apex)?.takeIf { it in boxes }
+			val hovered = inventoryIndex(acc.apexHoveredSlot)?.takeIf { it in boxes }
 				?: hovered(boxes, mouseX.toDouble(), mouseY.toDouble())
 			val frame = planFrame(boxes, liveState(), hovered, SlotLocking.TConfig.bindLines, inventoryIndex(SlotLocking.pendingBindSlot))
 			drawLinks(ctx, frame, mouseX, mouseY)

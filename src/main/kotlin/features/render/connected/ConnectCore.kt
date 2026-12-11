@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, the per-quad decision for near terrain (Apex Far Terrain never connects): texture axes
- * from the quad itself, the 8-neighbour mask from a lazy 3x3x3 neighbour cache, covered-neighbour suppression and the
- * stacked-pane rule. No client classes, no allocation per call.
  */
 package dev.ashtonite365.apex.features.render.connected
 

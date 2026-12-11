@@ -25,7 +25,7 @@ import dev.ashtonite365.apex.features.items.recipes.itemlist.MobPageRef
 import dev.ashtonite365.apex.features.items.recipes.itemlist.MobsPage
 import dev.ashtonite365.apex.features.items.recipes.itemlist.PageMobs
 import dev.ashtonite365.apex.features.items.recipes.itemlist.SkyblockEntries
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.repo.ExpensiveItemCacheApi
 import dev.ashtonite365.apex.repo.RepoManager
 import dev.ashtonite365.apex.repo.SBItemStack
@@ -143,7 +143,7 @@ class ApexEmiPlugin(
 
 		fun hoveredInventoryStack(screen: Screen): EmiStackInteraction {
 			if (!RepoManager.shouldLoadREI()) return EmiStackInteraction.EMPTY
-			val item = (screen as? AccessorHandledScreen)?.focusedSlot_Apex?.item?.takeUnless { it.isEmpty }
+			val item = (screen as? ContainerScreenAccess)?.apexHoveredSlot?.item?.takeUnless { it.isEmpty }
 				?: return EmiStackInteraction.EMPTY
 			val id = SkyblockEntries.fromVanilla(item) ?: return EmiStackInteraction.EMPTY
 			return EmiStackInteraction(EmiEntries.stack(SBItemStack(id)))

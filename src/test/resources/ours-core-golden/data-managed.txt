@@ -16,14 +16,14 @@ category FORAGING 14 apex.config.category.foraging apex.config.category.foraging
 category COMBAT 15 apex.config.category.combat apex.config.category.combat apex.config.category.combat.description configs=6 first=ability-cooldowns
 category RIFT 16 apex.config.category.rift apex.config.category.rift apex.config.category.rift.description configs=14 first=rift-areas
 category CRIMSON_ISLE 17 apex.config.category.crimson_isle apex.config.category.crimson_isle apex.config.category.crimson_isle.description configs=2 first=crimson-isle
-category EVENTS 18 apex.config.category.events apex.config.category.events apex.config.category.events.description configs=10 first=anniversary
-category CHAT 19 apex.config.category.chat apex.config.category.chat apex.config.category.chat.description configs=20 first=auto-completions
-category MISC 20 apex.config.category.misc apex.config.category.misc apex.config.category.misc.description configs=24 first=abiphone
+category EVENTS 18 apex.config.category.events apex.config.category.events apex.config.category.events.description configs=11 first=anniversary
+category CHAT 19 apex.config.category.chat apex.config.category.chat apex.config.category.chat.description configs=21 first=auto-completions
+category MISC 20 apex.config.category.misc apex.config.category.misc apex.config.category.misc.description configs=25 first=abiphone
 category CUSTOM_MENUS 21 apex.config.category.custom_menus apex.config.category.custom_menus apex.config.category.custom_menus.description configs=88 first=custom-menu-accessory-thaumaturgy
 category CREDITS 22 apex.config.category.credits apex.config.category.credits apex.config.category.credits.description configs=1 first=credits
 aliases GENERAL GENERAL GENERAL MISC chat
 noann IllegalArgumentException Failed requirement.
-registered 310 of 310
+registered 313 of 313
 config ability-cooldowns keys=[kotlin.Unit] storage=CONFIG cleared=2321a35fa85c9b2d6eafc753 defaults=2321a35fa85c9b2d6eafc753 section=TIMERS path=timers.cooldowns.ability-cooldowns.enabled nope=ERR:IllegalStateException
 config abiphone keys=[kotlin.Unit] storage=CONFIG cleared=d832fa722d5801b119098bc3 defaults=d832fa722d5801b119098bc3 section=MISC path=misc.islands-npcs.favourites nope=ERR:IllegalStateException
 config accessory-bag-helper keys=[kotlin.Unit] storage=CONFIG cleared=30dce58284b702a811be530e defaults=30dce58284b702a811be530e section=GUI path=gui.accessory-bag-helper.enabled nope=ERR:IllegalStateException
@@ -34,7 +34,7 @@ config anniversary keys=[kotlin.Unit] storage=CONFIG cleared=a0582f09117722fe990
 config anvil-reforge keys=[kotlin.Unit] storage=CONFIG cleared=1ef757418843af6035519f37 defaults=1ef757418843af6035519f37 section=GUI path=gui.anvil-reforge.anvil-highlight nope=ERR:IllegalStateException
 config apex-far-terrain keys=[kotlin.Unit] storage=CONFIG cleared=7e8905195b96a25100065a6e defaults=7e8905195b96a25100065a6e section=MISC path=misc.textures-terrain.enabled nope=ERR:IllegalStateException
 config auction-browser keys=[kotlin.Unit] storage=CONFIG cleared=1c3523f81fd7b48e9dc8c795 defaults=1c3523f81fd7b48e9dc8c795 section=GUI path=gui.auction-browser.enabled nope=ERR:IllegalStateException
-config auction-tools keys=[kotlin.Unit] storage=CONFIG cleared=165181e5726bcba6739779ae defaults=165181e5726bcba6739779ae section=GUI path=gui.auction-tools.ah-search-overlay nope=ERR:IllegalStateException
+config auction-tools keys=[kotlin.Unit] storage=CONFIG cleared=da756afae99bc24f957213ab defaults=da756afae99bc24f957213ab section=GUI path=gui.auction-tools.ah-search-overlay nope=ERR:IllegalStateException
 config auto-completions keys=[kotlin.Unit] storage=CONFIG cleared=34e62166a9fb75d3b0536c44 defaults=34e62166a9fb75d3b0536c44 section=MISC path=misc.personal-commands.warp-complete nope=ERR:IllegalStateException
 config bang-shortcuts keys=[kotlin.Unit] storage=CONFIG cleared=bacdbf2c9c2cda4d9458a128 defaults=bacdbf2c9c2cda4d9458a128 section=MISC path=misc.party-commands.enabled nope=ERR:IllegalStateException
 config bazaar-orders keys=[kotlin.Unit] storage=CONFIG cleared=7b72086fbb17cea6e02727b3 defaults=7b72086fbb17cea6e02727b3 section=GUI path=gui.bazaar-orders.track-orders nope=ERR:IllegalStateException
@@ -52,6 +52,7 @@ config chat-commands keys=[kotlin.Unit] storage=CONFIG cleared=4c6abcb02bda3b3c4
 config chat-extras keys=[kotlin.Unit] storage=CONFIG cleared=33d349c03b86acef3d66f670 defaults=33d349c03b86acef3d66f670 section=MISC path=misc.chat-format.timestamps nope=ERR:IllegalStateException
 config chat-filters keys=[kotlin.Unit] storage=CONFIG cleared=8115a55f195ebd20bafcb8b4 defaults=8115a55f195ebd20bafcb8b4 section=MISC path=misc.chat-filters.enabled nope=ERR:IllegalStateException
 config chat-links keys=[kotlin.Unit] storage=CONFIG cleared=2898f99f69941c51e525ad8e defaults=2898f99f69941c51e525ad8e section=MISC path=misc.chat-window.links-enabled nope=ERR:IllegalStateException
+config chat-notifications keys=[kotlin.Unit] storage=CONFIG cleared=1143598aba0ea6e6cbb78a9c defaults=1143598aba0ea6e6cbb78a9c section=MISC path=misc.chat-alerts.egg-found nope=ERR:IllegalStateException
 config chat-peek keys=[kotlin.Unit] storage=CONFIG cleared=5810c5de84b28bb13118b142 defaults=5810c5de84b28bb13118b142 section=MISC path=misc.chat-window.peek-key nope=ERR:IllegalStateException
 config chat-search keys=[kotlin.Unit] storage=CONFIG cleared=60eea5508f14393a496c36f7 defaults=60eea5508f14393a496c36f7 section=MISC path=misc.chat-window.enabled nope=ERR:IllegalStateException
 config chat-tabs keys=[kotlin.Unit] storage=CONFIG cleared=37d1e9d858df8f93174e586c defaults=37d1e9d858df8f93174e586c section=MISC path=misc.chat-window.chat-tabs.enabled nope=ERR:IllegalStateException
@@ -59,9 +60,9 @@ config combat-extras keys=[kotlin.Unit] storage=CONFIG cleared=88521b73c67234184
 config commissions keys=[kotlin.Unit] storage=CONFIG cleared=fe21235d8b02a4eee49f4cfe defaults=fe21235d8b02a4eee49f4cfe section=MINING path=mining.overlays.highlight-completed nope=ERR:IllegalStateException
 config compact-chat keys=[kotlin.Unit] storage=CONFIG cleared=ad6249716199ab87cd926608 defaults=ad6249716199ab87cd926608 section=MISC path=misc.compact-chat.enabled nope=ERR:IllegalStateException
 config compact-tab-list keys=[kotlin.Unit] storage=CONFIG cleared=71e80fe077ea804c8ae93562 defaults=71e80fe077ea804c8ae93562 section=HUD path=hud.tab-list.enabled nope=ERR:IllegalStateException
-config composter keys=[kotlin.Unit] storage=CONFIG cleared=17be66e9a828d457bb605bd0 defaults=17be66e9a828d457bb605bd0 section=FARMING path=farming.composter.no-more-noises nope=ERR:IllegalStateException
-config configconfig keys=[kotlin.Unit] storage=CONFIG cleared=77ad7b4619aff5845890de74 defaults=77ad7b4619aff5845890de74 section=MISC path=misc.configconfig.enable-yacl nope=ERR:IllegalStateException
-config connected-textures keys=[kotlin.Unit] storage=CONFIG cleared=92d711d43b551980ad12d8a7 defaults=92d711d43b551980ad12d8a7 section=MISC path=misc.textures-terrain.connected-glass nope=ERR:IllegalStateException
+config composter keys=[kotlin.Unit] storage=CONFIG cleared=17be66e9a828d457bb605bd0 defaults=17be66e9a828d457bb605bd0 section=SOUNDS path=sounds.garden.no-more-noises nope=ERR:IllegalStateException
+config configconfig keys=[kotlin.Unit] storage=CONFIG cleared=7d552584ae3d89b6eaae63aa defaults=7d552584ae3d89b6eaae63aa section=MISC path=misc.configconfig.enable-yacl nope=ERR:IllegalStateException
+config connected-textures keys=[kotlin.Unit] storage=CONFIG cleared=92d711d43b551980ad12d8a7 defaults=92d711d43b551980ad12d8a7 section=RESOURCES path=resources.connected-textures.connected-glass nope=ERR:IllegalStateException
 config cookie-converter keys=[kotlin.Unit] storage=CONFIG cleared=d4e0c00f1c01fb0fd9743832 defaults=d4e0c00f1c01fb0fd9743832 section=GUI path=gui.cookie-converter.enabled nope=ERR:IllegalStateException
 config copy-chat keys=[kotlin.Unit] storage=CONFIG cleared=10e9e83268cb1b4e3174007c defaults=10e9e83268cb1b4e3174007c section=MISC path=misc.chat-window.copy-chat nope=ERR:IllegalStateException
 config core-inventory-overlays keys=[kotlin.Unit] storage=CONFIG cleared=449f743ed4bf6284f25b4c7a defaults=449f743ed4bf6284f25b4c7a section=GUI path=gui.core-inventory-overlays.search-calculator nope=ERR:IllegalStateException
@@ -171,13 +172,13 @@ config dungeon-chest-profit keys=[kotlin.Unit] storage=CONFIG cleared=78ae15ed8f
 config dungeon-extras keys=[kotlin.Unit] storage=CONFIG cleared=01d30f4240059153250969d4 defaults=01d30f4240059153250969d4 section=SECRETS path=secrets.room-clear-alert.enabled nope=ERR:IllegalStateException
 config dungeon-loot-highlighter keys=[kotlin.Unit] storage=CONFIG cleared=901b99b8841f058a2295124b defaults=901b99b8841f058a2295124b section=DUNGEONS path=dungeons.loot.salvage-helper nope=ERR:IllegalStateException
 config dungeon-map keys=[kotlin.Unit] storage=CONFIG cleared=6257b53523f0e654a8a25c37 defaults=6257b53523f0e654a8a25c37 section=DUNGEONS path=dungeons.dungeon-map.enabled nope=ERR:IllegalStateException
-config dungeon-score keys=[kotlin.Unit] storage=CONFIG cleared=4d3b015e380093e2b95e464b defaults=4d3b015e380093e2b95e464b section=DUNGEONS path=dungeons.run-huds.enabled nope=ERR:IllegalStateException
+config dungeon-score keys=[kotlin.Unit] storage=CONFIG cleared=8d0118fa4f2a4ee8bf51aa8e defaults=8d0118fa4f2a4ee8bf51aa8e section=DUNGEONS path=dungeons.run-huds.enabled nope=ERR:IllegalStateException
 config dungeon-secrets keys=[kotlin.Unit] storage=CONFIG cleared=d28659f9f3820dfc2ee74f3a defaults=d28659f9f3820dfc2ee74f3a section=SECRETS path=secrets.crypts.enabled nope=ERR:IllegalStateException
 config dungeon-splits keys=[kotlin.Unit] storage=CONFIG cleared=64ed97349289e0555fe17475 defaults=64ed97349289e0555fe17475 section=TIMERS path=timers.run-timers.enabled nope=ERR:IllegalStateException
 config dungeon-status-huds keys=[kotlin.Unit] storage=CONFIG cleared=8eceb37747e5cb881208efdb defaults=8eceb37747e5cb881208efdb section=DUNGEONS path=dungeons.run-huds.blessings nope=ERR:IllegalStateException
 config dungeon-tweaks keys=[kotlin.Unit] storage=CONFIG cleared=b3b562428c637ab7cb906466 defaults=b3b562428c637ab7cb906466 section=DUNGEONS path=dungeons.run-huds.blood-timer nope=ERR:IllegalStateException
 config dwarven-waypoints keys=[kotlin.Unit] storage=CONFIG cleared=fadfe495c14e3e9079af06ed defaults=fadfe495c14e3e9079af06ed section=WAYPOINTS path=waypoints.wp-dwarven.location-waypoints nope=ERR:IllegalStateException
-config enchant-colours keys=[kotlin.Unit] storage=CONFIG cleared=58ed299652e75cfd8752c0d2 defaults=58ed299652e75cfd8752c0d2 section=GUI path=gui.enchant-colours.enabled nope=ERR:IllegalStateException
+config enchant-colours keys=[kotlin.Unit] storage=CONFIG cleared=7cfa4c228b2b6416c625f5cf defaults=7cfa4c228b2b6416c625f5cf section=GUI path=gui.enchant-colours.enabled nope=ERR:IllegalStateException
 config etherwarp-overlay keys=[kotlin.Unit] storage=CONFIG cleared=746d29132b9d7d0b7a94c119 defaults=746d29132b9d7d0b7a94c119 section=MISC path=misc.item-helpers.etherwarp-overlay nope=ERR:IllegalStateException
 config event-helpers keys=[kotlin.Unit] storage=CONFIG cleared=25d0e8603268b145ce07d1b9 defaults=25d0e8603268b145ce07d1b9 section=MISC path=misc.diana.diana-tracker nope=ERR:IllegalStateException
 config experimentation-table keys=[kotlin.Unit] storage=CONFIG cleared=ca3fbebd65503c29e065b6f8 defaults=ca3fbebd65503c29e065b6f8 section=EXPERIMENTATION path=experimentation.experimentation-table.apex-menus nope=ERR:IllegalStateException
@@ -191,7 +192,7 @@ config fishing-tracker keys=[kotlin.Unit] storage=CONFIG cleared=2f52cb1105865dd
 config fixes keys=[kotlin.Unit] storage=CONFIG cleared=cf5a37ba35e4b3f2cea8b268 defaults=cf5a37ba35e4b3f2cea8b268 section=MISC path=misc.fixes.player-skins nope=ERR:IllegalStateException
 config flip-finder keys=[kotlin.Unit] storage=CONFIG cleared=8892582595fb1e759c058487 defaults=8892582595fb1e759c058487 section=GUI path=gui.flip-finder.results nope=ERR:IllegalStateException
 config flip-history keys=[kotlin.Unit] storage=CONFIG cleared=e4ce6f711d48821559cd958d defaults=e4ce6f711d48821559cd958d section=GUI path=gui.flip-history.enabled nope=ERR:IllegalStateException
-config foraging-extras keys=[kotlin.Unit] storage=CONFIG cleared=7f350fca73ebad34ee93b359 defaults=7f350fca73ebad34ee93b359 section=MISC path=misc.foraging.mute-fusion-machine nope=ERR:IllegalStateException
+config foraging-extras keys=[kotlin.Unit] storage=CONFIG cleared=7f350fca73ebad34ee93b359 defaults=7f350fca73ebad34ee93b359 section=SOUNDS path=sounds.foraging.mute-fusion-machine nope=ERR:IllegalStateException
 config foraging-profit keys=[kotlin.Unit] storage=CONFIG cleared=c88a85610d1eb66eee8eabd4 defaults=c88a85610d1eb66eee8eabd4 section=MISC path=misc.trackers.enabled nope=ERR:IllegalStateException
 config fossil-excavator keys=[kotlin.Unit] storage=CONFIG cleared=f1bb3baf2b8c034e0ad6337d defaults=f1bb3baf2b8c034e0ad6337d section=MINING path=mining.solvers.solver nope=ERR:IllegalStateException
 config frozen-treasure keys=[kotlin.Unit] storage=CONFIG cleared=df04bb64a13cd894872afb34 defaults=df04bb64a13cd894872afb34 section=MISC path=misc.winter.enabled nope=ERR:IllegalStateException
@@ -199,11 +200,12 @@ config fullbright keys=[kotlin.Unit] storage=CONFIG cleared=956c1f53a497a0dd5980
 config galatea keys=[kotlin.Unit] storage=CONFIG cleared=55e5a02ec208e45f8022485b defaults=55e5a02ec208e45f8022485b section=MISC path=misc.foraging.hud nope=ERR:IllegalStateException
 config gap-extras keys=[kotlin.Unit] storage=CONFIG cleared=6b6d24f68752a61cd4630c13 defaults=6b6d24f68752a61cd4630c13 section=MISC path=misc.spiders-den.arachne nope=ERR:IllegalStateException
 config gap-misc keys=[kotlin.Unit] storage=CONFIG cleared=e546f9cb234028776824e901 defaults=e546f9cb234028776824e901 section=MISC path=misc.diana.inquisitor-alert nope=ERR:IllegalStateException
-config garden-tools keys=[kotlin.Unit] storage=CONFIG cleared=2081c425451145f36815699f defaults=2081c425451145f36815699f section=FARMING path=farming.visitors.visitor-prices nope=ERR:IllegalStateException
+config garden-tools keys=[kotlin.Unit] storage=CONFIG cleared=43c6a06644c30370160f6e02 defaults=43c6a06644c30370160f6e02 section=FARMING path=farming.visitors.visitor-prices nope=ERR:IllegalStateException
 config great-spook keys=[kotlin.Unit] storage=CONFIG cleared=4b1c578fe146986e1e09832e defaults=4b1c578fe146986e1e09832e section=TIMERS path=timers.spooky.primal-fear-timer nope=ERR:IllegalStateException
 config gyro-wand-ring keys=[kotlin.Unit] storage=CONFIG cleared=253f1de74701747335afbcf9 defaults=253f1de74701747335afbcf9 section=MISC path=misc.item-rings.enabled nope=ERR:IllegalStateException
 config hide-players keys=[kotlin.Unit] storage=CONFIG cleared=942ec4b8e063713d2130f36f defaults=942ec4b8e063713d2130f36f section=MISC path=misc.visibility.enabled nope=ERR:IllegalStateException
 config hide-weather keys=[kotlin.Unit] storage=CONFIG cleared=5f2b7ec6ccc4a9ba89751325 defaults=5f2b7ec6ccc4a9ba89751325 section=MISC path=misc.visibility.hide-weather.enabled nope=ERR:IllegalStateException
+config hoppity-egg-scan keys=[kotlin.Unit] storage=CONFIG cleared=388acac2c09a56732664acef defaults=388acac2c09a56732664acef section=MISC path=misc.chocolate.hoppity-egg-scan.enabled nope=ERR:IllegalStateException
 config hotbar-storage-selector keys=[kotlin.Unit] storage=CONFIG cleared=ea74cb2928f54ec798c0558d defaults=ea74cb2928f54ec798c0558d section=GUI path=gui.hotbar-storage-selector.enabled nope=ERR:IllegalStateException
 config hotf-whispers keys=[kotlin.Unit] storage=CONFIG cleared=69a550c378678308cdd28b35 defaults=69a550c378678308cdd28b35 section=MISC path=misc.foraging.whispers-spent nope=ERR:IllegalStateException
 config hud keys=[kotlin.Unit] storage=CONFIG cleared=fb444c10dfe1c3e6abdeb2b2 defaults=fb444c10dfe1c3e6abdeb2b2 section=HUD path=hud.info-displays.day-count nope=ERR:IllegalStateException
@@ -212,7 +214,7 @@ config hunting-extras keys=[kotlin.Unit] storage=CONFIG cleared=560d42fa584fb0a4
 config hunting-profit keys=[kotlin.Unit] storage=CONFIG cleared=c375dbc9c619b6d475c536f8 defaults=c375dbc9c619b6d475c536f8 section=MISC path=misc.trackers.hunting-profit.enabled nope=ERR:IllegalStateException
 config hunting-risky keys=[kotlin.Unit] storage=CONFIG cleared=d80e1a34b53d412c7976d78e defaults=d80e1a34b53d412c7976d78e section=WAYPOINTS path=waypoints.wp-foraging.hidden-mob-finder nope=ERR:IllegalStateException
 config hypixel-chat-layout keys=[kotlin.Unit] storage=CONFIG cleared=0ca79a2ea4f837cac245e145 defaults=0ca79a2ea4f837cac245e145 section=MISC path=misc.chat-window.hypixel-chat-layout.enabled nope=ERR:IllegalStateException
-config hypixel-resource-pack keys=[kotlin.Unit] storage=CONFIG cleared=1f9d9c14224a08bd67f4747e defaults=1f9d9c14224a08bd67f4747e section=MISC path=misc.hypixel-resource-pack.skip-pack nope=ERR:IllegalStateException
+config hypixel-resource-pack keys=[kotlin.Unit] storage=CONFIG cleared=1f9d9c14224a08bd67f4747e defaults=1f9d9c14224a08bd67f4747e section=RESOURCES path=resources.hypixel-resource-pack.skip-pack nope=ERR:IllegalStateException
 config instasell-guard keys=[kotlin.Unit] storage=CONFIG cleared=e484d173301f73312b06de6e defaults=e484d173301f73312b06de6e section=GUI path=gui.instasell-guard.enabled nope=ERR:IllegalStateException
 config inventory-buttons-config keys=[kotlin.Unit] storage=CONFIG cleared=811c04a284d2039ffb3a00b2 defaults=811c04a284d2039ffb3a00b2 section=GUI path=gui.inventory-buttons-config.open-editor nope=ERR:IllegalStateException
 config inventory-extras keys=[kotlin.Unit] storage=CONFIG cleared=1f95a134c6e5346d3bdee76f defaults=1f95a134c6e5346d3bdee76f section=GUI path=gui.inventory-extras.ultimate-star nope=ERR:IllegalStateException
@@ -241,11 +243,11 @@ config mining-overlay keys=[kotlin.Unit] storage=CONFIG cleared=94d7c388952a3d23
 config mining-risky keys=[kotlin.Unit] storage=CONFIG cleared=7561fac5c5d46dc4f885f810 defaults=7561fac5c5d46dc4f885f810 section=MINING path=mining.highlights.pickobulus-area nope=ERR:IllegalStateException
 config mining-solvers keys=[kotlin.Unit] storage=CONFIG cleared=27e99aa6da297b401772c599 defaults=27e99aa6da297b401772c599 section=MINING path=mining.solvers.fetchur nope=ERR:IllegalStateException
 config minion-helper keys=[kotlin.Unit] storage=CONFIG cleared=ccc5ef98fcfae22733cad5d3 defaults=ccc5ef98fcfae22733cad5d3 section=GUI path=gui.minion-helper.enabled nope=ERR:IllegalStateException
-config misc-extras keys=[kotlin.Unit] storage=CONFIG cleared=34477faca3545ee26f8ac6dd defaults=34477faca3545ee26f8ac6dd section=MISC path=misc.sounds-particles.muted-sounds nope=ERR:IllegalStateException
-config misc-render keys=[kotlin.Unit] storage=CONFIG cleared=db6fd855a35a40d3a1c517cf defaults=db6fd855a35a40d3a1c517cf section=MISC path=misc.visibility.hide-damage-splash nope=ERR:IllegalStateException
+config misc-extras keys=[kotlin.Unit] storage=CONFIG cleared=34477faca3545ee26f8ac6dd defaults=34477faca3545ee26f8ac6dd section=SOUNDS path=sounds.custom.muted-sounds nope=ERR:IllegalStateException
+config misc-render keys=[kotlin.Unit] storage=CONFIG cleared=bf16a778bcde5349f290619f defaults=bf16a778bcde5349f290619f section=MISC path=misc.visibility.hide-damage-splash nope=ERR:IllegalStateException
 config misc-tweaks keys=[kotlin.Unit] storage=CONFIG cleared=cd286f4a8ff0687a541dfdf0 defaults=cd286f4a8ff0687a541dfdf0 section=HUD path=hud.info-displays.todos nope=ERR:IllegalStateException
 config missing-enchantments keys=[kotlin.Unit] storage=CONFIG cleared=46ac28536570c36586e27798 defaults=46ac28536570c36586e27798 section=GUI path=gui.missing-enchantments.enabled nope=ERR:IllegalStateException
-config modules keys=[kotlin.Unit] storage=CONFIG cleared=5dd505dbb4f27c963326c7eb defaults=5dd505dbb4f27c963326c7eb section=MISC path=misc.modules.abiphone nope=ERR:IllegalStateException
+config modules keys=[kotlin.Unit] storage=CONFIG cleared=059b92f66fe109e08d6b576d defaults=059b92f66fe109e08d6b576d section=MISC path=misc.modules.abiphone nope=ERR:IllegalStateException
 config museum-helper keys=[kotlin.Unit] storage=CONFIG cleared=ab395657bc4771a4798ca835 defaults=ab395657bc4771a4798ca835 section=GUI path=gui.museum-helper.highlight-vacant nope=ERR:IllegalStateException
 config museum-inventory keys=[kotlin.Unit] storage=CONFIG cleared=7da0ba948a862d8e1f118825 defaults=7da0ba948a862d8e1f118825 section=MISC path=misc.museum-inventory.enabled nope=ERR:IllegalStateException
 config no-fog keys=[kotlin.Unit] storage=CONFIG cleared=f392d043e94795df3c6d6189 defaults=f392d043e94795df3c6d6189 section=MISC path=misc.visibility.crimson-isle nope=ERR:IllegalStateException
@@ -268,7 +270,7 @@ config plus-visual-words keys=[kotlin.Unit] storage=CONFIG cleared=02b10f87d497a
 config powder-grinding keys=[kotlin.Unit] storage=CONFIG cleared=64c9fe1208df3bb00c6dbd93 defaults=64c9fe1208df3bb00c6dbd93 section=MINING path=mining.trackers.enabled nope=ERR:IllegalStateException
 config price-data keys=[kotlin.Unit] storage=CONFIG cleared=569839c1ff3ada22cea1b8e6 defaults=569839c1ff3ada22cea1b8e6 section=GUI path=gui.price-data.enable-always nope=ERR:IllegalStateException
 config pristine-profit keys=[kotlin.Unit] storage=CONFIG cleared=1bbf984c446c830111c55c19 defaults=1bbf984c446c830111c55c19 section=MINING path=mining.trackers.pristine-profit.enabled nope=ERR:IllegalStateException
-config profile-viewer keys=[kotlin.Unit] storage=CONFIG cleared=23a75733f7cc447dee7685db defaults=23a75733f7cc447dee7685db section=MISC path=misc.personal-commands.register-pv nope=ERR:IllegalStateException
+config profile-viewer keys=[kotlin.Unit] storage=CONFIG cleared=6538471ad7d7982772e6967d defaults=6538471ad7d7982772e6967d section=MISC path=misc.personal-commands.register-pv nope=ERR:IllegalStateException
 config puzzle-solvers keys=[kotlin.Unit] storage=CONFIG cleared=c1a8f134c03b806a094fbce7 defaults=c1a8f134c03b806a094fbce7 section=DUNGEONS path=dungeons.puzzle-three-weirdos.three-weirdos nope=ERR:IllegalStateException
 config quick-commands keys=[kotlin.Unit] storage=CONFIG cleared=8233d3c4ab980f5c422a9d32 defaults=8233d3c4ab980f5c422a9d32 section=MISC path=misc.personal-commands.join nope=ERR:IllegalStateException
 config ragnarock-alert keys=[kotlin.Unit] storage=CONFIG cleared=34db31e0f2eaf05ed04908b2 defaults=34db31e0f2eaf05ed04908b2 section=MISC path=misc.weapons.cast-alert nope=ERR:IllegalStateException
@@ -303,10 +305,11 @@ config slayer-extras keys=[kotlin.Unit] storage=CONFIG cleared=9da9935ab8ba996dc
 config slayer-overlay keys=[kotlin.Unit] storage=CONFIG cleared=5256270cc6b566e9b77c8e0b defaults=5256270cc6b566e9b77c8e0b section=MISC path=misc.slayer-overlay.enabled nope=ERR:IllegalStateException
 config slot-locking keys=[kotlin.Unit] storage=CONFIG cleared=1718db65fc40bcd7907ccdd7 defaults=1718db65fc40bcd7907ccdd7 section=GUI path=gui.slot-locking.lock nope=ERR:IllegalStateException
 config solid-menus keys=[kotlin.Unit] storage=CONFIG cleared=80a3c3dad20f5c4209ca006d defaults=80a3c3dad20f5c4209ca006d section=GUI path=gui.menus.hide-filler-panes nope=ERR:IllegalStateException
+config sounds keys=[kotlin.Unit] storage=CONFIG cleared=74058b32dfeb221bd2974d15 defaults=74058b32dfeb221bd2974d15 section=SOUNDS path=sounds.garden.mute-vacuum-sound nope=ERR:IllegalStateException
 config spirit-bear-timer keys=[kotlin.Unit] storage=CONFIG cleared=a8d9e26ba6e363c189709a58 defaults=a8d9e26ba6e363c189709a58 section=TIMERS path=timers.boss-timers.spirit-bear-timer.enabled nope=ERR:IllegalStateException
 config stack-size-numbers keys=[kotlin.Unit] storage=CONFIG cleared=5bde2ce535c9c572bba82988 defaults=5bde2ce535c9c572bba82988 section=GUI path=gui.stack-size-numbers.stars nope=ERR:IllegalStateException
 config starlyn-coupon-profit keys=[kotlin.Unit] storage=CONFIG cleared=d269f2f2d3f8c68acc32ff1a defaults=d269f2f2d3f8c68acc32ff1a section=MISC path=misc.foraging.enabled nope=ERR:IllegalStateException
-config stat-bars keys=[kotlin.Unit] storage=CONFIG cleared=0a62787cf6d4cf2981b0f978 defaults=0a62787cf6d4cf2981b0f978 section=HUD path=hud.stat-bars.enabled nope=ERR:IllegalStateException
+config stat-bars keys=[kotlin.Unit] storage=CONFIG cleared=a35541cb07f172229e9d9b6e defaults=a35541cb07f172229e9d9b6e section=HUD path=hud.stat-bars.enabled nope=ERR:IllegalStateException
 config stat-bars-action-bar keys=[kotlin.Unit] storage=CONFIG cleared=0268c0b6c1197205d2a90a33 defaults=0268c0b6c1197205d2a90a33 section=HUD path=hud.stat-bars.stat-bars-action-bar.hide-health nope=ERR:IllegalStateException
 config stat-bars-vanilla keys=[kotlin.Unit] storage=CONFIG cleared=0d6cdc5059c99b42aa412ca4 defaults=0d6cdc5059c99b42aa412ca4 section=HUD path=hud.stat-bars.stat-bars-vanilla.hide-hearts nope=ERR:IllegalStateException
 config storage-overlay keys=[kotlin.Unit] storage=CONFIG cleared=5a06c39d6600e61760a47b04 defaults=5a06c39d6600e61760a47b04 section=GUI path=gui.storage-overlay.always-replace nope=ERR:IllegalStateException

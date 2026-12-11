@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: clean-room Apex implementation of the dungeon Quiz (Oruo trivia) helper.
- * Display only, it never clicks: the right option is shown as an alert, optionally boxed on its answer pad, plus a
- * countdown HUD for the question windows (220 / 100 server ticks). The answer table is the bundled
- * assets/apex/kit/puzzles/quiz-answers.json (read-only resource, no network).
- * The pad box is pinned to the Quiz room the question was asked in (its frame and cells) and is only drawn while the
- * player stands in that room; it is forgotten on leaving the room, a wrong or final answer, a world change, or
- * [AnswerBox.TIMEOUT_MS] after the last question.
  */
 package dev.ashtonite365.apex.features.kit.puzzles
 

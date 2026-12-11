@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (bazaar-1031): the Apex Bazaar is a different DRAWING of Hypixel's own Bazaar chest, nothing more.
- * Pure (unit tested, no Minecraft state): reads the open page (title + slot names/lore) into a [BzPage], and lays it
- * out for the Skyglass or Forge look ([BzPageLayout]). Every Apex button carries exactly one real chest slot and the
- * item name it showed; at click time the view re-reads that slot and sends ONE click only if the name still matches.
- * A page this file cannot read (unknown title, missing required slots) returns null, so the custom menus framework
- * shows the generic styled wrapper, or vanilla. Never fills a sign, never sends a command, never chains clicks.
- * Original implementation.
  */
 package dev.ashtonite365.apex.features.apexbzmenu
 
@@ -54,6 +46,10 @@ object BzPages {
 	val BAZAAR_BAR = setOf("Sell Inventory Now", "Sell Sacks Now", "Manage Orders", "Bazaar History", "Bazaar Settings")
 
 	val PRODUCT_ACTIONS = setOf("Buy Instantly", "Sell Instantly", "Create Buy Order", "Create Sell Offer")
+
+	private val SEARCH_TITLE = Regex("^Bazaar\\s*$ARROW\\s*\".*$")
+
+	fun isSearchTitle(title: String) = SEARCH_TITLE.matches(MenuText.clean(title))
 
 	fun arrowTitle(title: String) = ARROW_TITLE.matches(MenuText.clean(title))
 

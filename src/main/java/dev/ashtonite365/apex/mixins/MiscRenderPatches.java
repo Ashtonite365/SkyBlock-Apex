@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): render hooks for MiscRender. Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

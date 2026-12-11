@@ -1,27 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Creeper Beams puzzle solver, rebuilt from scratch (replaces the table port in
- * CreeperBeams.kt and its PuzzleSolvers tick/render hooks). Visual only: it draws a box on both lanterns of each
- * beam pair plus a line between them, one colour per pair. It never clicks, attacks or sends packets.
- * Pairing rules live in CreeperBeamsLogic.kt (pure, unit-tested).
- * Room detection by the plain creeper standing on a sea lantern in the middle, with sea lanterns / prismarine
- * around it, and treating prismarine as beam ends too: ideas from other
- * dungeon mods (see CREDITS.md); ideas only, no code copied.
- * Deliberately independent of the room-corner lookup (PuzzleRoom.corner / DungeonRooms.currentRoomFrame),
- * which gated the old solver and made it draw nothing; see CreeperBeamsLogic.kt.
- * Room scope (Ashton, 18 Oct 2026): the solver belongs to the creeper's dungeon room cell. It only looks for the
- * creeper in the cell you stand in, and clears everything the moment you are outside that cell's 31x31 footprint
- * or in another cell (CreeperBeamsLogic.RoomGate). Before, it only reset 20 blocks (circle) from the creeper and
- * re-detected the creeper through walls from 16 blocks away, so the lanterns stayed lit after you left the room.
- * Underground (Ashton, 25 Oct 2026, Floor 7): a creeper below the floor / inside blocks sitting on the room's
- * built-in sea-lantern lighting was taken as the puzzle creeper, and that hidden lighting was drawn as beam ends.
- * Now the creeper must pass CreeperBeamsLogic.Placement.judge: first, ALWAYS, feet not below the room floor (the
- * floor scanned from the room itself); then room named Creeper Beams or not yet known, same cell, near the room
- * centre, no block collision box overlapping its hitbox, standing on a block, a clear line from your eyes. The one
- * nearest the room centre wins, a confirmed creeper is re-judged every scan, and only blocks at or above the floor
- * that the creeper can see are beam ends. Each creeper's verdict is logged once as "[ApexCreeper]" with its
- * position, the blocks at its feet / under it / at its head and the rejection reason.
  */
 package dev.ashtonite365.apex.features.dungeon
 

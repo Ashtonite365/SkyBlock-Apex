@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, the per-island surface store (pure Kotlin + java.io, unit-tested).
- *
- * One store per island key ([SurfaceIslandKeys]). On disk: region files "r.<rx>.<rz>.asr" of 32x32 chunk blobs
- * ([SurfaceChunkCodec]), always rewritten whole into a temp file and moved over the old one. A store without a folder
- * (visited islands, instances) lives in memory only.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

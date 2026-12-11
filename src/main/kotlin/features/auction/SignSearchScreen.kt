@@ -10,12 +10,12 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.core.BlockPos
-import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.SignTextSlot
 import dev.ashtonite365.apex.repo.HypixelStaticData
 import dev.ashtonite365.apex.repo.ItemCache.asItemStack
 import dev.ashtonite365.apex.repo.RepoManager
+import dev.ashtonite365.apex.repo.EnchantedBookNames
 import dev.ashtonite365.apex.util.ApexFormatters
 import dev.ashtonite365.apex.util.ItemId
 import dev.ashtonite365.apex.util.Client
@@ -25,6 +25,8 @@ import dev.ashtonite365.apex.util.mc.NeedsComponents
 import dev.ashtonite365.apex.util.bazaarProduct
 import dev.ashtonite365.apex.util.stripSectionCodes
 import dev.ashtonite365.apex.util.tr
+import dev.ashtonite365.apex.features.menus.style.GuiCanvas
+import dev.ashtonite365.apex.features.menus.style.MenuStyle
 
 class SignSearchScreen(
 	val kind: AuctionTools.SearchKind,
@@ -45,18 +47,59 @@ class SignSearchScreen(
 		private const val MAX_RESULTS = 100
 
 		fun rank(query: String, items: Iterable<Pair<ItemId, String>>, quote: (ItemId, String) -> Quote?): List<Entry> {
-			val words = SearchMatcher.words(query.trim().lowercase())
+			val phrase = searchPhrase(query)
+			val words = SearchMatcher.words(phrase)
 			val taken = HashSet<String>()
 			val scored = ArrayList<Pair<Entry, Double>>()
 			for ((id, display) in items) {
-				val name = display.stripSectionCodes().trim()
+				val name = collapse(display.stripSectionCodes().trim())
 				val key = name.lowercase()
-				if (!SearchMatcher.matches(key, words)) continue
+				if (!matchesEntry(id.skyblockId, key, words)) continue
 				val q = quote(id, name) ?: continue
 				if (taken.add(key)) scored += Entry(name, id, q.price) to q.weight
 			}
 			return scored.sortedByDescending { it.second }.take(MAX_RESULTS).map { it.first }
 		}
+
+		fun suggestions(kind: AuctionTools.SearchKind, text: String): List<Entry> {
+			if (text.trim().isEmpty()) return AuctionTools.history(kind).map { Entry(it, null, null) }
+			val items = RepoManager.coreRepo.items.itemsSafe.values.map { it.catalogItemId to searchLabel(it.skyblockItemId, it.displayName, it.lore) }
+			return rank(text, items) { id, name ->
+				when (kind) {
+					AuctionTools.SearchKind.BAZAAR -> bazaarQuote(id)
+					AuctionTools.SearchKind.AUCTION -> auctionQuote(HypixelStaticData.hasBazaarStock(id.bazaarProduct), HypixelStaticData.lowestBin[id], name)
+				}
+			}
+		}
+
+		private val SPACES = Regex(" {2,}")
+
+		fun collapse(s: String): String = SPACES.replace(s, " ")
+
+		fun searchPhrase(query: String): String = collapse(query.trimStart().lowercase()).trimEnd()
+
+		fun matchesPhrase(id: String, name: String, phrase: String): Boolean {
+			if (' ' !in phrase) return true
+			val book = EnchantedBookNames.parseBookId(id)
+			val text = collapse(name.lowercase()) + (book?.let { " " + it.first.lowercase().replace('_', ' ') } ?: "")
+			val last = phrase.substringAfterLast(' ')
+			val body = if (book != null && last.isNotEmpty() && (last.toIntOrNull() ?: romanValue(last)) != null) phrase.substringBeforeLast(' ').trimEnd() else phrase
+			return body.isEmpty() || text.contains(body)
+		}
+
+		fun matchesEntry(id: String, name: String, words: List<String>): Boolean {
+			val (enchant, level) = EnchantedBookNames.parseBookId(id) ?: return SearchMatcher.matches(name, words)
+			val text = name.lowercase() + " " + enchant.lowercase().replace('_', ' ')
+			return words.all { w -> (w.toIntOrNull() ?: romanValue(w))?.let { it == level } ?: text.contains(w) }
+		}
+
+		fun romanValue(w: String): Int? {
+			if (w.isEmpty() || w.any { it !in "ivxlcdm" }) return null
+			return (1..3999).firstOrNull { EnchantedBookNames.roman(it).equals(w, true) }
+		}
+
+		fun searchLabel(id: String, displayName: String, lore: List<String>): String =
+			EnchantedBookNames.bookName(id, displayName, lore) ?: displayName
 
 		fun bazaarQuote(id: ItemId): Quote? {
 			val status = HypixelStaticData.bazaarData[id.bazaarProduct]?.quickStatus ?: return null
@@ -95,7 +138,9 @@ class SignSearchScreen(
 			AuctionTools.TConfig.keepPreviousSearch -> lastSearch
 			else -> ""
 		}
-		input = EditBox(font, left + 4, top + 4, PANEL_WIDTH - 8, 18, title)
+
+		input = EditBox(font, left + 8, top + 9, PANEL_WIDTH - 16, 12, title)
+		input.setBordered(false)
 		input.setMaxLength(30)
 		input.value = text
 		input.setResponder { refresh() }
@@ -107,17 +152,7 @@ class SignSearchScreen(
 	private fun refresh() {
 		val text = input.value
 		if (text.isNotBlank()) scroll = 0
-		if (text.trim().isEmpty()) {
-			entries = AuctionTools.history(kind).map { Entry(it, null, null) }
-			return
-		}
-		val items = RepoManager.coreRepo.items.itemsSafe.values.map { it.catalogItemId to it.displayName }
-		entries = rank(text, items) { id, name ->
-			when (kind) {
-				AuctionTools.SearchKind.BAZAAR -> bazaarQuote(id)
-				AuctionTools.SearchKind.AUCTION -> auctionQuote(HypixelStaticData.hasBazaarStock(id.bazaarProduct), HypixelStaticData.lowestBin[id], name)
-			}
-		}
+		entries = suggestions(kind, text)
 	}
 
 	private fun submit(text: String) {
@@ -166,30 +201,30 @@ class SignSearchScreen(
 
 	@OptIn(ExpensiveItemCacheApi::class, NeedsComponents::class)
 	override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+		val palette = currentPalette()
+		val canvas = GuiCanvas(context, font)
+		SearchPanelStyle.inputFrame(canvas, palette, left, top, frosted = true)
 		super.extractRenderState(context, mouseX, mouseY, partialTick)
-		context.fill(left, listTop, left + PANEL_WIDTH, listTop + VISIBLE_ROWS * ROW_HEIGHT, 0xC0101010.toInt())
-		if (entries.isEmpty()) {
-			val hint = if (input.value.isBlank()) tr("apex.auction.search.nohistory", "Type to search")
-			else tr("apex.auction.search.noresults", "No matching items")
-			context.text(font, hint, left + 6, listTop + 5, 0xFFA0A0A0.toInt())
-		}
+		val hint = if (entries.isNotEmpty()) null
+		else if (input.value.isBlank()) tr("apex.auction.search.nohistory", "Type to search").string
+		else tr("apex.auction.search.noresults", "No matching items").string
 		val hovered = hoveredRow(mouseX.toDouble(), mouseY.toDouble())
 		val shown = if (scroll < 0) emptyList() else entries.drop(scroll).take(VISIBLE_ROWS)
+		val title = if (kind == AuctionTools.SearchKind.AUCTION) "Auction House" else "Bazaar"
+		SearchPanelStyle.draw(canvas, palette, left, top, title, hint,
+			shown.map { e -> SearchPanelStyle.Row(e.label, e.id != null, e.price?.let { ApexFormatters.compactNumber(it) }) },
+			hovered?.minus(scroll), frosted = true)
 		for ((row, entry) in shown.withIndex()) {
-			val y = listTop + row * ROW_HEIGHT
-			if (row + scroll == hovered) context.fill(left, y, left + PANEL_WIDTH, y + ROW_HEIGHT, 0x40FFFFFF)
-			val id = entry.id
-			val textX = if (id != null) {
-				context.item(icons.getOrPut(id) { RepoManager.getCoreItem(id).asItemStack(id).rebuildLive() }, left + 2, y + 1)
-				left + 22
-			} else {
-				context.text(font, "⟲", left + 6, y + 5, 0xFF808080.toInt())
-				left + 18
-			}
-			context.text(font, entry.label, textX, y + 5, 0xFFFFFFFF.toInt())
-			entry.price?.let { ApexFormatters.compactNumber(it) }?.let { context.text(font, it, left + PANEL_WIDTH - 4 - font.width(it), y + 5, 0xFFFFAA00.toInt()) }
+			val id = entry.id ?: continue
+			context.item(icons.getOrPut(id) { RepoManager.getCoreItem(id).asItemStack(id).rebuildLive() }, left + 2, listTop + row * ROW_HEIGHT + 1)
 		}
-		context.text(font, Component.literal(if (kind == AuctionTools.SearchKind.AUCTION) "Auction House" else "Bazaar"), left, top - 10, 0xFFFFFFFF.toInt())
+	}
+
+	private fun currentPalette() = SearchPanelStyle.panelPalette(AuctionTools.TConfig.overrideSearchOverlay,
+		AuctionTools.TConfig.overrideStyle, MenuStyle.state)
+
+	override fun extractBackground(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+		if (minecraft?.level == null) super.extractBackground(context, mouseX, mouseY, partialTick)
 	}
 
 	override fun isPauseScreen(): Boolean = false

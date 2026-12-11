@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: F5/M5 Livid finder rules (pure, no Minecraft types, unit-tested in LividLogicTest).
- * LividSolver.kt reads the indicator blocks and entity snapshots each re-check and renders the result.
- *
- * Reference positions and colour table checked against established mods (no code copied; see CREDITS.md):
- * - wool at (5, 108, 43), player named "<Name> Livid";
- * - wool at (6, 109, 43), armour-stand tag "§<c>﴾ §<c>§lLivid ...", starts at red (Hockey) when the boss room is entered;
- * - pre-rework 1.8 arena: stained glass at (13, 107, 25), wait for blindness to end before reading, box the area under
- *    the matching tag.
  */
 package dev.ashtonite365.apex.features.dungeon
 

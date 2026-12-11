@@ -96,7 +96,6 @@ abstract class ManagedConfig(val name: String, val category: Category) : IDataHo
 
 	private val byName = LinkedHashMap<String, ManagedOption<*>>()
 	private val inOrder = ArrayList<ManagedOption<*>>()
-	private var openEditorRows: GuiAppender? = null
 
 	init {
 		require(everyHolder.getAll().none { it.name == name }) { "Duplicate name '$name' used for config" }
@@ -245,39 +244,10 @@ abstract class ManagedConfig(val name: String, val category: Category) : IDataHo
 
 	protected fun string(id: String, default: () -> String) = option(id, default, StringHandler(this))
 
-	fun reloadGui() = openEditorRows?.reloadables?.forEach { it() }
-
-	private class EditorScreen(context: GuiContext, private val back: Screen?) :
-		MoulConfigScreenComponent(Component.empty(), context, back) {
-		override fun onClose() {
-			val verdict = guiContext.onBeforeClose()
-			if (verdict != CloseEventListener.CloseAction.NO_OBJECTIONS_TO_CLOSE) return
-			Client.screen = back
-		}
-	}
-
 	fun getConfigEditor(parent: Screen? = null): Screen = AllConfigsGui.makeScreenFor(this, parent)
-
-	fun getOptionEditor(option: ManagedOption<*>, parent: Screen?): Screen {
-		var built: Screen? = null
-		val rows = GuiAppender(EDITOR_WIDTH, { checkNotNull(built) { "Screen Accessor called too early" } })
-		option.appendToGui(rows)
-		openEditorRows = rows
-		val header = RowComponent(
-			ApexButton(TextComponent("←"), action = { Client.screen = parent ?: AllConfigsGui.makeScreenFor(this) }),
-			TextComponent(MoulConfigPlatform.wrap(labelText)),
-		)
-		val scroller = RememberedScrollPanel("option:$name.${option.propertyName}", EDITOR_WIDTH, OPTION_HEIGHT, ColumnComponent(rows.panel))
-		val column = if (FeatureRisk.purpleBoxed(option)) ColumnComponent(header, TextComponent("⚠ " + FeatureRisk.HARD_HEADER), scroller)
-		else ColumnComponent(header, scroller)
-		return EditorScreen(GuiContext(CenterComponent(PanelComponent(column))), parent ?: AllConfigsGui.makeScreenFor(this)).also { built = it }
-	}
 
 	fun showConfigEditor(parent: Screen? = null) {
 		ScreenUtil.setScreenLater(getConfigEditor(parent))
 	}
 }
 
-private const val EDITOR_WIDTH = 400
-private const val EDITOR_HEIGHT = 300
-private const val OPTION_HEIGHT = 120

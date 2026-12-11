@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: the dungeon room the player stands in (rebuild-secret-finder-1020, 20 Oct 2026). Runs the one room
- * detection (SecretRooms.detect, the core hash + clay corner) on the live world over the room's cells from
- * RoomCornerFinder. A found room is kept per cell set for the rest of the run; an unknown or unplaced one is retried
- * every [RETRY_MS] (chunks still loading). Shared by the puzzle room frames, Breakable Walls and the Secrets
- * features. Cleared on world change. Logs "[ApexRoom]" once per room entry / outcome.
  */
 package dev.ashtonite365.apex.features.dungeon
 

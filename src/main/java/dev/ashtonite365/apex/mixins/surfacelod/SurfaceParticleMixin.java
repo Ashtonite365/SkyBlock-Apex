@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: while Apex Far Terrain runs a far block's client animation (features/render/farterrain/surface,
- * SurfaceParticles), its particles go straight to the particle engine (the game's own path drops anything more than
- * 32 blocks from the camera) with the Particles setting applied, and its sounds are not played. Outside that call
- * nothing changes.
  */
 package dev.ashtonite365.apex.mixins.surfacelod;
 

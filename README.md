@@ -1,6 +1,6 @@
 <!--
 SPDX-FileCopyrightText: 2023 Linnea Gräf <nea@nea.moe>
-SPDX-FileCopyrightText: 2026 Ashton (Ashtonite365)
+SPDX-FileCopyrightText: 2026 Ashtonite365
 
 SPDX-License-Identifier: CC0-1.0
 -->
@@ -94,7 +94,7 @@ Build steps (Java 25):
 ## License
 SkyBlock Apex is licensed **GPL-3.0-or-later** (full text in [LICENSE](./LICENSE)). It is a modified version of
 [Firmament](https://github.com/FirmamentMC/Firmament) by Linnea Gräf (nea89o) and the Firmament contributors, also
-GPL-3.0-or-later, modified by Ashton (Ashtonite365), 2026. See [NOTICE](./NOTICE), [LICENSES/](./LICENSES),
+GPL-3.0-or-later, modified by Ashtonite365, 2026. See [NOTICE](./NOTICE), [LICENSES/](./LICENSES),
 [third-party-licenses/](./third-party-licenses) and `REUSE.toml` for per-file licences.
 
 ### Licensing and contribution policy
@@ -119,6 +119,8 @@ features.
 - Everyone else listed in [CREDITS.md](./CREDITS.md) and in-game at `/apex credits`.
 
 ### Affiliation
+
+SkyBlock Apex is a modified version of Firmament, modified by Ashtonite365, 2026 (GPL-3.0-or-later).
 
 SkyBlock Apex is an unofficial, free fan-made mod based on Firmament (GPL-3.0-or-later; see CREDITS.md and NOTICE).
 It is not an official Minecraft product and is not approved by or associated with Mojang Studios or Microsoft, and it

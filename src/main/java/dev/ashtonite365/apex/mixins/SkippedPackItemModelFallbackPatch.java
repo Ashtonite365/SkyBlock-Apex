@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): when Hypixel's resource pack is skipped, items whose item_model
- * component points at a model that only exists in that pack would render as the missing (purple/black)
- * model. Fall back to the vanilla model of the item type instead. Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

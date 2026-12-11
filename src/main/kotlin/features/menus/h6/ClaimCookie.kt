@@ -55,3 +55,4 @@ class ClaimCookieView(screen: AbstractContainerScreen<*>) : HubView(screen, { Bo
 			?.let { dev.ashtonite365.apex.Apex.logger.warn(it) }
 	}
 }
+

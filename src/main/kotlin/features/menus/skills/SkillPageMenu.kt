@@ -2,6 +2,7 @@
 
 package dev.ashtonite365.apex.features.menus.skills
 
+import dev.ashtonite365.apex.util.stripSectionCodes
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import dev.ashtonite365.apex.annotations.Subscribe
@@ -63,13 +64,13 @@ object SkillPageParser {
 				lvl == inProgress -> LevelState.IN_PROGRESS
 				else -> LevelState.LOCKED
 			}
-			SkillLevel(lvl, s.slot, state, if (state == LevelState.IN_PROGRESS) SkillLore.progress(s.cleanLore) else null, SkillLore.rewards(s.cleanLore), s.name, s.lore)
+			SkillLevel(lvl, s.slot, state, if (state == LevelState.IN_PROGRESS) SkillLore.progress(s.cleanLore) else null, SkillLore.rewards(s.cleanLore), s.rawName, s.rawLore)
 		}.sortedBy { it.level }
 		if (levels.size < MIN_LEVELS) return null
 		val used = levels.map { it.slot }.toSet() + listOfNotNull(summary?.slot)
 		val extras = SkillLore.extras(slots, used)
 		val tipSlots = extras.map { it.second }.toSet() + listOfNotNull(summary?.slot)
-		val tips = slots.filter { it.slot in tipSlots }.associate { it.slot to (it.name to it.lore) }
+		val tips = slots.filter { it.slot in tipSlots }.associate { it.slot to (it.rawName to it.rawLore) }
 		return SkillPageModel(null, levels, SkillLore.nav(slots), extras, summary, label, tips)
 	}
 }
@@ -129,7 +130,7 @@ open class SkillPageView(screen: AbstractContainerScreen<*>) : SkillViewBase<Ski
 		shown.forEachIndexed { i, l ->
 			val tx = x + 8 + (i % cols) * (tw + gap); val ty = top + (i / cols) * (th + gap)
 			val col = when (l.state) { LevelState.UNLOCKED -> "§a"; LevelState.IN_PROGRESS -> "§e"; LevelState.LOCKED -> "§c" }
-			tile(ctx, mx, my, tx, ty, tw, th, l.slot, "$col${l.level}", if (shows("rewards")) l.rewards.firstOrNull() else null, null)
+			tile(ctx, mx, my, tx, ty, tw, th, l.slot, "$col${l.level}", if (shows("rewards")) l.rewards.firstOrNull()?.let { SkillLore.styledReward(it, l.lore) } else null, null)
 			if (levelTips && hovered(mx, my, tx, ty, tw, th)) hoveredLevel = l
 		}
 		var bx = x + 4
@@ -143,12 +144,19 @@ open class SkillPageView(screen: AbstractContainerScreen<*>) : SkillViewBase<Ski
 		navRow(ctx, mx, my, m.nav)
 
 		if (!screen.menu.carried.isEmpty) return
-		(hoveredLevel ?: hoveredGroup)?.let { l -> SkillLevelTips.show(ctx, font, SkillLevelTips.levelLines(m.label, l.level, l), mx, my, screen.width); return }
+
+		(hoveredLevel ?: hoveredGroup)?.let { l ->
+			val live = stacks[l.slot]?.takeIf { !it.isEmpty && l.name.isNotEmpty() && it.hoverName.string.stripSectionCodes() == l.name.stripSectionCodes() }
+			if (live != null) ctx.setComponentTooltipForNextFrame(font, dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(live, emptyList()), mx, my)
+			else SkillLevelTips.show(ctx, font, SkillLevelTips.levelLines(m.label, l.level, l), mx, my, screen.width)
+			return }
 
 		tipSlot?.let { s ->
 			val tip = m.tips[s]
 			val label = m.extras.firstOrNull { it.second == s }?.first ?: m.label
-			SkillLevelTips.show(ctx, font, SkillLevelTips.itemLines(tip?.first ?: "§f$label", tip?.second), mx, my, screen.width)
+			val live = stacks[s]?.takeIf { !it.isEmpty }
+			if (live != null) ctx.setComponentTooltipForNextFrame(font, dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(live, emptyList()), mx, my)
+			else SkillLevelTips.show(ctx, font, SkillLevelTips.itemLines(tip?.first ?: "§f$label", tip?.second), mx, my, screen.width)
 		}
 	}
 }

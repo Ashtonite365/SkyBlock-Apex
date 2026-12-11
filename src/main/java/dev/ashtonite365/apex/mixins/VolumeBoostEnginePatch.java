@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): per-category volume boost up to 300% (MiscExtras). Original implementation.
- * 1) SoundEngine.calculateVolume clamps each sound to 1.0; the boost multiplies its result.
- * 2) OpenAL clamps source gain to AL_MAX_GAIN (default 1.0); Channel.setVolume raises it to match and
- *    sanitises the gain so no NaN/negative/oversized value reaches OpenAL.
  */
 package dev.ashtonite365.apex.mixins;
 

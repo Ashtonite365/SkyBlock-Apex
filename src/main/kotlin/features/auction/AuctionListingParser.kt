@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * APEX-26.3 PORT: data model and lore parser for a future fancy auction house browser .
- * Original implementation written for this port; no code copied. No GUI yet.
  */
 package dev.ashtonite365.apex.features.auction
 

@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures in Apex Far Terrain (Render setting "Connected textures in far terrain", off by
- * default). The far mesher always tessellates a block's plain model; when the setting is on, each plain quad of a
- * connecting block is given its tile here, with neighbours read from far terrain's own recorded blocks (never the live
- * world). One instance per region build, used only by the thread that runs the build: no shared mutable state.
  */
 package dev.ashtonite365.apex.features.render.connected
 

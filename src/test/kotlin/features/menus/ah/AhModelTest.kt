@@ -235,7 +235,7 @@ class AhTileCountsViewsTest {
 	fun viewTooltipsParse() {
 		assertEquals("3", C.parse(listOf("Claim all your ended auctions.", "You have 3 items to claim")))
 		assertEquals("2/14", C.parse(listOf("Set up a new auction.", "Auctions: 2/14")))
-		assertEquals("5", C.parse(listOf("Seller: Ashton", "Bids: 5", "Starting bid: 1,000 coins")))
+		assertEquals("5", C.parse(listOf("Seller: Jordan", "Bids: 5", "Starting bid: 1,000 coins")))
 		assertNull(C.parse(listOf("Price: 1,500,000 coins", "Click to edit")))
 		assertNull(C.parse(listOf("Duration: 6 Hours")))
 	}

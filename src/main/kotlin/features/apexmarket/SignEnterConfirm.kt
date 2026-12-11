@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): Enter confirms sign. Pressing Enter in a bazaar/AH price or amount sign closes the
- * sign (which submits it, exactly like clicking Done). Only reacts to your own keypress; never automatic.
- * The search sign is already replaced by SignSearchScreen; Apex never fills amount or price signs, so this
- * covers every remaining vanilla sign.
  */
 package dev.ashtonite365.apex.features.apexmarket
 

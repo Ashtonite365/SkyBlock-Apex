@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): max-buy helper. On a bazaar product page it shows how many you can afford at the
- * instant-buy price (purse from the scoreboard) and how many fit in your inventory. Optionally pre-fills
- * that number into the "How many do you want?" amount sign as text only; it is never submitted.
  */
 package dev.ashtonite365.apex.features.apexmarket
 
@@ -13,7 +9,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen
 import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.events.ScreenChangeEvent
 import dev.ashtonite365.apex.events.ScreenRenderPostEvent
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.mixins.accessor.AccessorSignEditScreen
 import dev.ashtonite365.apex.repo.HypixelStaticData
 import dev.ashtonite365.apex.repo.ItemNameLookup
@@ -74,9 +70,9 @@ object MaxBuy {
 		val s = ApexFormatters::compactNumber
 		val lines = listOf("§lMax buy", "§7Afford: §6${s(r.second.toDouble())}", "§7Carry: §f${s(r.third.toDouble())}",
 			"§7Max: §a${s(minOf(r.second, r.third).toDouble())}")
-		val acc = screen as AccessorHandledScreen
-		val x = acc.x_Apex + acc.backgroundWidth_Apex + 3
-		val y = acc.y_Apex + acc.backgroundHeight_Apex - lines.size * 10 - 6
+		val acc = screen as ContainerScreenAccess
+		val x = acc.apexLeft + acc.apexImageWidth + 3
+		val y = acc.apexTop + acc.apexImageHeight - lines.size * 10 - 6
 		val w = lines.maxOf { Client.font.width(it) } + 8
 		event.drawContext.fill(x, y, x + w, y + lines.size * 10 + 6, 0xE0202020.toInt())
 		lines.forEachIndexed { i, l -> event.drawContext.text(Client.font, l, x + 4, y + 4 + i * 10, 0xFFFFFFFF.toInt()) }

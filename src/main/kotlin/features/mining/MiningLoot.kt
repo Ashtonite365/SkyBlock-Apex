@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): mining loot/profit trackers (corpse, fossil excavation, Crystal Nucleus,
- * ghost coins), drill lore compaction, precision-mining spot and carpet highlighter. Inspired by and
- * feature descriptions only. Original implementation, no code copied.
  */
 package dev.ashtonite365.apex.features.mining
 

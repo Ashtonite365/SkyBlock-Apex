@@ -47,7 +47,7 @@ class SkillLevelTipsTest {
 				"skill-page-runecrafting-64", "skill-page-social-68", "skill-page-taming-66")) {
 			val d = RealDumpFixtures.load(n); val m = SkillPageParser.parse(d.title, d.slots)!!
 			assertTrue(m.levels.isNotEmpty(), n)
-			for (l in m.levels) assertEquals(d.slots.first { it.slot == l.slot }.lore, SkillLevelTips.levelLines(m.label, l.level, l).drop(1), "$n ${l.level}")
+			for (l in m.levels) assertEquals(d.slots.first { it.slot == l.slot }.lore.map(dev.ashtonite365.apex.features.menus.support.MenuText::dropRequires)  , SkillLevelTips.levelLines(m.label, l.level, l).drop(1), "$n ${l.level}")
 		}
 	}
 

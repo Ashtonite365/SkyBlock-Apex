@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, surface column extraction (pure Kotlin, unit-tested).
- * Reads a chunk (plus a one-block border from its loaded neighbours) through [ColumnReader] and keeps every block
- * with a face toward open air, at any depth (several runs per column, hidden spans between them), plus the single
- * underside block of a solid mass over the void too thick for the flood range. See LOD-DESIGN.md, section 1.1.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

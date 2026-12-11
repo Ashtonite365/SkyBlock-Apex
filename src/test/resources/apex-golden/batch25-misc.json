@@ -1626,12 +1626,12 @@
       "out": "[chat-emotes] [PARTY, GUILD, PRIVATE, COOP]"
     },
     {
-      "in": "parse|Party > [MVP+] Ashton: hello",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=hello)"
+      "in": "parse|Party > [MVP+] Jordan: hello",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=hello)"
     },
     {
-      "in": "parse|P > Ashton: hi",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=hi)"
+      "in": "parse|P > Jordan: hi",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=hi)"
     },
     {
       "in": "parse|Guild > [VIP] Bob [Officer]: yo",
@@ -1650,19 +1650,19 @@
       "out": "Incoming(channel=COOP, name=Carl, message=coop msg)"
     },
     {
-      "in": "parse|Party > [302] ♲ [MVP+] Ashton ⚒: with emblem",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=with emblem)"
+      "in": "parse|Party > [302] ♲ [MVP+] Jordan ⚒: with emblem",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=with emblem)"
     },
     {
-      "in": "parse|Party > Ashton:no space",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=no space)"
+      "in": "parse|Party > Jordan:no space",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=no space)"
     },
     {
-      "in": "parse|Party > Ashton: ",
-      "out": "Incoming(channel=PARTY, name=Ashton, message= )"
+      "in": "parse|Party > Jordan: ",
+      "out": "Incoming(channel=PARTY, name=Jordan, message= )"
     },
     {
-      "in": "parse|Party > Ashton:",
+      "in": "parse|Party > Jordan:",
       "out": "null"
     },
     {
@@ -1670,8 +1670,8 @@
       "out": "Incoming(channel=GUILD, name=Bob, message=x)"
     },
     {
-      "in": "parse|Party > [MVP+]Ashton: tight rank",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=tight rank)"
+      "in": "parse|Party > [MVP+]Jordan: tight rank",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=tight rank)"
     },
     {
       "in": "parse|Party > ThisNameIsWayTooLongForMC: x",
@@ -1682,32 +1682,32 @@
       "out": "null"
     },
     {
-      "in": "parse|Party > [12345] Ashton: lvl5",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=lvl5)"
+      "in": "parse|Party > [12345] Jordan: lvl5",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=lvl5)"
     },
     {
-      "in": "parse|party > Ashton: lower",
+      "in": "parse|party > Jordan: lower",
       "out": "null"
     },
     {
-      "in": "parse| Party > Ashton: lead space",
+      "in": "parse| Party > Jordan: lead space",
       "out": "null"
     },
     {
-      "in": "parse|Party > Ashton: a: b: c",
-      "out": "Incoming(channel=PARTY, name=Ashton, message=a: b: c)"
+      "in": "parse|Party > Jordan: a: b: c",
+      "out": "Incoming(channel=PARTY, name=Jordan, message=a: b: c)"
     },
     {
       "in": "parse|Co-op > [123] Ⓑ Carl: emb",
       "out": "Incoming(channel=COOP, name=Carl, message=emb)"
     },
     {
-      "in": "parse|From Ashton: !warp",
-      "out": "Incoming(channel=PRIVATE, name=Ashton, message=!warp)"
+      "in": "parse|From Jordan: !warp",
+      "out": "Incoming(channel=PRIVATE, name=Jordan, message=!warp)"
     },
     {
-      "in": "parse|Guild > Ashton: :star:",
-      "out": "Incoming(channel=GUILD, name=Ashton, message=:star:)"
+      "in": "parse|Guild > Jordan: :star:",
+      "out": "Incoming(channel=GUILD, name=Jordan, message=:star:)"
     },
     {
       "in": "parse|",

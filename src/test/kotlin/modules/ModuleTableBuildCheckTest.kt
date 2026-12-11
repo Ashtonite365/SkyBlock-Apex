@@ -74,12 +74,12 @@ class ModuleTableBuildCheckTest {
 		assertTrue(table.modules.all { it.category.isNotEmpty() }, "every module has a category")
 	}
 
-	@Test fun ashtonItemsAreFlagged() {
+	@Test fun jordanItemsAreFlagged() {
 
 		for (key in listOf("puzzle-solvers.lost-adventurer", "hide-players", "jade-integration"))
-			assertTrue(table.byKey[key]?.askAshton == true, "$key should be marked ask=ashton")
+			assertTrue(table.byKey[key]?.askMaintainer == true, "$key should be marked ask=jordan")
 
 		for (key in listOf("plus-garden-warps", "garden-tools.no-break"))
-			assertTrue(table.byKey[key]?.askAshton == false, "$key was decided by Ashton and should not be ask=ashton")
+			assertTrue(table.byKey[key]?.askMaintainer == false, "$key was decided by Jordan and should not be ask=jordan")
 	}
 }

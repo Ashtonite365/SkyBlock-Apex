@@ -1,4 +1,4 @@
-SYNTHETIC fixture (NOT a real dump). Derived from the real loadouts-p1.txt (ashpc-menudump-0922.log id=11) with:
+SYNTHETIC fixture (NOT a real dump). Derived from the real loadouts-p1.txt (client-menudump-0922.log id=11) with:
 - slot 14 "Loadout 1" given set items and an assumed "Currently equipped!" active marker (Hypixel's real wording UNVERIFIED),
 - slot 15 "Loadout 2" given one set item (ready, not active),
 - slot 28 (Belt) emptied to test the empty-role placeholder,

@@ -1,19 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, baked light levels for far terrain (pure Kotlin, unit-tested).
- *
- * The far-terrain mesh stores vanilla light coordinates per vertex (sky level and block level, 0..15) and the game's
- * live lightmap turns them into colour every frame, exactly like its own terrain: night, sunrise, rain, lightning,
- * night vision and the gamma setting all follow without re-meshing. This file estimates the two levels from stored
- * surface data alone:
- *
- *  * Sky light: 15 straight under open sky; minus the dampening of every see-through block above (leaves, water: 1
- *    each); 0 under anything opaque or hidden ground. Positions under a cover borrow from the nearest open column on
- *    the same height, losing one level per block (an overhang's underside, a doorway), like vanilla's spread.
- *  * Block light: a flood fill from every stored emitter (torch, lantern, glowstone, lava...) through air and
- *    see-through blocks, losing at least one level per block, stopped by opaque blocks and hidden ground. Emitters the
- *    surface store does not hold (buried, inside a sealed room) do not count.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

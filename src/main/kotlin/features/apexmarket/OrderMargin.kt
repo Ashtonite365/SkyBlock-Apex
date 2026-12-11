@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): margin summary across your open bazaar orders (from the BazaarOrders tracker).
- * Buy orders: coins locked plus the projected margin if flipped at today's best sell offer after tax.
- * Sell offers: proceeds after tax, and profit where FlipHistory knows what you paid (FIFO cost basis).
- * Shown at the end of `/apex bzorders` and as a line in the orders HUD. Display only.
  */
 package dev.ashtonite365.apex.features.apexmarket
 

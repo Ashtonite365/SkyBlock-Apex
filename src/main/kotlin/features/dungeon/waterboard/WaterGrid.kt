@@ -1,22 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Water Board grid and steady-state water flow. Written from scratch for SkyBlock Apex from the
- * vanilla water rules; no code or data from any other mod. Pure (no Minecraft classes).
- *
- * The whole board is a 2D array (u = column from the left as seen from the room, v = row from the bottom):
- * - value layer: 0 = water can't pass, 1 = water can pass (empty), 2 = water is there now;
- * - letter layer: the switchable (gate) blocks, one letter per block type. Lowercase = open (water passes, value 1
- *   or 2), uppercase = closed (value 0). Flipping a gate's lever swaps the case of every cell with its letter.
- *
- * Water rules (vanilla Java/Bedrock water, checked against the 30 Oct dump where flowing water shows levels 1..6 one
- * per block away from a falling column):
- * - Water that has an open cell below it falls into it; falling water lands with full strength again.
- * - Only water that cannot fall spreads sideways (a source on the inlet also spreads while above a drop, as vanilla).
- * - Sideways it loses one level per block: [FLOW_LIMIT] = 7 blocks out from the landing cell (8 wide with it).
- * - It only spreads towards the nearest drop: each side is searched up to [SLOPE_DISTANCE] = 4 blocks for an open
- *   cell with an open cell below; only the side(s) with the shortest distance get water; no drop on either side = both.
- * Flow starts from every value-2 cell and marks each cell it reaches 2. Below the bottom row water falls off the board.
  */
 package dev.ashtonite365.apex.features.dungeon.waterboard
 

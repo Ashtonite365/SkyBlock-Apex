@@ -1,4 +1,5 @@
 #SPDX-FileCopyrightText: 2024 Linnea Gräf <nea@nea.moe>
+#
 #SPDX-License-Identifier: CC0-1.0
 
 version = 1
@@ -12,17 +13,21 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 SPDX-FileCopyrightText = ["Linnea Gräf <nea@nea.moe>", "Firmament Contributors"]
 
 [[annotations]]
+# Our textures (original, see CREDITS.md "SkyBlock Apex style textures"); third-party and unknown-origin PNGs are
+# overridden by the more specific annotations further down.
 path = ["src/main/resources/**/*.png", "src/main/resources/**/*.mcmeta"]
 SPDX-License-Identifier = "CC-BY-4.0"
 SPDX-FileCopyrightText = ["2026 Ashtonite365"]
 
 [[annotations]]
+# MoulConfig's own GUI assets (shaded with the library into the jar).
 path = ["**/assets/moulconfig/**"]
 precedence = "override"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
 SPDX-FileCopyrightText = ["MoulConfig contributors (NotEnoughUpdates/MoulConfig)"]
 
 [[annotations]]
+# TODO(licence): rarity tooltip sprites - origin unknown; NOT confirmed as ours. Find the source or redraw them.
 path = ["src/main/resources/assets/apex/textures/gui/sprites/tooltip/rarity/**"]
 precedence = "override"
 SPDX-License-Identifier = "LicenseRef-Unverified"
@@ -93,6 +98,7 @@ path = ["src/main/kotlin/features/kit/**", "src/main/kotlin/util/kit/**", "src/m
 SPDX-License-Identifier = "GPL-3.0-or-later AND BSD-3-Clause"
 SPDX-FileCopyrightText = ["Firmament Contributors", "2025 odtheking (Odin)"]
 
+# Settings rewrite credits review (H4): annotations for vendored and ported third-party code.
 [[annotations]]
 path = ["src/vendor/jarvis/**"]
 SPDX-License-Identifier = "LGPL-3.0-or-later"
@@ -105,6 +111,8 @@ SPDX-License-Identifier = "MIT"
 SPDX-FileCopyrightText = ["hannibal2 and the SkyHanni-REPO contributors"]
 
 [[annotations]]
+# SkyHanni ports: LGPL-2.1 code converted to the GNU GPL under LGPL-2.1 section 3 (see NOTICE), so these files are
+# GPL-3.0-or-later as a whole; SkyHanni's copyright is kept.
 path = ["src/main/kotlin/features/plus/**", "src/main/kotlin/util/plus/**"]
 SPDX-License-Identifier = "GPL-3.0-or-later"
 SPDX-FileCopyrightText = ["Firmament Contributors", "hannibal002 & SkyHanni contributors"]
@@ -125,6 +133,7 @@ SPDX-License-Identifier = "CC0-1.0"
 SPDX-FileCopyrightText = ["Apex Contributors"]
 
 [[annotations]]
+# Third-party licence texts and copyright lines (packed into META-INF/apex/LICENSES/); each file names its own licence.
 path = ["third-party-licenses/LICENSE-SkyblockAddons.txt", "third-party-licenses/LICENSE-minecraft-data.txt", "third-party-licenses/LICENSE-MixinExtras.txt", "third-party-licenses/LICENSE-HypixelModAPI.txt"]
 SPDX-License-Identifier = "MIT"
 SPDX-FileCopyrightText = ["2021 Biscuit Development", "2015-present PrismarineJS contributors", "2022-present LlamaLad7", "2024 Hypixel Inc."]
@@ -150,13 +159,19 @@ SPDX-License-Identifier = "CC0-1.0"
 SPDX-FileCopyrightText = ["Apex Contributors"]
 
 [[annotations]]
+# Hypixel's own SkyBlock resource pack: a trimmed reference copy kept in the source tree for tests only. NOT packed
+# into any jar (every build downloads the pack from Hypixel at runtime, see NOTICE). Never published.
 path = ["reference/hypixel_skyblock-trimmed/**"]
 precedence = "override"
 SPDX-License-Identifier = "LicenseRef-Hypixel-SkyBlock-Pack"
 SPDX-FileCopyrightText = "2026 Hypixel Inc."
 
 [[annotations]]
+# Fast Travel map image (31 Oct 2026): the Lotus Atoll region (x 130-211, y 643-719) is our own drawing, generated
+# by tools/fast-travel-map/gen_atoll_patch.py (CC-BY-4.0, Ashtonite365). The rest of the image is the old map supplied
+# by the maintainer, whose original source is still unconfirmed; it is NOT claimed as ours. The old file was removed
+# from the source tree on 1 Nov 2026 and is kept privately (not in the source repo or the jar).
 path = ["src/main/resources/assets/apex/textures/gui/apex/fast_travel_map.png"]
 precedence = "override"
 SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-Unverified"
-SPDX-FileCopyrightText = ["2026 Ashtonite365 (Lotus Atoll region)", "Unconfirmed source (rest of the old map, supplied by Ashton)"]
+SPDX-FileCopyrightText = ["2026 Ashtonite365 (Lotus Atoll region)", "Unconfirmed source (rest of the old map, supplied by the maintainer)"]

@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): solid textured menus (style idea only, see CREDITS.md). Original implementation.
  */
 package dev.ashtonite365.apex.features.misc
 

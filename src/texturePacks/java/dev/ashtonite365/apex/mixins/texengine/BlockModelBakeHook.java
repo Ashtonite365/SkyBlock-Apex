@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: block replacement models are baked alongside the game's, and baking only counts as
- * done once they are (SPEC §2.7.2 step 4).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

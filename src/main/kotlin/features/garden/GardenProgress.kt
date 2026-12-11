@@ -13,7 +13,7 @@ import dev.ashtonite365.apex.events.HudRenderEvent
 import dev.ashtonite365.apex.events.ItemTooltipEvent
 import dev.ashtonite365.apex.events.ScreenRenderPostEvent
 import dev.ashtonite365.apex.events.TickEvent
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.repo.RepoConstants
 import dev.ashtonite365.apex.util.Alerts
 import dev.ashtonite365.apex.util.ApexFormatters
@@ -348,9 +348,9 @@ object GardenProgress {
 		if (screen.title.bareText.trim() != "Composter") return
 		val widget = TabListAPI.getWidgetLines(TabListAPI.WidgetName.COMPOSTER).map { it.bareText.trim() }.filterNot { it.isEmpty() }
 		if (widget.isEmpty()) return
-		val frame = screen as AccessorHandledScreen
-		val left = frame.x_Apex + frame.backgroundWidth_Apex + 4
-		val top = frame.y_Apex
+		val frame = screen as ContainerScreenAccess
+		val left = frame.apexLeft + frame.apexImageWidth + 4
+		val top = frame.apexTop
 		val width = 8 + widget.maxOf { Client.font.width(it) }
 		HudStyle.drawBackground(event.drawContext, left, top, left + width, top + 6 + 10 * widget.size)
 		var y = top + 4

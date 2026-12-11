@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, sub-allocator for the shared far-terrain vertex buffer (pure Kotlin, unit-tested).
- *
- * Hands out ranges of a linear space measured in units (far terrain: vertices). Free space is a list of
- * [start, length) blocks kept sorted by start in two plain int arrays; allocation takes the smallest block that fits
- * (best fit, which keeps big blocks for big meshes), freeing merges a block with its free neighbours on both sides, so
- * the list never holds two touching blocks. Growing the space adds to the end (merged with a free tail). No objects
- * per allocation and none per call: the caller keeps (offset, size). Written for Apex from the textbook free-list
- * technique; not thread-safe (render thread only).
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

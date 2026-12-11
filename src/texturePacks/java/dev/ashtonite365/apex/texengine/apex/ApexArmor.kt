@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: armour looks chosen by SkyBlock id (SPEC §2.6) and legacy armour texture paths.
  */
 package dev.ashtonite365.apex.texengine.apex
 

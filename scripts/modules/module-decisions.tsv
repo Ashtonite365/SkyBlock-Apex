@@ -2,7 +2,7 @@
 # Phase O tag decisions: the one hand-edited source of module and option tags (DESIGN.md 2-3, DECISIONS-coding-0355).
 # Edit this file, then run: python3 scripts/gen_module_table.py  (writes src/main/resources/assets/apex/modules/modules.tsv).
 # kind: module | core | excluded | option | screen.  tag: allowed | red | purple.  rule: DESIGN.md 2.1 codes.
-# ask: 'ashton' = a reversible default that still needs Ashton (DESIGN.md 9.1).  deps: comma-separated module ids (step O2).
+# ask: 'maintainer' = a reversible default that still needs the maintainer (DESIGN.md 9.1).  deps: comma-separated module ids (step O2).
 # master: the option that is the module switch (Q17) when it is not named enabled/enable/enabled-toggle; empty = auto.
 key	kind	category	tag	rule	deps	master	ask	note
 ability-cooldowns	module	Timers	allowed	A0				
@@ -49,7 +49,7 @@ core-misc	module	Miscellaneous > Misc	allowed	A0
 credits	core	Credits	allowed	A0				
 crimson-isle	module	Miscellaneous > Crimson Isle	allowed	A0				mixed: own row allowed, options tagged (DESIGN 3.3)
 crystal-hollows-chests	module	Mining	red	R1				
-crystal-hollows-minimap	module	Mining	red	C1				Page: "Ashton: kept, soft gray"
+crystal-hollows-minimap	module	Mining	red	C1				Page: "Maintainer: kept, soft gray"
 crystal-hollows-overlay	module	Mining	allowed	A0				
 crystal-hollows-waypoints	module	Mining	allowed	A0				
 custom-menu-accessory-thaumaturgy	module	Custom Menus	allowed	A6				
@@ -178,7 +178,7 @@ gap-misc	module	Miscellaneous > Misc	allowed	A0
 garden-tools	module	Farming	allowed	A0				mixed: own row allowed, options tagged (DESIGN 3.3); (no-break, Q6 default); red: sensitivity-reducer
 great-spook	module	Miscellaneous > Events	allowed	A0				
 gyro-wand-ring	module	Miscellaneous > Render	allowed	A0				
-hide-players	module	Miscellaneous > Render	allowed	A1			ashton	not on the Page (7d3fd849); Q9 rule-derived; newly tagged
+hide-players	module	Miscellaneous > Render	allowed	A1			maintainer	not on the Page (7d3fd849); Q9 rule-derived; newly tagged
 hide-weather	module	Miscellaneous > Render	allowed	A0				
 hotbar-storage-selector	module	GUI	red	C2				Page: one key press sends one command. Q6 default: Page call kept
 hotf-whispers	module	Miscellaneous > Foraging	allowed	A0				
@@ -228,7 +228,7 @@ plus-chat-compact	module	Miscellaneous > Chat	allowed	A0
 plus-chat-extras	module	Miscellaneous > Chat	allowed	A0				
 plus-data	core	Miscellaneous > Misc	allowed	A0				
 plus-events	module	Miscellaneous > Events	allowed	A0				
-plus-garden-warps	module	Farming	red	C2				Q5: red, off by default (Ashton confirmed 28 Oct 09:43)
+plus-garden-warps	module	Farming	red	C2				Q5: red, off by default
 plus-lore	module	Miscellaneous > Misc	allowed	A0				
 plus-misc	module	Miscellaneous > Misc	allowed	A0				
 plus-plots	module	Farming	allowed	A0				
@@ -287,6 +287,7 @@ skill-overlay	module	HUD	allowed	A0
 skyblock-chat-filters	module	Miscellaneous > Chat	allowed	A0				
 slayer-overlay	module	Miscellaneous > Slayers	allowed	A0				
 slot-locking	module	GUI	allowed	A0				
+sounds	module	Sounds	allowed	A0				
 solid-menus	module	GUI	allowed	A0				
 spirit-bear-timer	module	Timers	allowed	A0				
 stack-size-numbers	module	GUI	allowed	A0				
@@ -301,7 +302,7 @@ terminal-solver	module	Dungeons	allowed	A0				mixed: own row allowed, options ta
 terracotta-timer	module	Timers	allowed	A0				
 timers-overlay	module	Timers	allowed	A0				
 timer-boards	core	Timers	allowed	A0				
-toolkit-key	module	GUI	allowed	A5				Ashton 29 Oct 01:23: one press = one vanilla action (select slot, or one normal right-click)
+toolkit-key	module	GUI	allowed	A5				one press = one vanilla action (select slot, or one normal right-click)
 treecapitator	module	Timers	allowed	A0				
 trevor	module	Farming	allowed	A0				
 value-protection	module	GUI	allowed	A0				
@@ -317,10 +318,12 @@ world-lines	core	Miscellaneous > Render	allowed	A0
 ah-price-tools.lbin-minus-one	option		red	C2				Page: types a value into a sign. Q6 default: Page call kept
 auto-completions.prevent-early-commands	option		allowed	A4				Page says red; Q3 default: Allowed (17:14 group rule is later)
 auto-completions.transfer-cooldown	option		allowed	A4				code FeatureRisk has SOFT: fix
-bang-shortcuts.dm-invite-prompt	option		allowed	A0				Ashton 29 Oct: local click line only; /p invite is sent once per click, never on its own
-bang-shortcuts.others-prompts	option		allowed	A0				Ashton 29 Oct 01:25: local click lines only, rate-limited; each click sends one command, nothing on its own
+bang-shortcuts.dm-invite-prompt	option		allowed	A0				local click line only; /p invite is sent once per click, never on its own
+bang-shortcuts.others-prompts	option		allowed	A0				local click lines only, rate-limited; each click sends one command, nothing on its own
 breakable-walls.superboom	option		purple	P1				
 breakable-walls.through-walls	option		purple	P1				
+chat-notifications	module	Miscellaneous > Chat	allowed	A0				chatnotif-1104: chat-line titles/sounds, display only
+chat-notifications.egg-share-prompt	option		allowed	A0				local click line only; one click sends one /pc, never on its own
 crimson-isle.sulphur-skitter-box	option		red	R1				box around the sponge-block area (SulphurSkitterBox.kt:24)
 custom-chat-commands	screen	Miscellaneous > Chat	red	C2				Q8 default: keep red; screen entry attached to the Chat category (no holder)
 dungeon-extras.nearest-door-highlight	option		allowed	A3				Q1 default: doors through walls Allowed (16:21, latest); Page red, 16:14 purple
@@ -328,21 +331,21 @@ dungeon-extras.nearest-door-path	option		allowed	A1
 dungeon-secrets.chests-through-walls	option		red	R1				
 dungeon-secrets.crypts-through-walls	option		red	R1				
 dungeon-secrets.minibosses-through-walls	option		allowed	A3				
-dungeon-secrets.wayfinder	option		red	R1				Q4 default: Ashton named the secret wayfinder (16:14), keeps red
-dungeon-splits.auto-extra-stats	option		red	C1				Page: "Ashton: Auto show extra stats, red"
+dungeon-secrets.wayfinder	option		red	R1				Q4 default: the maintainer named the secret wayfinder, keeps red
+dungeon-splits.auto-extra-stats	option		red	C1				Page: "Maintainer: Auto show extra stats, red"
 experimentation-table.block-wrong-clicks	option		purple	P2				
 f7-devices.arrow-align	option		allowed	A2				
 f7-devices.arrow-align-block-wrong	option		purple	P3				
 f7-devices.simon-says	option		allowed	A2				
 f7-devices.simon-says-block-wrong	option		purple	P2				
-garden-tools.no-break	option		purple	P2				Page Allowed; Q6: click blocker stays purple (Ashton confirmed 28 Oct 09:43)
+garden-tools.no-break	option		purple	P2				Page Allowed; Q6: click blocker stays purple
 garden-tools.phantomleaf-solver	option		allowed	A2				Page red; Q4 default: display solver, Allowed (16:21 rule)
 garden-tools.sensitivity-reducer	option		red	C2				Page: changes mouse input. Q6 default: Page call kept
 hunting-risky.beacon-solver	option		allowed	A2				
 hunting-risky.hidden-mob-finder	option		red	R2				
 hunting-risky.temple-solver	option		allowed	A2				
 hypixel-resource-pack.skip-pack	option		red	C2				Page: tells the server the pack loaded when it did not. Q6 default: Page call kept
-king-relics.beacon	option		red	C1				Page: "Ashton: through-walls" (cauldron beacon)
+king-relics.beacon	option		red	C1				Page: "Maintainer: through-walls" (cauldron beacon)
 kuudra-info.pile-waypoints	option		allowed	A1				Page red; Q4 default: waypoints, Allowed (16:21 rule)
 kuudra-info.pre-alert	option		red	C2				Page: alert is local only now. Q6 default: Page call kept
 kuudra-supplies.drop-waypoints	option		allowed	A1				Page red; Q4 default: waypoints, Allowed (16:21 rule)
@@ -356,13 +359,19 @@ mining-risky.ladder-locator	option		red	R1
 mining-solvers.gemstone-waypoints	option		red	R1				gemstone blocks through walls
 plus-seasonal.treasure-highlight	option		red	R4				
 puzzle-solvers.leap-quadrants	option		red	C2				Page: red; it is a replacement menu that forwards the click 1:1, which A6 makes Allowed. Q6 default: Page call kept
-puzzle-solvers.lost-adventurer	option		allowed	C1			ashton	Q7: code behaviour kept (FORCED_OFF) although the Page says Allowed
-puzzle-solvers.spirit-leap-keybinds	option		allowed	C1				Page: "Ashton: Spirit Leap keybind, allowed"; code FeatureRisk has HARD: fix
+puzzle-solvers.lost-adventurer	option		allowed	C1			maintainer	Q7: code behaviour kept (FORCED_OFF) although the Page says Allowed
+puzzle-solvers.spirit-leap-keybinds	option		allowed	C1				Page: "Maintainer: Spirit Leap keybind, allowed"; code FeatureRisk has HARD: fix
 rift-misc.ubik-quick-close	option		red	C2				Page: closes the menu for you. Q6 default: Page call kept
 shadow-assassin-finder.invisible-mobs	option		red	R2				
 terminal-solver.block-wrong-clicks	option		purple	P2				
-terminal-solver.first-click-protection	option		allowed	C1				Ashton 28 Oct 09:43: allowed, no box (overrides the 08:50 purple default)
+terminal-solver.first-click-protection	option		allowed	C1				allowed, no box (overrides the 08:50 purple default)
 wither-dragons.boxes	option		allowed	A3				Page red; Q4 default: mobs through walls, Allowed (16:21 rule)
 custom-skyblock-textures	module	Miscellaneous > Render	allowed	A1				Page: Custom SkyBlock Item Textures, allowed (Textures)
-jade-integration	module	Miscellaneous > General	allowed	A0			ashton	not on the Page; compat (Jade tooltips), Q9 rule-derived; newly tagged
+hoppity-egg-scan	module	Miscellaneous > Events	red	R1				eggscan-1104: egg heads through walls (ESP), off by default
+dungeon-score.crypts-party-message	option		red	C1				chatnotif-1104: sends a party message by itself; off by default
+dungeon-score.mimic-party-message	option		red	C1				chatnotif-1104: sends a party message by itself; off by default
+dungeon-score.prince-party-message	option		red	C1				chatnotif-1104: sends a party message by itself; off by default
+dungeon-score.score-party-message	option		red	C1				chatnotif-1104: sends a party message by itself; off by default
+dungeon-score.score-share-prompt	option		allowed	A0				local click line only; one click sends one /pc, never on its own
+jade-integration	module	Miscellaneous > General	allowed	A0			maintainer	not on the Page; compat (Jade tooltips), Q9 rule-derived; newly tagged
 terminal-simulator	module	Dungeons	allowed	A0				Page: Terminal simulator (feat:termsim), allowed

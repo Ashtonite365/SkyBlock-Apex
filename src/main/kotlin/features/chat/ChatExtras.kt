@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): chat timestamps, /apex remindme reminders, rare-drop banner and
- * price alerts. Ideas from other mods' feature descriptions only
- * (see CREDITS.md; nothing copied). Original implementation.
  */
 package dev.ashtonite365.apex.features.chat
 
@@ -64,6 +60,7 @@ object ChatExtras {
 		if (!TConfig.rareDropBanner) return
 		val (tier, item) = rareDrop(event.bareText) ?: return
 		if (tier == "RARE") return
+		if (ChatNotifications.TConfig.rareDye && item.contains(" Dye")) return
 		Alerts.show(Component.literal("§d§l$tier DROP! §r§f$item"), 3.seconds)
 	}
 

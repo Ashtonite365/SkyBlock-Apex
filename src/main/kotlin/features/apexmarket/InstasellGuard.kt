@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): instasell guard. Original implementation. Blocks a click on "Sell Instantly" (and
- * "Sell Inventory/Sacks Now") once when the instant-sell price is far below the best sell offer or the total
- * is large; you must click again within a few seconds to go through. It never clicks for you.
- * ⚠ ban-risk: it changes how your clicks reach the server, so it is a riskyToggle (off by default, one-time
- * disclaimer), per the project rule for anything that intercepts inputs.
  */
 package dev.ashtonite365.apex.features.apexmarket
 

@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, where the game can be drawing, measured from what it has loaded and what it
- * really drew (pure Kotlin, unit-tested).
- *
- * Far terrain never reads the game's render-distance setting (nor the server's view distance, nor the chunk storage
- * radius derived from them). The game cannot draw a chunk it has not loaded, and its drawn list says exactly what it
- * drew, so everything the hand-off needs is measured here instead:
- *  * [extent]: how far (Chebyshev, chunks) loaded chunks reach around the camera's chunk; the hand-off box
- *    (SurfaceHandoffGrid) and the forget radius of the hand-off state;
- *  * [loadedRadius]: the largest rounded disc around the camera's chunk whose chunks are all loaded;
- *  * [drawnReach]: how far out the game drew over the last few seconds (SurfaceDrawnList.frameReach);
- *  * [radius]: the radius the prediction geometry uses where no exact per-frame answer exists (the pre-draw band of a
- *    renderer's late list, the prediction path): the drawn reach when known, never more than the loaded disc.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

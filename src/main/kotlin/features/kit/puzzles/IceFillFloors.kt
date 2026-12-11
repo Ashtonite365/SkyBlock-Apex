@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: bundled Ice Fill solutions (data file ice-fill-floors.json, third-party
- * BSD-3-Clause data; CREDITS.md, NOTICE).
- * The merged Ice Fill solver (IceFillSolver.kt) uses it when "use bundled solutions" is on. Positions are
- * room-local (PuzzleRoom convention); the chosen rotation is the first one whose identifier blocks match on every floor.
  */
 package dev.ashtonite365.apex.features.kit.puzzles
 

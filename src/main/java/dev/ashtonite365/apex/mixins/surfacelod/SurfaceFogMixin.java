@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: while Apex Far Terrain draws beyond the render distance, moves the game's render-distance fog out to
- * the far-terrain edge, so the band at the game's own edge is not faded to the sky colour (a pale ring between near
- * and far terrain). Water, lava, blindness and other environmental fog stay as they are. Leaves everything alone while
- * the feature is off (features/render/farterrain/surface).
- *
- * The push happens right where the game stores its render-distance fog end (the last value it writes before
- * returning), so anything that reads the finished fog at the end of setupFog sees the pushed values whatever order
- * those readers run in. Reading it earlier fogs the game's outermost chunks completely to the sky colour, on top of
- * far terrain: a one-chunk sky band at the edge. The end-of-method hook stays as a fallback; both are idempotent.
- *
- * The game's chunk-count argument of setupFog is part of the handler signature only and is never read: far terrain's
- * fog comes from its own distance (SurfaceFog.fadeStart / fadeEnd).
  */
 package dev.ashtonite365.apex.mixins.surfacelod;
 

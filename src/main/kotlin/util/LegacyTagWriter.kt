@@ -14,7 +14,7 @@ import net.minecraft.nbt.StringTag
 import net.minecraft.nbt.Tag
 import dev.ashtonite365.apex.util.mc.SNbtFormatter.Companion.SIMPLE_NAME
 
-class LegacyTagWriter( val compact: Boolean) {
+class LegacyTagWriter(  val compact: Boolean) {
 
 	private fun write(out: StringBuilder, tag: Tag, depth: Int) {
 		when (tag) {

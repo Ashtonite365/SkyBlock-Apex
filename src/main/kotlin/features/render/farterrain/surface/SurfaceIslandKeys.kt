@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, which island store a place belongs to (pure Kotlin, unit-tested).
- *
- * Keyed by the Hypixel location mode Apex already detects (SkyBlockIsland), plus the profile for your own Private
- * Island and Garden. Anything uncertain gets no store at all (nothing is recorded until it is certain), so a wrong
- * guess can never write one island's terrain into another island's save.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

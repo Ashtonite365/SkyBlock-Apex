@@ -2,6 +2,8 @@
 
 package dev.ashtonite365.apex.features.menus.quests
 
+import dev.ashtonite365.apex.util.TextInputEdit
+
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -228,7 +230,7 @@ class QuestView(screen: AbstractContainerScreen<*>) : TileViewBase<DynamicPage>(
 
 	override fun keyPressed(input: KeyEvent): Boolean {
 		val e = editor ?: return super.keyPressed(input)
-		when (e.key(input.input())) {
+		when (e.key(input.input(), TextInputEdit.controlDown(input))) {
 			QuestNoteEditor.Result.SAVE -> finish(true)
 			QuestNoteEditor.Result.CANCEL -> finish(false)
 			QuestNoteEditor.Result.NONE -> {}

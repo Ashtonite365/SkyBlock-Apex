@@ -1,16 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Ice Fill solver, written from scratch. Visual only: it draws lines and markers and never
- * moves, clicks or sends packets. Path search lives in IceFillPath.kt (pure, unit-tested).
- *
- * Every 4 ticks it reads the ice layers around the player live from the blocks: a layer is a 4-connected group of
- * ice/packed ice blocks at one height with room to stand above (obstacles are the blocks standing on the floor).
- * Start (entrance ledge) and exit (the step up to the next layer or the chest platform) are read from the blocks
- * around the layer's outline, so any rotation works. Layers are solved on a background thread with a complete
- * search and cached per layer; the optional bundled patterns are a fast path, used only once verified on the
- * live layer. While you walk, the route follows you; if you leave it, it is re-planned from your tile over the
- * tiles still unwalked, and if no route from your tile exists the full route from the start is shown with a hint.
  */
 package dev.ashtonite365.apex.features.dungeon
 

@@ -257,7 +257,7 @@ class BzPagesTest {
 		assertEquals(1, Regex("BzHeld\\.sendRowClick\\(").findAll(ch).count(), "exactly one click sent")
 		assertFalse(ch.contains("clickLater") || ch.contains("sendCommand") || ch.contains("Sign"))
 		val src = RepoFile("src/main/kotlin/features/apexbzmenu/BzMenu.kt").readText()
-		assertTrue(src.contains("inventoryTabOn = true; scroll = 0 }"))
+		assertTrue(src.contains("inventoryTabOn = true; scroll = 0 } // Apex state only"))
 		assertFalse(src.contains("lowestBin"), "no auction prices in the Bazaar list")
 	}
 
@@ -452,9 +452,9 @@ class BzPagesTest {
 	@Test fun vanillaJustShowsHypixelsChest() {
 
 		assertFalse(BzMenu.BazaarMenu.selfHosted)
-		val s = StyleChoice.apply(StyleState(), StyleChoice.VANILLA)
+		val s = StyleChoice.apply(StyleState(), StyleChoice.HYPIXEL)
 		assertFalse(s.customMenus)
-		assertEquals(StyleChoice.VANILLA, StyleChoice.of(s))
+		assertEquals(StyleChoice.HYPIXEL, StyleChoice.of(s))
 		val reg = RepoFile("src/main/kotlin/features/menus/MenuRegistry.kt").readText()
 		assertTrue(reg.contains("if (!dev.ashtonite365.apex.features.menus.style.MenuStyle.state.customMenus) return@AfterInit"))
 		for (t in fixtures.keys.map { RealDumpFixtures.load(it).title }) assertTrue(BzMenu.BazaarMenu.title.containsMatchIn(t.replace(Regex("§."), "")), t)
@@ -465,5 +465,23 @@ class BzPagesTest {
 		assertEquals(setOf("overlay"), BzMenu.dropRetired(saved).keys)
 		val clean = JsonObject(mapOf("overlay" to JsonPrimitive(false)))
 		assertTrue(BzMenu.dropRetired(clean) === clean)
+	}
+
+	@Test
+	fun searchNeverResetsOrForcesTheInventoryView() {
+
+		assertTrue(BzPageView.openState(false, 0L, 10_000L))
+
+		assertFalse(BzPageView.openState(false, 10_000L, 30_000L, searching = true))
+		assertTrue(BzPageView.searchPending(30_000L, clickedAt = 10_000L))
+		assertFalse(BzPageView.searchPending(30_000L, clickedAt = 0L))
+		assertFalse(BzPageView.searchPending(10_000L + BzPageView.SEARCH_PENDING_MS + 1, clickedAt = 10_000L))
+
+		assertTrue(BzPages.isSearchTitle("Bazaar ➜ \"wise\""))
+		assertFalse(BzPages.isSearchTitle("Bazaar ➜ Farming"))
+		val src = RepoFile("src/main/kotlin/features/apexbzmenu/BzMenu.kt").readText()
+		assertTrue(src.contains("inventoryTabOn && !searchPage"))
+
+		assertTrue(src.contains("if (leavesInventory(b)) { inventoryTabOn = false; scroll = 0; if (b.name.contains(\"Search\", true)) searchClickMs = System.currentTimeMillis() }"))
 	}
 }

@@ -29,9 +29,9 @@ class ProfileMenuTest {
 
 	@Test
 	fun coopMembersAndModeSynthetic() {
-		val t = ProfileParser.tile(SlotText(12, "Profile: Banana", listOf("Ironman", "", "Co-op Members:", "[MVP+] Ashton", "Mustangr2", "", "Click to switch!")))!!
+		val t = ProfileParser.tile(SlotText(12, "Profile: Banana", listOf("Ironman", "", "Co-op Members:", "[MVP+] Jordan", "Mustangr2", "", "Click to switch!")))!!
 		assertEquals("Ironman", t.mode)
-		assertEquals(listOf("Ashton", "Mustangr2"), t.members)
+		assertEquals(listOf("Jordan", "Mustangr2"), t.members)
 		assertFalse(t.active)
 	}
 

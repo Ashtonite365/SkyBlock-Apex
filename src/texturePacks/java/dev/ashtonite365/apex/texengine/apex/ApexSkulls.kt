@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: pack textures for player skulls by skin hash (SPEC §2.11).
  */
 package dev.ashtonite365.apex.texengine.apex
 

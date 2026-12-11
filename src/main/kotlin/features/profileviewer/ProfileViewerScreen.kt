@@ -29,7 +29,47 @@ import net.minecraft.world.item.Items
 class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal("Profile Viewer")) {
 	companion object {
 		const val PANEL_WIDTH = 360
+
 		const val PANEL_HEIGHT = 220
+
+		const val MAX_PANEL_HEIGHT = 330
+
+		const val MIN_PANEL_HEIGHT = 120
+
+		const val TAB_COLUMNS = 6
+		const val TAB_HEIGHT = 14
+
+		const val FOOTER_HEIGHT = 18
+		const val MARGIN = 4
+		const val LINE_HEIGHT = 11
+		const val TEXT_TOP = 28
+
+		data class Layout(
+			val left: Int, val top: Int, val width: Int, val height: Int,
+			val tabTop: Int, val tabRows: Int, val tabWidth: Int, val footerTop: Int, val footerHeight: Int,
+		) {
+			val right get() = left + width
+			val bottom get() = top + height
+
+			fun tab(i: Int): IntArray {
+				val col = i % TAB_COLUMNS
+				val x = left + col * tabWidth
+				val w = if (col == TAB_COLUMNS - 1) right - x else tabWidth
+				return intArrayOf(x, tabTop + (i / TAB_COLUMNS) * TAB_HEIGHT, w, TAB_HEIGHT)
+			}
+		}
+
+		fun layout(screenWidth: Int, screenHeight: Int, tabs: Int, footer: Boolean): Layout {
+			val rows = if (tabs <= 0) 0 else (tabs + TAB_COLUMNS - 1) / TAB_COLUMNS
+			val tabBar = rows * TAB_HEIGHT
+			val footerHeight = if (footer) FOOTER_HEIGHT else 0
+			val height = (screenHeight - 2 * MARGIN - tabBar - footerHeight).coerceIn(MIN_PANEL_HEIGHT, MAX_PANEL_HEIGHT)
+			val block = tabBar + height + footerHeight
+			val blockTop = ((screenHeight - block) / 2).coerceAtLeast(0)
+			val left = ((screenWidth - PANEL_WIDTH) / 2).coerceAtLeast(0)
+			val top = blockTop + tabBar
+			return Layout(left, top, PANEL_WIDTH, height, blockTop, rows, PANEL_WIDTH / TAB_COLUMNS, top + height, footerHeight)
+		}
 		const val SLOT = 18
 
 		const val BACKPACK_SLOTS = 54
@@ -123,10 +163,27 @@ class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal(
 	private val museumData = mutableMapOf<String, JsonObject>()
 	private val museumLoading = mutableSetOf<String>()
 
+	var onRetry: (() -> Unit)? = null
+
+	private var textLines = 0
+
 	private val profiles get() = (result as? ProfileViewer.LoadResult.Success)?.data
 	private val profile get() = profiles?.profiles?.getOrNull(profileIndex)
-	private val left get() = (width - PANEL_WIDTH) / 2
-	private val top get() = 35
+	private val stale get() = (result as? ProfileViewer.LoadResult.Success)?.stale
+
+	private val tabCount get() = if (result is ProfileViewer.LoadResult.Success) Page.entries.size else 0
+	fun currentLayout(): Layout = layout(width, height, tabCount, stale != null && onRetry != null)
+	private val left get() = currentLayout().left
+	private val top get() = currentLayout().top
+	private val panelHeight get() = currentLayout().height
+
+	fun retry() {
+		val again = onRetry ?: return
+		result = null
+		invalidate()
+		if (minecraft != null) rebuildWidgets()
+		again()
+	}
 
 	fun setResult(result: ProfileViewer.LoadResult) {
 		this.result = result
@@ -140,14 +197,27 @@ class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal(
 	private fun invalidate() {
 		cachedItems = null
 		scroll = 0
+		textLines = 0
 	}
 
 	override fun init() {
-		if (result == null) return
-		for ((i, p) in Page.entries.withIndex()) {
-			addRenderableWidget(Button.builder(p.label) { page = p; invalidate(); rebuildWidgets() }
-				.bounds(left + 45 * (i % 8), 3 + 16 * (i / 8), 43, 15).build()).active = p != page
+		val r = result ?: return
+		val l = currentLayout()
+		if (r is ProfileViewer.LoadResult.Error) {
+
+			if (r.retryable && onRetry != null)
+				addRenderableWidget(Button.builder(tr("apex.pv.retry", "Retry")) { retry() }
+					.bounds(l.left + l.width / 2 - 30, l.top + l.height / 2 + 12, 60, 16).build())
+			return
 		}
+		for ((i, p) in Page.entries.withIndex()) {
+			val (x, y, w, h) = l.tab(i).toList()
+			addRenderableWidget(Button.builder(p.label) { page = p; invalidate(); rebuildWidgets() }
+				.bounds(x, y, w, h).build()).active = p != page
+		}
+		if (l.footerHeight > 0)
+			addRenderableWidget(Button.builder(tr("apex.pv.retry", "Retry")) { retry() }
+				.bounds(l.right - 50, l.footerTop + 2, 50, 14).build())
 		val all = profiles?.profiles ?: listOf()
 		if (all.size > 1) {
 			fun cycle(step: Int) {
@@ -171,14 +241,19 @@ class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal(
 	override fun isPauseScreen(): Boolean = false
 
 	override fun mouseScrolled(mouseX: Double, mouseY: Double, horizontalAmount: Double, verticalAmount: Double): Boolean {
-		val gridTop = gridTop() ?: return true
+		val gridTop = gridTop() ?: run {
+
+			val maxScroll = (textLines * LINE_HEIGHT - (gridBottom() - (top + TEXT_TOP))).coerceAtLeast(0)
+			scroll = (scroll - (verticalAmount * LINE_HEIGHT).toInt()).coerceIn(0, maxScroll)
+			return true
+		}
 		val rows = gridRows(items().size, if (page == Page.INVENTORIES) twoColumnBlockRows(inventoryKind) else null)
 		val maxScroll = (rows * SLOT - (gridBottom() - gridTop)).coerceAtLeast(0)
 		scroll = (scroll - (verticalAmount * SLOT).toInt()).coerceIn(0, maxScroll)
 		return true
 	}
 
-	private fun gridBottom() = top + PANEL_HEIGHT - 8
+	private fun gridBottom() = top + panelHeight - 8
 
 	private fun gridTop(): Int? = when (page) {
 		Page.INVENTORIES -> top + 52
@@ -195,18 +270,30 @@ class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal(
 	}
 
 	override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-		super.extractRenderState(context, mouseX, mouseY, delta)
 
-		ProfileViewerStyle.panel(context, font, left, top, PANEL_WIDTH, PANEL_HEIGHT)
-		try { drawPage(context, mouseX, mouseY) } finally { ProfileViewerStyle.buttons(context, font, children(), mouseX, mouseY) }
+		val l = currentLayout()
+
+		ProfileViewerStyle.panel(context, font, l.left, l.top, l.width, l.height)
+		try {
+			context.enableScissor(l.left + 3, l.top + 3, l.right - 3, l.bottom - 3)
+			try { drawPage(context, mouseX, mouseY) } finally { context.disableScissor() }
+			stale?.let { context.text(font, it, l.left + 2, l.footerTop + 5, -1, true) }
+
+				?: (result as? ProfileViewer.LoadResult.Success)?.takeIf { it.source == ProfileViewer.Source.HYPIXEL }?.let {
+					context.text(font, Component.literal("§7Loaded from the Hypixel API (Ursa unavailable)"), l.left + 2, l.footerTop + 5, -1, true) }
+
+			for (child in children()) if (child !is Button && child is net.minecraft.client.gui.components.Renderable)
+				child.extractRenderState(context, mouseX, mouseY, delta)
+		} finally { ProfileViewerStyle.buttons(context, font, children(), mouseX, mouseY) }
 	}
 
 	private fun drawPage(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
 		val centreX = left + PANEL_WIDTH / 2
-		val centreY = top + PANEL_HEIGHT / 2
+		val centreY = top + panelHeight / 2
+		textLines = 0
 		when (val r = result) {
 			null -> { context.centeredText(font, tr("apex.pv.loading", "Loading $requestedName..."), centreX, centreY, -1); return }
-			is ProfileViewer.LoadResult.Error -> { context.centeredText(font, r.message, centreX, centreY, 0xFFFF5555.toInt()); return }
+			is ProfileViewer.LoadResult.Error -> { context.centeredText(font, r.message, centreX, centreY - 4, 0xFFFF5555.toInt()); return }
 			is ProfileViewer.LoadResult.Success -> context.line(r.data.displayName, left + 8, top + 8)
 		}
 		val p = profile
@@ -348,7 +435,16 @@ class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal(
 	}
 
 	private fun drawLines(context: GuiGraphicsExtractor, lines: List<String>) {
-		for ((i, s) in lines.withIndex()) context.line(s, left + 10, top + 28 + 11 * i)
+		textLines = lines.size
+		val first = top + TEXT_TOP
+		val bottom = gridBottom()
+		context.enableScissor(left + 3, first - 1, left + PANEL_WIDTH - 3, bottom)
+		for ((i, s) in lines.withIndex()) {
+			val y = first + LINE_HEIGHT * i - scroll
+			if (y + LINE_HEIGHT < first || y > bottom) continue
+			context.line(s, left + 10, y)
+		}
+		context.disableScissor()
 	}
 
 	private fun fmt(n: Number?) = ApexFormatters.withThousands((n ?: 0).toDouble(), 1)
@@ -543,7 +639,7 @@ class ProfileViewerScreen(val requestedName: String) : Screen(Component.literal(
 	private fun drawDungeons(context: GuiGraphicsExtractor, profile: ProfileViewer.SkyblockProfile) {
 		val d = profile.member.obj("dungeons")
 		if (d == null) {
-			context.centeredText(font, tr("apex.pv.no-dungeons", "No dungeon data."), left + PANEL_WIDTH / 2, top + PANEL_HEIGHT / 2, -1)
+			context.centeredText(font, tr("apex.pv.no-dungeons", "No dungeon data."), left + PANEL_WIDTH / 2, top + panelHeight / 2, -1)
 			return
 		}
 		val ladder = SafeRepoConstants.leveling()?.catacombsExperienceRequiredPerLevel ?: listOf()

@@ -22,7 +22,7 @@ class PuzzleResetTest {
 		assertEquals(Puzzle.CREEPER_BEAMS, PuzzleFailMarks.parseReset("You used Architect's First Draft to reset the Creeper Beams puzzle!")?.puzzle)
 		val unnamed = PuzzleFailMarks.parseReset("PUZZLE RESET! The puzzle has been reset.")
 		assertTrue(unnamed != null); assertNull(unnamed!!.puzzle)
-		assertNull(PuzzleFailMarks.parseReset("PUZZLE FAIL! Ashton killed a Blaze in the wrong order! Yikes!"))
+		assertNull(PuzzleFailMarks.parseReset("PUZZLE FAIL! Jordan killed a Blaze in the wrong order! Yikes!"))
 		assertNull(PuzzleFailMarks.parseReset("Architect's First Draft x2 added to your sacks"))
 	}
 

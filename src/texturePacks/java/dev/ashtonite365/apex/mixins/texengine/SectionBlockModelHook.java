@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook (B1): the vanilla chunk compiler draws a block's replacement for its position
- * (SPEC §2.7.1). The game's own lookup runs inside the fallback scope so the position-less hook stays out of it.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, settings + per-island sessions + capture/mesh orchestration + debug mode.
- *
- * Main thread: works out which island store is active ([SurfaceIslandKeys]), records loaded chunks' surfaces.
- * Worker thread: stores surfaces, loads/flushes region files, meshes regions. Render thread: [SurfaceRenderer].
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 
@@ -550,8 +545,10 @@ object SurfaceManager {
 		if (s.pending.size > MAX_PENDING) return
 		val now = System.currentTimeMillis()
 		var budget = CHUNKS_PER_TICK
+		val t0 = System.nanoTime()
 		val it = s.firstSeen.entries.iterator()
-		while (it.hasNext() && budget > 0) {
+
+		while (it.hasNext() && budget > 0 && (budget == CHUNKS_PER_TICK || System.nanoTime() - t0 < CAPTURE_BUDGET_NS)) {
 			val (k, seen) = it.next()
 			if (now - seen < SETTLE_MS) continue
 			val last = s.capturedAt[k]
@@ -573,12 +570,14 @@ object SurfaceManager {
 	private fun submitCapture(s: Session, level: ClientLevel, chunk: LevelChunk, now: Long) {
 		val k = SurfaceIndex.key(chunk.pos.x(), chunk.pos.z())
 		s.capturedAt[k] = now
-		val surface = try { SurfaceCapture.capture(level, chunk, now) } catch (e: Throwable) { log.warn("$TAG capture failed", e); return }
-		if (surface.isAllAir) return
+
+		val snap = try { SurfaceCapture.snapshot(level, chunk) } catch (e: Throwable) { log.warn("$TAG capture failed", e); return }
 		s.pending.add(k)
 		worker.execute {
 			try {
 				if (session !== s) return@execute
+				val surface = try { SurfaceCapture.extract(snap, now) } catch (e: Throwable) { log.warn("$TAG capture failed", e); return@execute }
+				if (surface.isAllAir) return@execute
 				val r = s.store.put(surface)
 				if (r == SurfaceStore.PutResult.SAME) return@execute
 				stats.recordedThisVisit.incrementAndGet()
@@ -684,6 +683,8 @@ object SurfaceManager {
 	private const val RECAPTURE_MS = 120_000L
 	private const val EDGE_RETRY_MS = 5_000L
 	private const val CHUNKS_PER_TICK = 4
+
+	private const val CAPTURE_BUDGET_NS = 500_000L
 	private const val MAX_PENDING = 64
 	private const val MAP_RADIUS = 8
 	private const val RAM_BUDGET_CHUNKS = 16_384

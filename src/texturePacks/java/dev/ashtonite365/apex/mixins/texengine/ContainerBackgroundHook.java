@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: plain container screens (crafting, crafter, dispenser, chest, hopper, shulker box)
- * draw only the layout background when one is active (SPEC §2.8).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

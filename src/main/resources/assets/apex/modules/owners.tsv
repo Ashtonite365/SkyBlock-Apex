@@ -22,12 +22,14 @@ dev.ashtonite365.apex.features.auction.AuctionTools	auction-tools	file
 dev.ashtonite365.apex.features.auction.BazaarExtras	bazaar-orders	holder
 dev.ashtonite365.apex.features.auction.BazaarOrders	bazaar-orders	file
 dev.ashtonite365.apex.features.auction.BinWarning	auction-tools	holder
+dev.ashtonite365.apex.features.auction.SignSuggestionList	auction-tools	holder
 dev.ashtonite365.apex.features.calendar.CalendarCommands	timers-overlay	holder
 dev.ashtonite365.apex.features.calendar.SkyBlockEventTimers	core	core
 dev.ashtonite365.apex.features.chat.AutoCompletions	auto-completions	file
 dev.ashtonite365.apex.features.chat.BangShortcuts	bang-shortcuts	file
 dev.ashtonite365.apex.features.chat.ChatExtras	chat-extras	file
 dev.ashtonite365.apex.features.chat.ChatLinks	chat-links	file
+dev.ashtonite365.apex.features.chat.ChatNotifications	chat-notifications	file
 dev.ashtonite365.apex.features.chat.ChatSearch	chat-search	file
 dev.ashtonite365.apex.features.chat.ChatTabs	chat-tabs	file
 dev.ashtonite365.apex.features.chat.PartyCommands	party-commands	file
@@ -81,6 +83,7 @@ dev.ashtonite365.apex.features.events.anniversity.AnniversaryFeatures	anniversar
 dev.ashtonite365.apex.features.events.anniversity.CenturyRaffleFeatures	centuryraffle	file
 dev.ashtonite365.apex.features.events.carnival.MinesweeperHelper	carnival	package
 dev.ashtonite365.apex.features.events.helpers.EventHelpers	event-helpers	file
+dev.ashtonite365.apex.features.events.hoppity.EggScan	hoppity-egg-scan	file
 dev.ashtonite365.apex.features.experiments.apexchrono.ApexChrono	experimentation-table	holder
 dev.ashtonite365.apex.features.fishing.FishingExtras	fishing-helper	holder
 dev.ashtonite365.apex.features.fishing.FishingHelper	fishing-helper	file
@@ -273,6 +276,7 @@ dev.ashtonite365.apex.features.mining.PristineProfitTracker	pristine-profit	file
 dev.ashtonite365.apex.features.mining.WishingCompassSolver	wishing-compass	file
 dev.ashtonite365.apex.features.minions.MinionHelper	minion-helper	file
 dev.ashtonite365.apex.features.misc.AbiphoneHelper	abiphone	file
+dev.ashtonite365.apex.features.misc.BarPredictor	core	core
 dev.ashtonite365.apex.features.misc.CombatStatsVitality	core	core
 dev.ashtonite365.apex.features.misc.CoreMiscTweaks	core-misc	file
 dev.ashtonite365.apex.features.misc.CustomScoreboard	custom-scoreboard	file
@@ -366,6 +370,7 @@ dev.ashtonite365.apex.features.render.farterrain.surface.SurfaceManager	core	cor
 dev.ashtonite365.apex.features.skills.SkillOverlay	skill-overlay	file
 dev.ashtonite365.apex.features.skills.SlayerOverlay	slayer-overlay	file
 dev.ashtonite365.apex.features.skills.TimersOverlay	core	core
+dev.ashtonite365.apex.features.sounds.SoundMutes	sounds	file
 dev.ashtonite365.apex.features.storage.SackHud	sack-hud	file
 dev.ashtonite365.apex.features.storage.StorageApex	sack-hud	package
 dev.ashtonite365.apex.features.storage.StorageSearch	sack-hud	package
@@ -392,6 +397,7 @@ dev.ashtonite365.apex.texengine.apex.ApexBlocksDebug	custom-skyblock-textures	pa
 dev.ashtonite365.apex.texengine.apex.ApexEngineEvents	custom-skyblock-textures	package
 dev.ashtonite365.apex.util.Alerts	core	core
 dev.ashtonite365.apex.util.ChatFilters	chat-filters	file
+dev.ashtonite365.apex.util.EditBoxMenus	core	core
 dev.ashtonite365.apex.util.InventoryKeyClose	core	core
 dev.ashtonite365.apex.util.ScoreboardUtil	core	core
 dev.ashtonite365.apex.util.WarpTravel	core	core

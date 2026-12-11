@@ -1,4 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ashtonite365
 // SPDX-License-Identifier: GPL-3.0-or-later
+
 package dev.ashtonite365.apex.events
 
 import net.minecraft.world.item.ItemStack
@@ -12,5 +14,5 @@ sealed class ChestInventoryUpdateEvent : ApexEvent() {
 
 	data class Multi(val contents: List<ItemStack>) : ChestInventoryUpdateEvent()
 
-	companion object Companion : ApexEventBus<ChestInventoryUpdateEvent>()
+	companion object : ApexEventBus<ChestInventoryUpdateEvent>()
 }

@@ -17,7 +17,7 @@ class HudEditorDragMathTest {
 
 	@Test
 	fun outlineTracksElementDuringAndAfterDrag() {
-		for (guiScale in listOf(1, 2, 3, 4 )) for (scale in listOf(0.5f, 1f, 1.37f, 2f)) {
+		for (guiScale in listOf(1, 2, 3, 4  )) for (scale in listOf(0.5f, 1f, 1.37f, 2f)) {
 			val hud = FakeHud(Vector2i(40, 30), scale, 128, 128)
 			val grab = Pair(50.0, 45.0)
 			val off = Pair(grab.first - hud.pos.x(), grab.second - hud.pos.y())

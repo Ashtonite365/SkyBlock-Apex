@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: once the game has listed every blockstate file, block replacements that have a
- * blockstate file of their own get per-state models built from it (SPEC §2.7.2 step 2).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

@@ -12,8 +12,10 @@ import dev.ashtonite365.apex.events.SlotRenderEvents
 import dev.ashtonite365.apex.keybindings.GenericInputAction
 import dev.ashtonite365.apex.keybindings.InputModifiers
 import dev.ashtonite365.apex.keybindings.SavedKeyBinding
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.Client
+import dev.ashtonite365.apex.util.ClipboardUtils
+import dev.ashtonite365.apex.util.TextInputEdit
 import dev.ashtonite365.apex.util.data.Config
 import dev.ashtonite365.apex.util.data.ManagedConfig
 import dev.ashtonite365.apex.util.mc.view
@@ -64,12 +66,20 @@ object InventorySearch {
 			return
 		}
 		val input = event.input as? GenericInputAction.KeyboardInput ?: return
+		val ctrl = TextInputEdit.controlDown(event.modifiers)
+		TextInputEdit.command(input.keyCode, ctrl)?.let { cmd ->
+			val r = TextInputEdit.Buffer(current, 40).apply(cmd, ClipboardUtils.getTextContents())
+			query = r.buffer.text
+			r.clipboardWrite?.let { ClipboardUtils.setTextContent(it) }
+			event.cancel()
+			return
+		}
 		when (input.keyCode) {
 			InputConstants.KEY_ESCAPE, InputConstants.KEY_RETURN -> query = null
-			InputConstants.KEY_BACKSPACE -> query = current.dropLast(1)
+			InputConstants.KEY_BACKSPACE -> query = TextInputEdit.Buffer(current, 40).backspace().text
 			else -> {
 				if (event.matches(TConfig.openSearch)) query = null
-				else charFor(input.keyCode)?.let { if (current.length < 40) query = current + it }
+				else if (!ctrl) charFor(input.keyCode)?.let { if (current.length < 40) query = current + it }
 			}
 		}
 		event.cancel()
@@ -92,12 +102,12 @@ object InventorySearch {
 	fun onRender(event: ScreenRenderPostEvent) {
 		val q = query ?: return
 		val screen = event.screen as? AbstractContainerScreen<*> ?: return
-		val acc = screen as AccessorHandledScreen
+		val acc = screen as ContainerScreenAccess
 		val ctx = event.drawContext
 		val label = tr("apex.inventory-search.prompt", "Search: ").string + q + "_"
 		val w = maxOf(120, Client.font.width(label) + 8)
-		val x = acc.x_Apex + acc.backgroundWidth_Apex / 2 - w / 2
-		val y = acc.y_Apex - 16
+		val x = acc.apexLeft + acc.apexImageWidth / 2 - w / 2
+		val y = acc.apexTop - 16
 		ctx.nextStratum()
 		ctx.fill(x, y, x + w, y + 13, 0xE0000000.toInt())
 		ctx.fill(x, y + 12, x + w, y + 13, 0xFFFFFF55.toInt())

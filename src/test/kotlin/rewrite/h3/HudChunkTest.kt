@@ -45,7 +45,7 @@ class HudChunkTest {
 			else assertEquals(HudSettings.HOLDERS[e.oldConfig], e.newPath.subsection, e.oldKey)
 		}
 
-		assertEquals(125, HudSettings.hudEntries(map).size)
+		assertEquals(128, HudSettings.hudEntries(map).size)
 	}
 
 	@Test
@@ -144,12 +144,12 @@ class HudChunkTest {
 
 	@Test
 	fun tabListSortAndClean() {
-		val lines = listOf("Players (3)", "[10] bob", "[300] Ashton ♲", "[50] alice").map { Component.literal(it) }
+		val lines = listOf("Players (3)", "[10] bob", "[300] Avery ♲", "[50] alice").map { Component.literal(it) }
 		val byLevel = CompactTabList.sortPlayers(lines, CompactTabList.PlayerSort.LEVEL, false).map { it.bareText }
-		assertEquals(listOf("Players (3)", "[300] Ashton ♲", "[50] alice", "[10] bob"), byLevel)
+		assertEquals(listOf("Players (3)", "[300] Avery ♲", "[50] alice", "[10] bob"), byLevel)
 		val byName = CompactTabList.sortPlayers(lines, CompactTabList.PlayerSort.NAME, true).map { it.bareText }
-		assertEquals(listOf("Players (3)", "[10] bob", "[300] Ashton ♲", "[50] alice"), byName)
-		assertEquals("Ashton", CompactTabList.cleanPlayerText("[300] Ashton ♲", true, true))
+		assertEquals(listOf("Players (3)", "[10] bob", "[300] Avery ♲", "[50] alice"), byName)
+		assertEquals("Avery", CompactTabList.cleanPlayerText("[300] Avery ♲", true, true))
 	}
 
 	@Test

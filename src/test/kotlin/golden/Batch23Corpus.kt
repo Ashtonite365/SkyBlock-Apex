@@ -7,9 +7,9 @@ import net.minecraft.core.BlockPos
 import kotlin.random.Random
 
 object Batch23Kit {
-	val deviceLines = listOf("Ashton completed a device! (1/7)", "  Ashton completed a device! (7/7)  ", "Ashtonite365ABCDE completed a device! (1/7)", "A completed a device! (12/7)",
-		"[MVP+] Ashton completed a device! (1/7)", "Ashton completed a device! (1/7) extra", "Ashton activated a terminal! (1/7)", "", " completed a device! (1/7)", "x completed a device! (a/7)",
-		"Ash ton completed a device! (3/4)", "Ashton completed a device!  (1/7)")
+	val deviceLines = listOf("Jordan completed a device! (1/7)", "  Jordan completed a device! (7/7)  ", "Ashtonite365ABCDE completed a device! (1/7)", "A completed a device! (12/7)",
+		"[MVP+] Jordan completed a device! (1/7)", "Jordan completed a device! (1/7) extra", "Jordan activated a terminal! (1/7)", "", " completed a device! (1/7)", "x completed a device! (a/7)",
+		"Ash ton completed a device! (3/4)", "Jordan completed a device!  (1/7)")
 	val petTitles = listOf("Pets", "(1/3) Pets", "(2/2)Pets", "(3/2) Pets", "(0/0) Pets", "(1/3)  Pets", "Pets (1/3)", "(99999999999/3) Pets", "(1/99999999999) Pets", "(a/3) Pets", "pets", "Pets ", "", "(1/3) Pets: Kat")
 	val grids = listOf(DungeonMapGrid(5, 5, 16), DungeonMapGrid(13, 13, 18), DungeonMapGrid(0, 0, 0), DungeonMapGrid(-4, 3, 16), DungeonMapGrid(5, 5, -4), DungeonMapGrid(5, 5, -6))
 	val markers: List<Pair<Int, Int>> by lazy {

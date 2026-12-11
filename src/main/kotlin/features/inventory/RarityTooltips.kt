@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): tooltip background/frame per SkyBlock rarity, plus a safe fallback for
- * tooltip_style sprites that are not in the GUI atlas (e.g. hypixel_skyblock:* while Hypixel's pack is skipped,
- * which rendered as the purple-black missing texture). Original implementation.
  */
 package dev.ashtonite365.apex.features.inventory
 

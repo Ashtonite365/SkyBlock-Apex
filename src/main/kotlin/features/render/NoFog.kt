@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: No Fog. One toggle that clears ALL fog everywhere (every SkyBlock island, no island condition):
- * terrain / render-distance fog, the atmospheric (air, rain, nether-style) fog, water, lava and powder-snow fog, and
- * the fog that blindness and darkness pull in. Render-only: the effects themselves (and their darkening pulse) stay,
- * nothing about game state or packets changes. Hooks: dev.ashtonite365.apex.mixins.NoFogPatch (each fog environment)
- * and NoFogDistancePatch (the render-distance fog FogRenderer.setupFog adds afterwards).
- * The config key stays no-fog.crimson-isle (the original island-only toggle) so existing values carry over unchanged.
  */
 package dev.ashtonite365.apex.features.render
 

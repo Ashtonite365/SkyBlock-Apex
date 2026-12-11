@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 	@Inject(method = "extractRenderState", at = @At("RETURN"))
 	private void apex$tintPass(T source, S rs, float partial, CallbackInfo info) {
 		var ext = EntityRenderTintEvent.HasTintRenderState.cast(rs);
-		ext.reset_apex();
+		ext.apexClearTint();
 		if (EntityRenderTintEvent.Companion.getHasHandlers()) EntityRenderTintEvent.Companion.publish(new EntityRenderTintEvent(source, ext));
 	}
 }

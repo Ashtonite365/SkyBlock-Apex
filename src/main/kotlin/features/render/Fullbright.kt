@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Fullbright. Overrides the lightmap (see dev.ashtonite365.apex.mixins.FullbrightLightmapPatch) instead
- * of raising gamma, since 26.3 clamps the gamma option. Client-side only.
  */
 package dev.ashtonite365.apex.features.render
 

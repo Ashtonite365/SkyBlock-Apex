@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail: writes a buffered trail to logs/apex-trail/ when something went wrong.
  */
 package dev.ashtonite365.apex.util.trail
 

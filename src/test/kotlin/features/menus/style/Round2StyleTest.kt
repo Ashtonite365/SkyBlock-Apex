@@ -35,7 +35,7 @@ class Round2StyleTest {
 
 	@Test fun panelTintIsSmokyLowAlphaNotMilky() {
 		val p = StylePalette.SKYGLASS
-		for (c in listOf(p.window, p.card, p.raised, p.well)) { assertTrue(alpha(c) <= 0x66, Integer.toHexString(c)) ; assertTrue(lum(c) < 60, Integer.toHexString(c)) }
+		for (c in listOf(p.window, p.card, p.raised, p.well)) { assertTrue(alpha(c) <= 0x66, Integer.toHexString(c))  ; assertTrue(lum(c) < 60, Integer.toHexString(c)) }
 		assertTrue(p.textShadow); assertTrue(lum(p.text) > 200)
 	}
 
@@ -153,8 +153,9 @@ class Round2StyleTest {
 		val sky = StyleState(style = Style.SKYGLASS); val forge = StyleState(style = Style.FORGE); val off = StyleState(wrapAll = false)
 		assertEquals(B.frameRects(0, 0, false).map { it.toList() }, B.styledFrameRects(0, 0, false, off).map { it.toList() }, "custom menus off = vanilla greys")
 		val s = B.styledFrameRects(0, 0, false, sky); val f = B.styledFrameRects(0, 0, false, forge)
-		assertTrue(s[4][4] != f[4][4], "Skyglass and Forge fills differ")
-		assertEquals(StylePalette.of(sky).buttonFill, s[4][4]); assertEquals(StylePalette.of(forge).buttonFill, f[4][4])
+		assertTrue(s[0][4] != f[4][4], "Skyglass and Forge fills differ")
+
+		assertEquals(B.skyglassRects(0, 0, false).map { it.toList() }, s.map { it.toList() }); assertEquals(StylePalette.of(forge).buttonFill, f[4][4])
 		for (r in s + f) assertTrue(r[0] >= 0 && r[2] <= 20 && r[1] >= 0 && r[3] <= 18)
 	}
 

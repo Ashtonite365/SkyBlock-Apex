@@ -18,7 +18,7 @@ object StyleAnim {
 
 	fun closeMs(s: StyleState): Long = when {
 		!s.animate || s.reduceMotion -> 0L
-		else -> ((if (s.style == Style.SKYGLASS) 110L  else 120L ) * (if (kind(s) == MenuAnim.GLITCH) GLITCH_STRETCH else 1.0)).toLong()
+		else -> ((if (s.style == Style.SKYGLASS) 110L   else 120L  ) * (if (kind(s) == MenuAnim.GLITCH) GLITCH_STRETCH else 1.0)).toLong()
 	}
 
 	fun kind(s: StyleState): MenuAnim = if (s.reduceMotion) MenuAnim.FADE else s.anim

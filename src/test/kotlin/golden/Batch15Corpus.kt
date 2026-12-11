@@ -9,9 +9,9 @@ object Batch15Sh {
 		val r = Random(1501)
 		List(32) { it / 63f } + List(32) { it / 63f + 0.00009f } + List(32) { it / 63f - 0.00011f } + List(100) { r.nextFloat() * 0.6f } + listOf(Float.NaN, -0.2857143f, 0.4920635f, 0.5079365f)
 	}
-	val chumNames = listOf("Steve's Chum Bucket", "Ashton's Chum Bucket", "Ashton's Chumcap Bucket", "Ashtonite's Chum Bucket", "5/10 Chums", "10/10 Chums ", "Chum Bucket",
-		"'s Chum Bucket", "", "Ashton's chum bucket", "x's Chumcap Bucket 5/10 Chums")
-	val owns = listOf(null, "Ashton", "", "Steve")
+	val chumNames = listOf("Steve's Chum Bucket", "Jordan's Chum Bucket", "Jordan's Chumcap Bucket", "Jordanite's Chum Bucket", "5/10 Chums", "10/10 Chums ", "Chum Bucket",
+		"'s Chum Bucket", "", "Jordan's chum bucket", "x's Chumcap Bucket 5/10 Chums")
+	val owns = listOf(null, "Jordan", "", "Steve")
 	val shardLines = listOf("You caught a Cinderbat Shard!", "You caught an Azure Shard!", "LOOT SHARE You received 3x Lunar Moth Shards!", "You received x2 Bal's Shards!",
 		"NAGA 5 Tadgang Shards", "SALT Salt Shard", "§aYou caught §9a Hideonleaf Shard§a!", "You caught a Shard!", "Random text", "You caught 99999999999999999999x Big Shards!",
 		"You caught a Sea-Archer Shard!", "NAGA x12x Cod Shard!!", "abc You caught a Kraken Shard! def", "You caught a  Shard")

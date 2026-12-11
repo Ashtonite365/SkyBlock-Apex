@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex museum helper: remembers per profile which museum entries are donated (read from the museum pages
- * as they are opened), tints vacant slots, and lists the undonated entries with their current AH price in a side
- * panel. "Buy" only types /ahs for the row; the purchase is always the player's own click on Hypixel's menu.
  */
 package dev.ashtonite365.apex.features.museum
 

@@ -125,10 +125,10 @@ object HotmPresets {
 			val panel = Rectangle(screen.width / 2 - 150, screen.height / 2 - 100, 300, 200)
 			bounds = panel
 			with(screen.castAccessor()) {
-				x_Apex = panel.x
-				y_Apex = panel.y
-				backgroundWidth_Apex = panel.width
-				backgroundHeight_Apex = panel.height
+				apexLeft = panel.x
+				apexTop = panel.y
+				apexImageWidth = panel.width
+				apexImageHeight = panel.height
 			}
 		}
 

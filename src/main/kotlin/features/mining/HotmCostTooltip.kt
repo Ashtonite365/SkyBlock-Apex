@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): HOTM perk cost tooltip. Uses the perk cost formulas from the item repo
- * (constants/hotmlayout.json; see CREDITS.md) with the usual variable
- * bindings (level = current level, at least 1; level0 = current level; maxLevel). Evaluated with TinyLisp.
  */
 package dev.ashtonite365.apex.features.mining
 

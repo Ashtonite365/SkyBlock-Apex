@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail: hooks the trail into log4j (the logging library Minecraft already ships) and into the
- * JVM's uncaught exception handling.
  */
 package dev.ashtonite365.apex.util.trail
 

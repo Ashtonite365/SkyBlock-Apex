@@ -21,6 +21,8 @@ data class StylePalette(
 	val clearOutside: Boolean = false,
 
 	val textShadow: Boolean = false,
+
+	val vanilla: Boolean = false,
 ) {
 
 	fun theme(): MenuTheme.Palette = MenuTheme.Palette(
@@ -65,6 +67,19 @@ data class StylePalette(
 			buttonEdge = 0xFFB89878.toInt(), risk = 0xFFD03030.toInt(),
 			cardRadius = 3, controlRadius = 2, dockRadius = 3, blurWorld = false,
 		)
+
+		val VANILLA = StylePalette(
+			Style.FORGE, dark = false,
+			backdrop = 0x00000000, window = 0xFFC6C6C6.toInt(), card = 0xFFC6C6C6.toInt(), raised = 0xFFD6D6D6.toInt(), well = 0xFF8B8B8B.toInt(),
+			border = 0xFF373737.toInt(), borderHover = 0xFFFFFFFF.toInt(), rimHighlight = 0xFFFFFFFF.toInt(), shadow = 0x00000000,
+			accent = 0xFF404040.toInt(), accent2 = 0xFF404040.toInt(), glow = 0xFF8B8B8B.toInt(),
+			text = 0xFF404040.toInt(), textDim = 0xFF606060.toInt(), textOnAccent = 0xFFFFFFFF.toInt(),
+			buttonFill = 0xFF6F6F6F.toInt(), buttonHover = 0xFF7F8FBF.toInt(), buttonPressed = 0xFF555555.toInt(), buttonActive = 0xFF555555.toInt(),
+			buttonEdge = 0xFF000000.toInt(), risk = 0xFFAA0000.toInt(),
+			cardRadius = 0, controlRadius = 0, dockRadius = 0, blurWorld = false, vanilla = true,
+		)
+
+		fun forApex(s: StyleState): StylePalette = if (!s.customMenus) VANILLA else of(s)
 
 		fun of(s: StyleState): StylePalette = when {
 			s.style == Style.SKYGLASS -> SKYGLASS

@@ -15,5 +15,11 @@ class P2cGoldenTest {
 		assertTrue(n >= MIN)
 	}
 
+	@Test
+	fun recordSlayerCombat() {
+		if (System.getenv("APEX_RECORD_GOLDEN") != "1") return
+		Golden.write("p2c-slayer-combat", P2cCorpus.cases())
+	}
+
 	private companion object { const val MIN = 3490 }
 }

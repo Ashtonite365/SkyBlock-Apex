@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail hook: after Minecraft saves a crash report, write the buffered trail next to the logs.
  */
 package dev.ashtonite365.apex.mixins;
 

@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Classic Item Looks. The model lookup (and the hand swap animation, so held items don't
- * re-equip or flicker) sees the cached classic-look stack instead of the real one. Original implementation.
- * require = 0: a changed target only disables the feature (OldLookItems logs once), never the launch.
  */
 package dev.ashtonite365.apex.mixins;
 

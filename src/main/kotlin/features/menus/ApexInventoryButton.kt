@@ -65,8 +65,30 @@ object ApexInventoryButton {
 			return dev.ashtonite365.apex.features.menus.style.InventoryWidgetStyle.frameRects(x, y, W, H, it)
 		}
 		val c = colours(state, hovered) ?: return frameRects(x, y, hovered)
+
+		if (state.customMenus && state.style == dev.ashtonite365.apex.features.menus.style.Style.SKYGLASS) return skyglassRects(x, y, hovered)
 		val base = frameRects(x, y, hovered)
 		return base.mapIndexed { i, r -> r.copyOf().also { it[4] = when (i) { in 0..3 -> c[0]; 4 -> c[1]; 5, 6 -> c[2]; else -> c[3] } } }
+	}
+
+	const val GLASS_FILL = 0x38FFFFFF; const val GLASS_FILL_HOVER = 0x58FFFFFF
+	const val GLASS_RIM = 0x90FFFFFF.toInt(); const val GLASS_RIM_HOVER = 0xD0FFFFFF.toInt()
+	const val GLASS_SHINE = 0x30FFFFFF; const val GLASS_SHADE = 0x20000000
+
+	fun skyglassRects(x: Int, y: Int, hovered: Boolean): List<IntArray> {
+		val r = x + W; val b = y + H
+		val rim = if (hovered) GLASS_RIM_HOVER else GLASS_RIM; val fill = if (hovered) GLASS_FILL_HOVER else GLASS_FILL
+		return listOf(
+
+			intArrayOf(x + 2, y + 1, r - 2, b - 1, fill), intArrayOf(x + 1, y + 2, x + 2, b - 2, fill), intArrayOf(r - 2, y + 2, r - 1, b - 2, fill),
+
+			intArrayOf(x + 2, y, r - 2, y + 1, rim), intArrayOf(x + 2, b - 1, r - 2, b, rim),
+			intArrayOf(x, y + 2, x + 1, b - 2, rim), intArrayOf(r - 1, y + 2, r, b - 2, rim),
+			intArrayOf(x + 1, y + 1, x + 2, y + 2, rim), intArrayOf(r - 2, y + 1, r - 1, y + 2, rim),
+			intArrayOf(x + 1, b - 2, x + 2, b - 1, rim), intArrayOf(r - 2, b - 2, r - 1, b - 1, rim),
+
+			intArrayOf(x + 2, y + 1, r - 2, y + 2, GLASS_SHINE), intArrayOf(x + 2, b - 2, r - 2, b - 1, GLASS_SHADE),
+		)
 	}
 
 	fun place(rx: Int, ry: Int): Pair<Int, Int> = (rx + W + GAP) to ry
@@ -95,8 +117,8 @@ object ApexInventoryButton {
 
 	fun install(screen: Screen) {
 		if (screen !is InventoryScreen) return
-		val acc = screen as dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
-		val b = Button { acc.x_Apex to acc.y_Apex }
+		val acc = screen as dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
+		val b = Button { acc.apexLeft to acc.apexTop }
 		Screens.getWidgets(screen).add(b)
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.beforeExtract(screen).register { _, _, _, _, _ -> b.sync() }
 	}

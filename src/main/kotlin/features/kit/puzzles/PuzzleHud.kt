@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: dungeon puzzle status HUD, read from the tab list's "Puzzles: (N)" section. Read-only, no network.
- * Hidden during the boss fight when configured: a "[BOSS] " chat line other than The Watcher (blood room, still the
- * clear phase) or an F7 BossPhaseEvent sets the boss flag, and a world change clears it.
  */
 package dev.ashtonite365.apex.features.kit.puzzles
 

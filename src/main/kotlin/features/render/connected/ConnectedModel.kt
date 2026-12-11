@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, the wrapped block model. Near terrain (through the Fabric renderer API) remaps UVs
- * in a quad transform at emit time, with the tile chosen by [ConnectCore.decide]. Apex Far Terrain never draws
- * connected textures: it meshes [ConnectedModel.original] (see [FarPlain]), and inside [FarPlain.meshing] this model
- * emits its original quads unchanged. CPU-side only: any GPU, any shader.
  */
 package dev.ashtonite365.apex.features.render.connected
 

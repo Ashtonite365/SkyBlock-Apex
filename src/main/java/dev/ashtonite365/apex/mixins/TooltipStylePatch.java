@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): resolve the tooltip style before vanilla turns it into
- * "<ns>:tooltip/<path>_background/_frame" sprites. Picks the per-rarity style and falls back to the default
- * style when a style's sprites are missing from the GUI atlas (no purple-black tooltips). Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

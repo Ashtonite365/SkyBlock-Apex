@@ -1,34 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: dungeon room corner / rotation lookup (pure, unit-tested). Every room has a blue terracotta marker
- * at one of the four roof corners (x/z +-15 from the cell centre). The old lookup trusted the client WORLD_SURFACE
- * heightmap at the room centre and required the marker at exactly that height, so an off-by-one heightmap, any
- * block above the roof (or a gold block on it) meant "no corner" and every solver built on it drew nothing.
- *
- * Now:
- *  1. Fast path (unchanged behaviour): the heightmap roof, marker at exactly that height.
- *  2. Fallback: scan the cell-centre column down from [SCAN_TOP] to [SCAN_BOTTOM] for the first block that is
- * neither air nor gold (skips gold blocks the same way, WorldScan.getRoomCore; idea only, no code
- *     copied), then accept the marker within +-[Y_TOLERANCE] of that height.
- *  Both paths check the player's cell first, then the other cells of the same multi-cell room.
- *
- * 18 Oct 2026 (secret finders / puzzle solvers "room corner not found" in big rooms and outside the map):
- *  - The other cells of the room used to be "the 8 neighbours with exactly the same roof", so the marker of a 1x3 /
- *    1x4 / L room 2-3 cells away was never reached, and a separate room next door with an equal roof height could
- *    be taken instead. Now [roomCells] walks the room: a 4-neighbour belongs to it when its roof is within
- *    [ROOF_TOLERANCE] AND the 1-block gap between the two cells is built at roof height (separate rooms leave that
- *    gap open; doors are lower). Up to [MAX_ROOM_CELLS] cells.
- *  - Last fallback [cornerColumns]: the marker is the top block of its corner column, so read the top block of each
- *    candidate corner column; exactly one blue terracotta wins. Covers a junk block high above the room centre
- *    (seen in the log: scanned roof y=146 with the heightmap at 255).
- *  - A position outside the 6x6 room grid (boss rooms, the lobby) is reported as such instead of scanned.
- *
- * 18 Oct 2026 (F7, Breakable Walls missing walls): the walk still joined separate rooms. Log 18:44:01-18:44:13
- * (player in cells 1,1 / 0,1): the Boulder lookup alternated between corner (-200,-200) (cell 0,0) and (-138,-170),
- * the marker of the Entrance in cell 1,0. Two markers means the walk had spanned two or more rooms. That gave the
- * wrong cell set, so the wrong shape for DungeonRoomTracker, so no room or the wrong room and no walls. Every room has
- * exactly ONE marker. [roomCells] now refuses a neighbour that has a marker of its own once the room already has one.
  */
 package dev.ashtonite365.apex.features.dungeon
 

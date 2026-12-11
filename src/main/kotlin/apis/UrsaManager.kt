@@ -19,6 +19,8 @@ import dev.ashtonite365.apex.util.net.HttpUtil
 object UrsaManager {
 	private const val HOST = "ursa.notenoughupdates.org"
 
+	private val REQUEST_TIMEOUT: Duration = Duration.ofSeconds(20)
+
 	private class Session(val token: String, val expires: Instant, val host: String) {
 		fun usableFor(target: String) = target == host && Instant.now().plusSeconds(60) < expires
 	}
@@ -37,13 +39,29 @@ object UrsaManager {
 		return handshake.withLock { send(path, bodyHandler, reusableSession(HOST)) }
 	}
 
-	private suspend fun <T> send(path: List<String>, bodyHandler: HttpResponse.BodyHandler<T>, known: Session?): T {
+	suspend fun requestRaw(path: List<String>): RawResponse {
+		val response = requestResponse(path, HttpResponse.BodyHandlers.ofString())
+		return RawResponse(response.statusCode(), response.body() ?: "")
+	}
+
+	fun dropSession() { session = null }
+
+	suspend fun <T> requestResponse(path: List<String>, bodyHandler: HttpResponse.BodyHandler<T>): HttpResponse<T> {
+		reusableSession(HOST)?.let { return exchange(path, bodyHandler, it) }
+		return handshake.withLock { exchange(path, bodyHandler, reusableSession(HOST)) }
+	}
+
+	private suspend fun <T> send(path: List<String>, bodyHandler: HttpResponse.BodyHandler<T>, known: Session?): T =
+		exchange(path, bodyHandler, known).body()
+
+	private suspend fun <T> exchange(path: List<String>, bodyHandler: HttpResponse.BodyHandler<T>, known: Session?): HttpResponse<T> {
 		val request = HttpUtil.request(urlFor(HOST, path))
+		request.request.timeout(REQUEST_TIMEOUT)
 		if (known != null) request.header("x-ursa-token", known.token) else proveAccount(request)
 		val response = request.execute(bodyHandler).await()
 		adoptToken(response.headers())
-		if (response.statusCode() != 200) Apex.logger.error("Failed to contact ursa minor: ${response.statusCode()}")
-		return response.body()
+		if (response.statusCode() != 200) Apex.logger.error("Failed to contact ursa minor: ${response.statusCode()} (${path.joinToString("/")})")
+		return response
 	}
 
 	private suspend fun proveAccount(request: HttpUtil.Request) = withContext(Dispatchers.IO) {

@@ -48,3 +48,4 @@ object DianaWaypoints {
 	@Subscribe
 	fun burrowAttack(event: AttackBlockEvent) = NearbyBurrowsSolver.onBlockClick(event.blockPos)
 }
+

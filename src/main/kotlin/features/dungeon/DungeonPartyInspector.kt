@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): dungeon party inspector (/apex dungeonparty).
- * Dungeon party overview idea (see CREDITS.md); reimplemented from the feature description,
- * no code copied. Display only: it prints a chat summary, it never sends anything.
  */
 package dev.ashtonite365.apex.features.dungeon
 

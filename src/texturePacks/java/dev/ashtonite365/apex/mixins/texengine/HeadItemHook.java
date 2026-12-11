@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: a worn head item whose pack model has an explicit head variant is drawn with it
- * instead of the vanilla skull (SPEC §2.3.1). The spare render state is swapped, not reallocated, every frame.
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

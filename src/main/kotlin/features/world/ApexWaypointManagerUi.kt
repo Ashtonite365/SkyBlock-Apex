@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex Waypoints: the manager shown in /apex > Miscellaneous > Render > Apex Waypoints. A form (Name, X, Y, Z,
- * "Use my position", "Add Waypoint") and the saved waypoints grouped by island (an island header, then one row per
- * waypoint with its visible switch and a Delete button). Built from the MoulConfig components the settings screen
- * already uses (TextFieldComponent, SwitchComponent, ApexButton, ArrayComponent).
  */
 package dev.ashtonite365.apex.features.world
 
@@ -77,6 +72,12 @@ object ApexWaypointManagerUi {
 		x = p.x.toString(); y = p.y.toString(); z = p.z.toString()
 		formIsland = ApexWaypoints.currentIsland()
 		status = Component.literal("§7Filled in your position on ${ApexWaypoints.islandLabel(formIsland!!)}.")
+	}
+
+	fun addHere(newName: String): Component {
+		name = newName; x = ""; y = ""; z = ""; formIsland = null
+		addFromForm()
+		return status
 	}
 
 	fun addFromForm() {

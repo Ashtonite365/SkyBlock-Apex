@@ -1,6 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * APEX-26.3 PORT: JEI recipe categories for SkyBlock recipes (replaces the REI categories).
  */
 package dev.ashtonite365.apex.compat.jei
 

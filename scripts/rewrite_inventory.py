@@ -76,7 +76,7 @@ for f in sorted(root.glob('src/main/**/*.kt')):
         _, obj, name, cat = owner[-1]
         kind = m.group(1)
         if kind == 'autoClick': kind = 'customMenuAutoClick'
-        sub_toggle = kind == 'riskySubToggle'
+        sub_toggle = kind == 'riskySubToggle'  # ⚠ sub-option (may default ON under a ⚠ parent that defaults OFF)
         if sub_toggle: kind = 'riskyToggle'
         main, sub = place_key(cat, name, rel, m.group(2))
         kb = 'keybind' if kind.startswith('keyBinding') else ''
@@ -113,6 +113,9 @@ rows = final
 paths = [m[1] for m in mig]
 dup = {p for p in paths if paths.count(p) > 1}
 assert not dup, dup
+# Rows for options another chunk adds that are not in this branch's sources yet (kept so no saved value is lost).
+# H3 (rw-h3 ad6ad10f, D13 NearbySeaCreatures): the new FishingHelper options. nearby-creatures-health/-limit/-hud are
+# reached through H3's own sh-sea-creatures.* rows, so only the two brand-new keys are listed here.
 EXTRA_ROWS = [
     ('fishing-helper.nearby-creatures-rare-first', 'fishing.fishing-helper.nearby-creatures-rare-first', 'toggle', ''),
     ('fishing-helper.nearby-creatures-separate', 'fishing.fishing-helper.nearby-creatures-separate', 'toggle', ''),
@@ -123,7 +126,9 @@ assert len(paths) == len(set(paths)), 'extra row collides'
 PREFIX_RULES = [
     ('misc-extras.boost-*', 'misc.misc-extras.boost-*', 'integer', 'misc'),
     ('puzzle-solvers.spirit-leap-key-*', 'dungeons.puzzle-solvers.spirit-leap-key-*', 'keyBindingWithDefaultUnbound', ''),
+    # H1 (rw-h1 52dab2f5) places wardrobe-keybinds in gui.wardrobe-keybinds, group pets-wardrobe.
     ('wardrobe-keybinds.slot-*', 'gui.wardrobe-keybinds.slot-*', 'keyBinding', 'pets-wardrobe'),
+    # '#' = digits only, so the exact rows loadout-keybinds.loadout-keybinds / pet-keybinds.pet-keybinds stay exact.
     ('loadout-keybinds.loadout-#', 'gui.loadout-keybinds.loadout-#', 'keyBindingWithDefaultUnbound', 'pets-wardrobe'),
     ('pet-keybinds.pet-#', 'gui.pet-keybinds.pet-#', 'keyBindingWithDefaultUnbound', 'pets-wardrobe'),
 ]

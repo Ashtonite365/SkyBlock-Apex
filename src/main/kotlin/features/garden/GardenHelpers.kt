@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): garden helpers, options of GardenTools.
- * Inspired by the visitor shopping list, money per hour, Jacob contest warning and composter display
- * (feature descriptions only); original implementation, no code copied.
  */
 package dev.ashtonite365.apex.features.garden
 
@@ -12,6 +8,7 @@ import kotlinx.serialization.serializer
 import net.minecraft.network.chat.Component
 import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.events.ChestInventoryUpdateEvent
+import dev.ashtonite365.apex.events.SlotClickEvent
 import dev.ashtonite365.apex.events.CommandEvent
 import dev.ashtonite365.apex.events.HudRenderEvent
 import dev.ashtonite365.apex.events.ProcessChatEvent
@@ -35,6 +32,7 @@ import dev.ashtonite365.apex.util.mc.loreAccordingToNbt
 import dev.ashtonite365.apex.util.render.drawHudLines
 import dev.ashtonite365.apex.util.repoItemId
 import dev.ashtonite365.apex.util.skyblock.TabListAPI
+import dev.ashtonite365.apex.util.mc.TabListReader
 import dev.ashtonite365.apex.util.bareText
 
 object GardenHelpers {
@@ -52,6 +50,42 @@ object GardenHelpers {
 
 	fun parseVisitorArrival(line: String): String? = ARRIVED.matchEntire(line.trim())?.groupValues?.get(1)
 	fun parseVisitorAccepted(line: String): String? = ACCEPTED.matchEntire(line.trim())?.groupValues?.get(1)
+
+	private val SERVED = Regex("^(?:You served (.+?)!?|(.+) has been served!?)$")
+	private val VISITOR_HEADER = Regex("^Visitors: \\((\\d+)\\)")
+
+	fun parseVisitorServed(line: String): String? = SERVED.matchEntire(line.trim())?.let { it.groupValues[1].ifEmpty { it.groupValues[2] } }
+
+	fun parseVisitorCompleted(line: String): String? = parseVisitorAccepted(line) ?: parseVisitorServed(line)
+
+	fun parseVisitorNames(tab: List<String>): List<String>? {
+		val start = tab.indexOfFirst { VISITOR_HEADER.containsMatchIn(it.trim()) }
+		if (start < 0) return null
+		val out = mutableListOf<String>()
+		for (raw in tab.drop(start + 1)) {
+			val line = raw.trim()
+			if (line.isEmpty() || line.startsWith("Next Visitor") || line.startsWith("Area:") || line.startsWith("Plot") || line.startsWith("Visitors:")) break
+			out += line.removePrefix("[NPC] ").trim()
+		}
+		return out
+	}
+
+	fun removeWanted(wanted: MutableMap<String, *>, name: String): Boolean {
+		if (wanted.remove(name) != null) return true
+		val key = wanted.keys.firstOrNull { it.equals(name, true) || it.startsWith(name, true) || name.startsWith(it, true) }
+		return key != null && wanted.remove(key) != null
+	}
+
+	fun shoppingListVisible(island: SkyBlockIsland?, listOn: Boolean, hubOn: Boolean): Boolean =
+		listOn && (island == SkyBlockIsland.GARDEN || (hubOn && island == SkyBlockIsland.HUB))
+
+	fun completedByLeavingTab(pending: String?, tabNames: List<String>?): String? {
+		if (pending.isNullOrBlank() || tabNames == null) return null
+		val gone = tabNames.none { it.equals(pending, true) || it.startsWith(pending, true) || pending.startsWith(it, true) }
+		return pending.takeIf { gone }
+	}
+
+	private var pendingAccept: String? = null
 
 	fun parseRequired(lore: List<String>): Map<String, Int> {
 		val start = lore.indexOfFirst { it.trim() == "Items Required:" }
@@ -71,12 +105,33 @@ object GardenHelpers {
 		return out
 	}
 
+	private fun dropVisitor(name: String) {
+		val wanted = DConfig.data?.wanted ?: return
+		if (removeWanted(wanted, name)) {
+			DConfig.markDirty()
+			visitorsChanged()
+		}
+		if (pendingAccept != null && (pendingAccept.equals(name, true) || pendingAccept!!.startsWith(name, true) || name.startsWith(pendingAccept!!, true)))
+			pendingAccept = null
+	}
+
 	@Subscribe
 	fun onChat(event: ProcessChatEvent) {
-		if (SkyBlockSession.skyblockIsland != SkyBlockIsland.GARDEN) return
+		if (SkyBlockSession.skyblockIsland != SkyBlockIsland.GARDEN && SkyBlockSession.skyblockIsland != SkyBlockIsland.HUB) return
 		val line = event.bareText
 		parseVisitorArrival(line)?.let { if (T.visitorAlert) Alerts.show(Component.literal("§a§lVisitor: " + if (T.visitorColourNames) GardenVisitorExtras.colouredName(it) else "§f$it"), kotlin.time.Duration.parse("2s")) }
-		parseVisitorAccepted(line)?.let { name -> DConfig.data?.wanted?.remove(name); DConfig.markDirty(); visitorsChanged() }
+		parseVisitorCompleted(line)?.let { dropVisitor(it) }
+	}
+
+	@Subscribe
+	fun onAcceptClick(event: SlotClickEvent) {
+		if (SkyBlockSession.skyblockIsland != SkyBlockIsland.GARDEN) return
+		val name = event.stack.hoverName.bareText.trim()
+		val title = Client.containerScreen?.title?.bareText?.trim().orEmpty()
+		when (name) {
+			"Accept Offer" -> if (title.isNotEmpty()) pendingAccept = title
+			"Refuse Offer" -> if (title.isNotEmpty() && pendingAccept == title) pendingAccept = null
+		}
 	}
 
 	@Subscribe
@@ -144,6 +199,10 @@ object GardenHelpers {
 
 	@Subscribe
 	fun onTick(event: TickEvent) {
+		if (event.tickCount % 20 == 0 && SkyBlockSession.skyblockIsland == SkyBlockIsland.GARDEN && pendingAccept != null) {
+			val names = parseVisitorNames(TabListReader.currentSnapshot.body.map { it.bareText })
+			completedByLeavingTab(pendingAccept, names)?.let { dropVisitor(it) }
+		}
 		if (event.tickCount % 40 != 0 || !SkyBlockSession.inSkyBlock) return
 		if (T.composterLowAlert && SkyBlockSession.skyblockIsland == SkyBlockIsland.GARDEN) {
 			val (om, fuel) = parseComposter(TabListAPI.getWidgetLines(TabListAPI.WidgetName.COMPOSTER).map { it.bareText })
@@ -235,7 +294,7 @@ object GardenHelpers {
 	@Subscribe
 	fun onHud(event: HudRenderEvent) {
 
-		if (!T.visitorShoppingList || SkyBlockSession.skyblockIsland != SkyBlockIsland.GARDEN) { shoppingListCache.invalidate(); return }
+		if (!shoppingListVisible(SkyBlockSession.skyblockIsland, T.visitorShoppingList, T.visitorListInHub)) { shoppingListCache.invalidate(); return }
 		val data = DConfig.data ?: return
 		val lines = shoppingListCache.lines(data, visitorsVersion)
 		if (lines.isEmpty()) return

@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): fire overlay setting (MiscRender fire-overlay): hidden, or "Low on Fire"
- * (the normal animated fire texture minus its top pixel row, squashed to the bottom 20% of the screen; idea from the "Low On Fire" resource pack by Haikis, no
- * assets used). Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

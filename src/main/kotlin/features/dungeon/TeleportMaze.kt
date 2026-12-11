@@ -1,31 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Teleport Maze puzzle, pure logic (no Minecraft types, unit-tested). Rendering lives in
- * TeleportMazeSolver.kt. Visual only.
- *
- * Pads are end portal frames, given as packed (x, y, z) Ints in [Pad]. The caller scans the WHOLE dungeon room
- * (32-block grid cell, full height) for frames when the first pad is stood on, and rescans after each teleport.
- *
- * Teleports: Hypixel drops you BESIDE the destination pad (x.5, 69.5, z.5, within ~1 block of the frame), not on it,
- * so the arrival pad is the nearest pad within [ARRIVAL_RADIUS]. Links are two-way: stepping on the arrival pad takes
- * you straight back, so one teleport A -> B records A -> B and B -> A. An arrival with no pad nearby, or outside the
- * pads' bounding box plus [EXIT_MARGIN], is an EXIT (back to the entrance / out of the maze): its source pad is
- * recorded in [Tracker.exits] and never recommended.
- *
- * Layout (third-party room-relative pad table, BSD-3-Clause; CREDITS.md, NOTICE): 30 pads in a 22x22 block
- * footprint. Seven outer cells of four pads (corners of a 6x6 square, cells on an 8-block grid) form a U, and the
- * two remaining pads sit in the middle, at the end of the entrance corridor: the START hub (where you walk in; the
- * wrong-way "exit" landings put you back in that corridor). They were mislabelled "Final room" before. The grid is
- * taken from the pads' own bounding box, so it does not depend on room rotation. The finish is not part of the pad
- * layout, so nothing is ever labelled "final room" from the layout alone.
- *
- * "Likely" pad: the usual heuristic: after every teleport
- * Hypixel turns you to face the pad that leads on; every unvisited pad whose box (inflated 0.75) is hit by a 32-block
- * ray along the arrival yaw/pitch stays a candidate, and candidates are intersected across teleports (reset when
- * empty). Other mods do the same intersection with sampled ray points; the idea only is used here, no code
- * (see CREDITS.md). Fallback inside a cell: the unvisited pad whose direction is closest to the
- * arrival yaw.
  */
 package dev.ashtonite365.apex.features.dungeon
 

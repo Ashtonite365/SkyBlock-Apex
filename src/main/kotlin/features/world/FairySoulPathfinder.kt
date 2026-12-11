@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): the shared block-level walking pathfinder.
- * Written from scratch. Walking A* (2-high air over standable ground, 1-block step-ups, stairs, unlimited drops,
- * ladders/vines climbable, upward limit 6 growing by 2 per failed search) on a block snapshot taken on the client
- * thread (optionally a few columns per tick, so a big snapshot never stalls a frame); the search itself runs off the
- * render thread with a node cap. Used by the Fairy Souls "line to nearest soul" ([FairySoulPathfinder]) and the
- * dungeon Nearest Locked Door key path (KeyHighlight), each with its own [BlockPathPlanner] instance.
- * Display only: it never moves or clicks for you.
  */
 package dev.ashtonite365.apex.features.world
 

@@ -54,6 +54,6 @@ object CenturyRaffleFeatures {
 		val team = sliceToColor[Client.mainHandStack.view().repoItemId] ?: return
 		val player = event.entity as? Player ?: return
 		val style = iconStyle(player.feedbackDisplayName) ?: return
-		if (style.color?.value == team.searchedTextRgb) event.renderState.overlayTexture_apex = team.tintOverlay
+		if (style.color?.value == team.searchedTextRgb) event.renderState.apexOverlay = team.tintOverlay
 	}
 }

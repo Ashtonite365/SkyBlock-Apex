@@ -1,15 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, region mesher (far-terrain worker thread).
- *
- * Turns the stored surface of one 8x8-chunk region into vanilla BLOCK-format vertex buffers (one per layer) using the
- * game's own block-model and fluid tessellators, so every face uses the block's real atlas sprites, biome tint and
- * ambient occlusion. Only blocks with a visible face ([SurfaceFaces]) are tessellated, every quad passes
- * [SurfaceFaces.quadVisible] (hidden only when the neighbour's face completely covers it), and chunks are written in slot order with their vertex ranges recorded, so the renderer can leave out chunks that
- * vanilla is drawing itself. Each layer's quads are then grouped by the way they face ([SurfaceFaceCull]: six
- * directions plus "always"), chunks still in slot order inside every group, so the renderer can also leave out a whole
- * direction that faces away from the camera.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

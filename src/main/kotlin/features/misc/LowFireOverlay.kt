@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): geometry of the "Low on Fire" first-person fire overlay (MiscRender
- * fire-overlay = low-on-fire). Idea from the "Low On Fire" resource pack by Haikis (idea only, no assets or code
- * used). Original implementation.
  */
 package dev.ashtonite365.apex.features.misc
 

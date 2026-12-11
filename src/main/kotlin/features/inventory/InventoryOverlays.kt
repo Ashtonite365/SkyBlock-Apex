@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex inventory overlays.
  */
 package dev.ashtonite365.apex.features.inventory
 
@@ -22,7 +20,7 @@ import dev.ashtonite365.apex.events.ItemTooltipEvent
 import dev.ashtonite365.apex.events.ReloadRegistrationEvent
 import dev.ashtonite365.apex.events.ScreenRenderPostEvent
 import dev.ashtonite365.apex.features.inventory.storageoverlay.VirtualInventory
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.repo.ExpLadders
 import dev.ashtonite365.apex.repo.HypixelStaticData
 import dev.ashtonite365.apex.repo.ReforgeStore.kJson
@@ -125,9 +123,9 @@ object InventoryOverlays {
 		if (!TConfig.equipmentOverlay || !SkyBlockSession.inSkyBlock) return
 		val screen = event.screen as? InventoryScreen ?: return
 		val saved = DConfig.data?.equipment ?: return
-		val origin = screen as AccessorHandledScreen
-		val x = origin.x_Apex - 26
-		val top = origin.y_Apex + 8
+		val origin = screen as ContainerScreenAccess
+		val x = origin.apexLeft - 26
+		val top = origin.apexTop + 8
 		val ctx = event.drawContext
 		ctx.fill(x - 4, top - 4, x + 20, top + 72, 0xE0303030.toInt())
 		repeat(4) { row ->
@@ -161,9 +159,9 @@ object InventoryOverlays {
 			ExpLadders.getExpLadder(pet.species, it).getPetLevel(pet.xp).levelText
 		}
 		val lines = katLines(pet.level.levelText, after)
-		val origin = screen as AccessorHandledScreen
-		val x = origin.x_Apex - 10 - lines.maxOf { Client.font.width(it) }
-		for ((i, line) in lines.withIndex()) event.drawContext.text(Client.font, line, x, origin.y_Apex + 25 + i * 20, 0xFFFFD700.toInt())
+		val origin = screen as ContainerScreenAccess
+		val x = origin.apexLeft - 10 - lines.maxOf { Client.font.width(it) }
+		for ((i, line) in lines.withIndex()) event.drawContext.text(Client.font, line, x, origin.apexTop + 25 + i * 20, 0xFFFFD700.toInt())
 	}
 
 	private val TROPHY_TIERS = arrayOf("_BRONZE", "_SILVER", "_GOLD", "_DIAMOND")
@@ -222,9 +220,9 @@ object InventoryOverlays {
 	fun onRenderTrophy(event: ScreenRenderPostEvent) {
 		if (!TConfig.trophyReward || !isTrophyMenu()) return
 		val screen = event.screen as? AbstractContainerScreen<*> ?: return
-		val origin = screen as AccessorHandledScreen
+		val origin = screen as ContainerScreenAccess
 		val lines = trophyPanel(tally(chestStacks(screen), trophyValues), trophyValues.isNotEmpty())
-		drawPanel(event, origin.x_Apex + origin.backgroundWidth_Apex + 3, origin.y_Apex, lines)
+		drawPanel(event, origin.apexLeft + origin.apexImageWidth + 3, origin.apexTop, lines)
 	}
 
 	@Subscribe
@@ -278,9 +276,9 @@ object InventoryOverlays {
 				else Offer(stack.view().repoItemId, stack.hoverName.bareText, stack.count)
 			}
 		}
-		val origin = screen as AccessorHandledScreen
+		val origin = screen as ContainerScreenAccess
 		val lines = tradePanel(sideTotal(offers(0..3), ::priceOf), sideTotal(offers(5..8), ::priceOf))
-		drawPanel(event, origin.x_Apex + origin.backgroundWidth_Apex + 3, origin.y_Apex, lines)
+		drawPanel(event, origin.apexLeft + origin.apexImageWidth + 3, origin.apexTop, lines)
 	}
 
 	private fun drawPanel(event: ScreenRenderPostEvent, x: Int, y: Int, lines: List<String>) {

@@ -88,7 +88,7 @@ object ProfileViewerQuickStats {
 		if (!inFlight.add(key)) return
 		Apex.coroutineScope.launch {
 			val (summary, error) = try {
-				when (val r = ProfileViewer.load(name)) {
+				when (val r = ProfileViewer.loadSafely(name)) {
 					is ProfileViewer.LoadResult.Error -> null to r.message
 					is ProfileViewer.LoadResult.Success -> summarise(r.data) to null
 				}

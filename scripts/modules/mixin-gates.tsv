@@ -26,6 +26,6 @@ feature/StreamerModeTeamNamePatch.java	streamer-mode
 CopyChatPatch.java	copy-chat
 DisableHurtCam.java	fixes
 HideStatusEffectsPatch.java	fixes
-HudRenderEventsPatch.java	fixes
+hooks/HudHooks.java	fixes
 MixinPlayerScreenHandler.java	fixes
 MixinRecipeBookScreen.java	fixes

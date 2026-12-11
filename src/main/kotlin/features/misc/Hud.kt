@@ -1,4 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ashtonite365
 // SPDX-License-Identifier: GPL-3.0-or-later
+
 package dev.ashtonite365.apex.features.misc
 
 import org.joml.Vector2i
@@ -32,36 +34,35 @@ object Hud {
 		val hiddenElements = option("hidden-elements", { emptySet<String>() }, dev.ashtonite365.apex.gui.config.StringSetHandler(this))
 	}
 
-	private fun filled(pattern: Component, value: Any): Component = Component.literal(pattern.string.format(value))
+	private fun fill(pattern: Component, value: Any): Component = Component.literal(pattern.string.format(value))
 
-	private fun day(): Component = filled(tr("apex.config.hud.day-count-hud.display", "Day: %s"), (Client.level?.gameTime ?: 0L) / 24000)
-	private fun fps(): Component = filled(tr("apex.config.hud.fps-count-hud.display", "FPS: %s"), Client.game.fps)
+	private fun dayLine(): Component =
+		fill(tr("apex.config.hud.day-count-hud.display", "Day: %s"), (Client.level?.gameTime ?: 0L) / 24000)
 
-	private fun ping(): Component {
-		val uuid = Client.player?.uuid
-		val latency = uuid?.let { Client.connection?.getPlayerInfo(it) }?.latency ?: -1
-		return filled(tr("apex.config.hud.ping-count-hud.display", "Ping: %s ms"), latency)
+	private fun fpsLine(): Component = fill(tr("apex.config.hud.fps-count-hud.display", "FPS: %s"), Client.game.fps)
+
+	private fun pingLine(): Component {
+		val me = Client.player?.uuid
+		val ms = if (me == null) -1 else Client.connection?.getPlayerInfo(me)?.latency ?: -1
+		return fill(tr("apex.config.hud.ping-count-hud.display", "Ping: %s ms"), ms)
 	}
 
-	private fun position(): Component? {
-		val p = Client.player ?: return null
-		val heading = if (!TConfig.coordinatesFacing) "" else " §7" + p.direction.name.lowercase().replaceFirstChar(Char::uppercase)
-		return Component.literal("XYZ: ${p.blockX} ${p.blockY} ${p.blockZ}$heading")
+	private fun coordinateLine(): Component? {
+		val me = Client.player ?: return null
+		val facing = if (TConfig.coordinatesFacing) " \u00a77" + me.direction.name.lowercase().replaceFirstChar(Char::uppercase) else ""
+		return Component.literal("XYZ: ${me.blockX} ${me.blockY} ${me.blockZ}$facing")
+	}
+
+	private fun HudRenderEvent.line(where: HudMeta, text: Component?) {
+		if (text != null) drawHudLines(where, listOf(text))
 	}
 
 	@Subscribe
 	fun drawInfoLines(event: HudRenderEvent) {
 		val c = TConfig
-
-		val shown = listOf<Triple<Boolean, HudMeta, () -> Component?>>(
-			Triple(c.dayCount, c.dayCountHud, ::day),
-			Triple(c.fpsCount, c.fpsCountHud, ::fps),
-			Triple(c.coordinates, c.coordinatesHud, ::position),
-			Triple(c.pingCount, c.pingCountHud, ::ping),
-		)
-		for ((on, where, line) in shown) {
-			if (!on) continue
-			line()?.let { event.drawHudLines(where, listOf(it)) }
-		}
+		if (c.dayCount) event.line(c.dayCountHud, dayLine())
+		if (c.fpsCount) event.line(c.fpsCountHud, fpsLine())
+		if (c.coordinates) event.line(c.coordinatesHud, coordinateLine())
+		if (c.pingCount) event.line(c.pingCountHud, pingLine())
 	}
 }

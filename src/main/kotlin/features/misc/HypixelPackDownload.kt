@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: fetch, verify and cache Hypixel's official SkyBlock Resource Pack from Hypixel's public API
- * (all builds; no build bundles the pack). Pure logic (no Minecraft calls), unit tested; DownloadedHypixelPack is the game side.
- * The pack is (C) Hypixel Inc. under its own licence; Apex never ships or re-distributes it, the player's game downloads it.
  */
 package dev.ashtonite365.apex.features.misc
 
@@ -65,7 +61,12 @@ object PackHash {
 
 class PackHashMismatch(val expected: String, val actual: String) : IOException("SHA-1 mismatch: expected $expected, got $actual")
 
-class HypixelPackCache(val dir: Path, val packFormat: Int = HypixelPackApi.PACK_FORMAT) {
+class HypixelPackCache(
+	val dir: Path,
+	val packFormat: Int = HypixelPackApi.PACK_FORMAT,
+
+	private val keep: (String) -> Boolean = { BuiltinHypixelPack.serves(it, true) },
+) {
 	val zip: Path get() = dir.resolve("hypixel_skyblock-$packFormat.zip")
 	val hashFile: Path get() = dir.resolve("hypixel_skyblock-$packFormat.zip.sha1")
 
@@ -87,16 +88,19 @@ class HypixelPackCache(val dir: Path, val packFormat: Int = HypixelPackApi.PACK_
 		return Cached(zip, actual)
 	}
 
-	fun extract(cached: Cached, description: String): Path {
+	data class Extraction(val root: Path, val recovered: List<String>)
+
+	fun extract(cached: Cached, description: String): Path = extractChecked(cached, description).root
+
+	fun extractChecked(cached: Cached, description: String): Extraction {
 		val out = dir.resolve("hypixel_skyblock-$packFormat-${cached.sha1}")
 		val done = out.resolve(".apex-complete")
-		if (Files.isRegularFile(done)) return out
 		var kept = 0
-		ZipFile(cached.zip.toFile()).use { z ->
+		if (!Files.isRegularFile(done)) ZipFile(cached.zip.toFile()).use { z ->
 			for (e in z.entries()) {
 				if (e.isDirectory) continue
 				val name = e.name
-				if (!safeEntry(name) || !BuiltinHypixelPack.serves(name, true)) continue
+				if (!safeEntry(name) || !keep(name)) continue
 				val target = out.resolve(name).normalize()
 				if (!target.startsWith(out)) continue
 				Files.createDirectories(target.parent)
@@ -106,9 +110,11 @@ class HypixelPackCache(val dir: Path, val packFormat: Int = HypixelPackApi.PACK_
 			}
 		}
 		if (!Files.isRegularFile(out.resolve("pack.mcmeta"))) throw IOException("downloaded pack has no pack.mcmeta")
-		if (kept < 2) throw IOException("downloaded pack has nothing on the keep-list")
-		atomicWrite(done, "$kept\n".toByteArray())
-		return out
+		if (!Files.isRegularFile(done) && kept < 2) throw IOException("downloaded pack has nothing on the keep-list")
+		val report = PackIntegrity.verify(out, cached.zip)
+		if (report.missing.isNotEmpty()) throw PackIncomplete(report)
+		if (!Files.isRegularFile(done)) atomicWrite(done, "$kept\n".toByteArray())
+		return Extraction(out, report.recovered)
 	}
 
 	companion object {
@@ -146,12 +152,14 @@ class HypixelPackFetcher(
 
 		fun ready(root: Path, downloaded: Boolean) {}
 
+		fun recovered(files: List<String>) {}
+
 		fun unavailable(reason: String)
 	}
 
 	sealed interface Result {
-		data class Fresh(val root: Path, val downloaded: Boolean) : Result
-		data class FromCache(val root: Path, val reason: String) : Result
+		data class Fresh(val root: Path, val downloaded: Boolean, val recovered: List<String> = emptyList()) : Result
+		data class FromCache(val root: Path, val reason: String, val recovered: List<String> = emptyList()) : Result
 		data class Unavailable(val reason: String) : Result
 	}
 
@@ -160,18 +168,28 @@ class HypixelPackFetcher(
 			val meta = HypixelPackApi.parse(http.get(HypixelPackApi.PACKS_URL, MAX_API_BYTES).decodeToString())
 				?: throw IOException("API has no ${HypixelPackApi.PACK_ID} pack for format ${cache.packFormat}")
 			val current = cache.verified()
-			val (cached, downloaded) = if (current != null && PackHash.matches(current.sha1, meta.sha1)) current to false
+			var (cached, downloaded) = if (current != null && PackHash.matches(current.sha1, meta.sha1)) current to false
 			else cache.store(http.get(meta.url, MAX_PACK_BYTES), meta.sha1) to true
-			val root = cache.extract(cached, description)
-			notifier.ready(root, downloaded)
-			return Result.Fresh(root, downloaded)
+			val ex = try { cache.extractChecked(cached, description) } catch (e: PackIncomplete) {
+
+				cached = cache.store(http.get(meta.url, MAX_PACK_BYTES), meta.sha1)
+				cache.extractChecked(cached, description)
+			}
+			notifier.ready(ex.root, downloaded)
+			if (ex.recovered.isNotEmpty()) notifier.recovered(ex.recovered)
+			return Result.Fresh(ex.root, downloaded, ex.recovered)
 		} catch (e: Exception) {
 			"${e.javaClass.simpleName}: ${e.message}"
 		}
 		val cached = cache.verified()
 		if (cached != null) {
-			val root = runCatching { cache.extract(cached, description) }.getOrNull()
-			if (root != null) { notifier.ready(root, false); return Result.FromCache(root, failure) }
+
+			val ex = runCatching { cache.extractChecked(cached, description) }.getOrNull()
+			if (ex != null) {
+				notifier.ready(ex.root, false)
+				if (ex.recovered.isNotEmpty()) notifier.recovered(ex.recovered)
+				return Result.FromCache(ex.root, failure, ex.recovered)
+			}
 		}
 		notifier.unavailable(failure)
 		return Result.Unavailable(failure)

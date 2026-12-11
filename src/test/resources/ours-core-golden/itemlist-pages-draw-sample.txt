@@ -60,7 +60,7 @@ item 122,25 SMALL_OUTPUT INFERNAL_HOLLOW_CHESTPLATEx1*13rnullpnull[]
 craft null
 inputs [[DIAMOND_SADAN_HEADx1*0rnullpnull[]], [ESSENCE_DIAMONDx250*0rnullpnull[]], [SKYBLOCK_COINx10000*0rnullpnull[]]]
 label 78,19 ""
-slot 10,24 SMALL_INPUT [TITANIUM_PICKAXEx1*0rnullpnull[],RUSTY_TITANIUM_PICKAXEx1*0rnullpnull[],WOOD_PICKAXEx1*0rnullpnull[],IRON_PICKAXEx1*0rnullpnull[],ELLES_PICKAXEx1*0rnullpnull[],GOLD_PICKAXEx1*0rnullpnull[],ALPHA_PICKx1*0rnullpnull[],DIAMOND_PICKAXEx1*0rnullpnull[],PICKONIMBUSx1*0rnullpnull[],FRACTURED_MITHRIL_PICKAXEx1*0rnullpnull[],STONE_PICKAXEx1*0rnullpnull[],JUNGLE_PICKAXEx1*0rnullpnull[],BINGONIMBUS_2000x1*0rnullpnull[],LAPIS_PICKAXEx1*0rnullpnull[],BANDAGED_MITHRIL_PICKAXEx1*0rnullpnull[],MITHRIL_PICKAXEx1*0rnullpnull[],REFINED_MITHRIL_PICKAXEx1*0rnullpnull[],STONK_PICKAXEx1*0rnullpnull[],ZOMBIE_PICKAXEx1*0rnullpnull[],PROMISING_PICKAXEx1*0rnullpnull[],REFINED_TITANIUM_PICKAXEx1*0rnullpnull[],ROOKIE_PICKAXEx1*0rnullpnull[]]
+slot 10,24 SMALL_INPUT [ALPHA_PICKx1*0rnullpnull[],BANDAGED_MITHRIL_PICKAXEx1*0rnullpnull[],BINGONIMBUS_2000x1*0rnullpnull[],DIAMOND_PICKAXEx1*0rnullpnull[],ELLES_PICKAXEx1*0rnullpnull[],FRACTURED_MITHRIL_PICKAXEx1*0rnullpnull[],GOLD_PICKAXEx1*0rnullpnull[],IRON_PICKAXEx1*0rnullpnull[],JUNGLE_PICKAXEx1*0rnullpnull[],LAPIS_PICKAXEx1*0rnullpnull[],MITHRIL_PICKAXEx1*0rnullpnull[],PICKONIMBUSx1*0rnullpnull[],PROMISING_PICKAXEx1*0rnullpnull[],REFINED_MITHRIL_PICKAXEx1*0rnullpnull[],REFINED_TITANIUM_PICKAXEx1*0rnullpnull[],ROOKIE_PICKAXEx1*0rnullpnull[],RUSTY_TITANIUM_PICKAXEx1*0rnullpnull[],STONE_PICKAXEx1*0rnullpnull[],STONK_PICKAXEx1*0rnullpnull[],TITANIUM_PICKAXEx1*0rnullpnull[],WOOD_PICKAXEx1*0rnullpnull[],ZOMBIE_PICKAXEx1*0rnullpnull[]]
 craft null
 inputs []
 label 78,19 ""

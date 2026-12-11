@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, region layout and draw-range splitting (pure Kotlin, unit-tested).
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

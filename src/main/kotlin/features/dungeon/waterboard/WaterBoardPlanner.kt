@@ -1,17 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Water Board planner and step-by-step guide. Written from scratch; pure.
- *
- * How it plans: every combination of the six gate levers (64) is flowed once on the [WaterGrid] with the water on, from a dry board,
- * giving the set of doors that combination's water reaches ([FlowAtlas]). A "pulse" is: set the levers, water on until
- * its doors are reached, water off. The plan is the cheapest list of pulses (fewest lever flips, then fewest pulses)
- * that reaches every remaining door, where no pulse may touch a door that is already done (or not wanted). Nothing is
- * stored per layout: the board is read live and everything is recomputed whenever it changes.
- *
- * The guide ([WaterBoardGuide]) turns the plan plus the live lever/water state into one instruction at a time:
- * flip these levers (in walking order), turn the water ON, keep it on until the door is reached, turn it OFF.
- * No timers: every instruction is driven by what is seen in the world.
  */
 package dev.ashtonite365.apex.features.dungeon.waterboard
 

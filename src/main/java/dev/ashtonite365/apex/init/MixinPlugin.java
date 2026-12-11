@@ -65,7 +65,7 @@ public class MixinPlugin
 	}
 
 	@Override
-	public void acceptTargets(final Set<String> ours, final Set<String> others) {  }
+	public void acceptTargets(final Set<String> ours, final Set<String> others) {   }
 
 	@Override
 	public List<String> getMixins() {
@@ -77,7 +77,7 @@ public class MixinPlugin
 	}
 
 	@Override
-	public void preApply(final String target, final ClassNode node, final String mixin, final IMixinInfo info) {  }
+	public void preApply(final String target, final ClassNode node, final String mixin, final IMixinInfo info) {   }
 
 	@Override
 	public void postApply(final String target, final ClassNode node, final String mixin, final IMixinInfo info) { this.appliedMixins.add(mixin); }

@@ -2,7 +2,7 @@ package dev.ashtonite365.apex.util
 
 import com.google.auto.service.AutoService
 import dev.ashtonite365.apex.api.v1.ApexAPI
-import dev.ashtonite365.apex.mixins.accessor.AccessorHandledScreen
+import dev.ashtonite365.apex.mixins.access.ContainerScreenAccess
 import dev.ashtonite365.apex.util.compatloader.CompatLoader
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.world.item.ItemStack
@@ -24,7 +24,7 @@ class VanillaHoverSource : HoverStackSource {
 	override val sourcePriority: Int get() = -1
 
 	override fun stackUnderMouse(screen: Screen): ItemStack? =
-		(screen as? AccessorHandledScreen)?.focusedSlot_Apex?.item
+		(screen as? ContainerScreenAccess)?.apexHoveredSlot?.item
 }
 
 @AutoService(HoverStackSource::class)

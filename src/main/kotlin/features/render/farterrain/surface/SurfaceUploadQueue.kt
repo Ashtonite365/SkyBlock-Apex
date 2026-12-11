@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, upload smoothing (pure Kotlin, unit-tested).
- *
- * Finished region meshes wait here (render thread) and go to the GPU a few per frame. Each frame:
- *  1. removals (a null mesh) and meshes of an old generation are handled at once: they cost no upload;
- *  2. urgent meshes: regions within [Budget.urgentReachChunks] of the camera (where the hand-off may need far
- *     terrain's copy of a chunk the game stops drawing, so they must never wait behind smoothing), up to
- *     [Budget.urgentMax] per frame (the old fixed per-frame count), nearest first, outside the byte / time budget;
- *  3. the rest within the frame's budget ([Budget.maxBytes], [Budget.maxNanos], [Budget.maxCount]), at least one per
- *     frame, best first: waited [Budget.ageFrames] frames or more (oldest first), then regions not on the GPU yet
- *     (they fill empty space; a re-mesh's old copy stays drawn meanwhile), then nearest first.
- * A newer mesh for a region replaces a waiting older one (the older is closed): only the latest is ever uploaded.
- * Every entry gets uploaded: one per frame at least, and anything left waiting long enough comes first.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

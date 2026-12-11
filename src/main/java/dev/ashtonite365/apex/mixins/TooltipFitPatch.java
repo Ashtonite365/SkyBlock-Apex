@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: every tooltip stays on screen (flip/clamp, and scale down a tooltip taller than the screen).
- * Maths in TooltipFit. Hooks the single tooltip draw all setTooltipForNextFrame variants end in. Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

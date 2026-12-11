@@ -1,11 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): remaining gap features: dragon fight tracker, zealot/eye counter,
- * Trevor the Trapper helper, Minos Inquisitor alert (+ risky party share), quiver low warning, custom text HUD,
- * real-time clock, and risky players-in-range. Inspired by,, and feature
- * descriptions only. Original implementation, no code copied. The ⚠ Special Zealot alert/path options of the Dragon
- * Tracker are wired in SpecialZealot.kt (carried End Portal Frame detection: idea).
  */
 package dev.ashtonite365.apex.features.misc
 

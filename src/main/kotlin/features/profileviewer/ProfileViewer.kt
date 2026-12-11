@@ -2,7 +2,6 @@ package dev.ashtonite365.apex.features.profileviewer
 
 import com.mojang.brigadier.arguments.StringArgumentType
 import java.io.ByteArrayInputStream
-import java.net.http.HttpResponse
 import java.util.Base64
 import java.util.UUID
 import com.mojang.authlib.GameProfile
@@ -14,7 +13,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.longOrNull
 import kotlin.jvm.optionals.getOrNull
 import net.minecraft.nbt.CompoundTag
@@ -33,6 +31,8 @@ import dev.ashtonite365.apex.util.mc.applyEncodedSkin
 import net.minecraft.network.chat.Component
 import dev.ashtonite365.apex.Apex
 import dev.ashtonite365.apex.annotations.Subscribe
+import dev.ashtonite365.apex.apis.ProfileApi
+import dev.ashtonite365.apex.apis.ProfileApiException
 import dev.ashtonite365.apex.apis.Routes
 import dev.ashtonite365.apex.apis.UrsaManager
 import dev.ashtonite365.apex.commands.get
@@ -65,6 +65,10 @@ object ProfileViewer {
 		val registerStalk by toggle("register-stalk") { true }
 		val partyFinderStats by toggle("party-finder-stats") { true }
 		val lookedAtKeybind by keyBindingWithDefaultUnbound("looked-at-keybind")
+
+		val hypixelApiFallback by toggle("hypixel-api-fallback") { true }
+
+		val hypixelApiKey by string("hypixel-api-key") { "" }
 	}
 
 	@Subscribe
@@ -113,24 +117,52 @@ object ProfileViewer {
 
 	fun open(name: String) {
 		val screen = ProfileViewerScreen(name)
+		screen.onRetry = { load(name, screen) }
 		ScreenUtil.setScreenLater(screen)
+		load(name, screen)
+	}
+
+	private fun load(name: String, screen: ProfileViewerScreen) {
 		Apex.coroutineScope.launch {
-			val result = try {
-				load(name)
-			} catch (e: Exception) {
-				Apex.logger.error("Could not load profile viewer data for $name", e)
-				LoadResult.Error(tr("apex.pv.error", "Could not load profile data: ${e.message}"))
-			}
+			val result = loadSafely(name)
 			withContext(MinecraftDispatcher) {
 				screen.setResult(result)
 			}
 		}
 	}
 
-	sealed interface LoadResult {
-		data class Error(val message: Component) : LoadResult
-		data class Success(val data: PlayerProfiles) : LoadResult
+	suspend fun loadSafely(name: String, loader: suspend (String) -> LoadResult = ::load): LoadResult = try {
+		loader(name)
+	} catch (e: kotlinx.coroutines.CancellationException) {
+		throw e
+	} catch (e: ProfileApiException) {
+		Apex.logger.error("Profile API unavailable for $name: ${e.message}", e)
+		LoadResult.Error(Component.literal(e.userMessage), retryable = true)
+	} catch (e: Exception) {
+		Apex.logger.error("Could not load profile viewer data for $name", e)
+		LoadResult.Error(tr("apex.pv.error-retry", "Could not load profile data, retry"), retryable = true)
 	}
+
+	sealed interface LoadResult {
+
+		data class Error(val message: Component, val retryable: Boolean = false) : LoadResult
+
+		data class Success(val data: PlayerProfiles, val stale: Component? = null, val source: Source = Source.URSA) : LoadResult
+	}
+
+	private class CachedProfiles(val data: PlayerProfiles, val at: Long)
+	private val lastGood = java.util.concurrent.ConcurrentHashMap<UUID, CachedProfiles>()
+
+	internal fun clearCache() = lastGood.clear()
+
+	internal fun fallbackOrThrow(uuid: UUID, e: ProfileApiException, now: Long = System.currentTimeMillis()): LoadResult.Success {
+		val cached = lastGood[uuid] ?: throw e
+		val minutes = ((now - cached.at) / 60_000).coerceAtLeast(0)
+		Apex.logger.warn("Profile API unavailable (${e.message}); showing the copy of $uuid from $minutes min ago")
+		return LoadResult.Success(cached.data, stale = Component.literal("§eCached ${minutes}m ago: ${e.userMessage}"), source = Source.CACHE)
+	}
+
+	internal fun remember(data: PlayerProfiles, now: Long = System.currentTimeMillis()) { lastGood[data.uuid] = CachedProfiles(data, now) }
 
 	data class PlayerProfiles(
 		val uuid: UUID,
@@ -151,16 +183,42 @@ object ProfileViewer {
 		val memberCount: Int,
 	)
 
-	suspend fun ursaJson(path: String): JsonObject {
-		val body = UrsaManager.request(path.split("/"), HttpResponse.BodyHandlers.ofString())
-		return Apex.json.parseToJsonElement(body).jsonObject
+	suspend fun ursaJson(path: String): JsonObject = profileJson(path).first
+
+	enum class Source(val label: String) { URSA("Ursa"), HYPIXEL("Hypixel API"), CACHE("cache") }
+
+	internal var ursaSend: suspend (String) -> dev.ashtonite365.apex.apis.RawResponse = { UrsaManager.requestRaw(it.split("/")) }
+	internal var hypixelSend: suspend (String, String) -> dev.ashtonite365.apex.apis.RawResponse = { p, k -> dev.ashtonite365.apex.apis.HypixelApi.requestRaw(p, k) }
+	internal var fallbackEnabled: () -> Boolean = { TConfig.hypixelApiFallback }
+	internal var apiKey: () -> String = { TConfig.hypixelApiKey }
+	internal var backoffMs: List<Long> = ProfileApi.DEFAULT_BACKOFF_MS
+	internal var sleep: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it) }
+
+	suspend fun profileJson(path: String): Pair<JsonObject, Source> {
+		val ursaFailure = try {
+			return ProfileApi.fetchJson(send = { ursaSend(path) }, dropSession = UrsaManager::dropSession, backoffMs = backoffMs, sleep = sleep) to Source.URSA
+		} catch (e: ProfileApiException) { e }
+		val hyPath = dev.ashtonite365.apex.apis.HypixelApi.pathFor(path)
+		if (!fallbackEnabled() || hyPath == null) throw ursaFailure
+		val key = apiKey().trim()
+		if (key.isEmpty()) throw ursaFailure.withMessage(dev.ashtonite365.apex.apis.HypixelApi.noKeyMessage(ursaFailure))
+		Apex.logger.warn("Ursa failed (${ursaFailure.message}); trying the Hypixel API fallback (${hyPath.substringBefore('?')})")
+		return try {
+			ProfileApi.fetchJson(send = { hypixelSend(hyPath, key) }, reauth = false, backoffMs = backoffMs, sleep = sleep) to Source.HYPIXEL
+		} catch (e: ProfileApiException) {
+			throw e.withMessage(dev.ashtonite365.apex.apis.HypixelApi.failureMessage(e))
+		}
 	}
 
 	suspend fun load(name: String): LoadResult {
 		val uuid = Routes.getUUIDForPlayerName(name)
 			?: return LoadResult.Error(tr("apex.pv.unknown-player", "Unknown player: $name"))
 		val realName = Routes.getPlayerNameForUUID(uuid) ?: name
-		val profilesJson = ursaJson("v1/hypixel/v2/profiles/$uuid")
+		val (profilesJson, source) = try {
+			profileJson("v1/hypixel/v2/profiles/$uuid")
+		} catch (e: ProfileApiException) {
+			return fallbackOrThrow(uuid, e)
+		}
 		if (profilesJson["success"].bool() == false) {
 			return LoadResult.Error(
 				tr("apex.pv.api-error", "Hypixel API error: ${profilesJson["cause"].str() ?: "unknown"}")
@@ -186,7 +244,10 @@ object ProfileViewer {
 		val gameProfile = runCatching {
 			withContext(Dispatchers.IO) { Client.game.services().sessionService.fetchProfile(uuid, false)?.profile() }
 		}.getOrNull()
-		return LoadResult.Success(PlayerProfiles(uuid, realName, displayName, profiles, gameProfile))
+		val data = PlayerProfiles(uuid, realName, displayName, profiles, gameProfile)
+		remember(data)
+		Apex.logger.info("Profile viewer: $realName loaded from ${source.label}")
+		return LoadResult.Success(data, source = source)
 	}
 
 	private fun rankedName(player: JsonObject, name: String): String {

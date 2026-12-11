@@ -9,11 +9,11 @@ import dev.ashtonite365.apex.features.fishing.FishingPlusPorts
 class FishingPlusPortsTest {
 	@Test
 	fun chumTags() {
-		assertTrue(FishingPlusPorts.isChumTag("Bob's Chum Bucket", "Ashton", false))
-		assertFalse(FishingPlusPorts.isChumTag("Ashton's Chum Bucket", "Ashton", false))
-		assertTrue(FishingPlusPorts.isChumTag("Ashton's Chumcap Bucket", "Ashton", true))
-		assertTrue(FishingPlusPorts.isChumTag("3/10 Chums", "Ashton", false))
-		assertFalse(FishingPlusPorts.isChumTag("Squid", "Ashton", false))
+		assertTrue(FishingPlusPorts.isChumTag("Bob's Chum Bucket", "Jordan", false))
+		assertFalse(FishingPlusPorts.isChumTag("Jordan's Chum Bucket", "Jordan", false))
+		assertTrue(FishingPlusPorts.isChumTag("Jordan's Chumcap Bucket", "Jordan", true))
+		assertTrue(FishingPlusPorts.isChumTag("3/10 Chums", "Jordan", false))
+		assertFalse(FishingPlusPorts.isChumTag("Squid", "Jordan", false))
 	}
 
 	@Test

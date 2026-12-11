@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: `/apex dev debugcbt range <n>|all|<block>|never` outlines the areas of the current
- * island's block replacements (SPEC §2.7.4). Rough boxes are orange, areas green; a box is drawn when it is near the
- * player and the player is not inside it.
  */
 package dev.ashtonite365.apex.texengine.apex
 

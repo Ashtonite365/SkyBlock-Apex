@@ -14,7 +14,7 @@ Code: `src/main/kotlin/features/menus/` (MenuRegistry, MenuHost, MenuSettings, M
 - Every container click goes through `MenuClicks.click` / `clickLater` (packet button 0 = left, 1 = right;
   26.3 `InputConstants.MOUSE_BUTTON_*` are 1-based input codes and must never go into the packet).
   Automated clicks use `clickLater` (random 0-50 ms `MenuClickDelay`).
-- Consume rule (Ashton, 25 Oct 2026): a press inside an Apex menu belongs to the menu ONLY. `MenuSession.install`
+- Consume rule: a press inside an Apex menu belongs to the menu ONLY. `MenuSession.install`
   routes press, release, drag and wheel through `MenuInputRouter` (the consuming base; never register your own
   `ScreenMouseEvents` on a menu screen). A press in the view starts an Apex gesture (`MenuInputGuard`): its drags
   never reach any screen, its release is consumed even on the page the press opened, and while it is held vanilla's
@@ -38,7 +38,7 @@ Code: `src/main/kotlin/features/menus/` (MenuRegistry, MenuHost, MenuSettings, M
 - Click sounds: one user press in an Apex menu = exactly one click sound (`MenuPress`); Hypixel's click sounds
   caused by that press (every step of a chain it starts) are muted. Wrap every new menu entry point in `MenuPress.press {}`.
 - MenuChain steps take the PACKET button (0 = left, 1 = right); anything else is rejected.
-- Exception (Ashton): `custom-menu-bank.chain-presets` (one-press deposit/withdraw) is a plain default-ON
+- Exception (Maintainer): `custom-menu-bank.chain-presets` (one-press deposit/withdraw) is a plain default-ON
   `toggle`: no ⚠, no disclaimer flag, not declared through `autoClick`. Its chain still needs
   `custom-menus.automation`. `custom-menu-bank.presets` (show the preset buttons) is a plain default-ON toggle too.
 

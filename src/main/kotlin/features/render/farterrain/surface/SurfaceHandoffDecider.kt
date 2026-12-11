@@ -1,29 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, the per-column hand-off decision (pure Kotlin, unit-tested; SurfaceManager and the
- * simulation tests run this same code).
- *
- * Inputs are only what the game has loaded, what it has built and what it drew (SurfaceDrawnList), plus the game's
- * environmental fog end (rain, water, blindness: nothing past it is visible). Never the render-distance setting, the
- * server's view distance or anything derived from them. Where a radius is needed (the pre-draw band of a renderer's
- * list, the prediction path without any list) it is the one SurfaceGameArea measured from loaded chunks and drawn
- * history.
- *
- * Per column, every frame:
- *  1. The game's area: loaded, all eight neighbours loaded (the game never meshes the outer loaded ring), nearer than
- *     the game's fog end; in the prediction path also inside the measured-radius geometry.
- *  2. The caller's probe: does the game have the column's sections (built, uploaded, faded in)? Only the first
- *     hand-off asks for all of it; afterwards only "still there".
- *  3. First hand-off (SurfaceHandoffTimer): the column's surface section was in the drawn list (drawn-list modes),
- *     its top section is built (the rest built or SurfaceBuiltWait's short extra time), then the 100 ms hold.
- *  4. Still drawn (every frame once shown): with the game's own list, the game draws the column only while one of its
- *     sections is in this frame's list; with a renderer's list, while one was drawn within RECENT_MS. A column the
- *     game does not draw although it is in view is far terrain's that very frame (no gap, and never both: the game
- *     did not draw it), and its hand-off starts over. A column outside the view (behind the camera) stays the
- *     game's: nothing is visible there.
- *  5. Pre-draw (renderer's list and prediction path only, where the answer is a frame late or a guess): within the
- *     measured radius's outer band far terrain also draws behind the game's copy.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

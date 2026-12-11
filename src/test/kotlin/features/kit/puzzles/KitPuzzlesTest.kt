@@ -50,13 +50,13 @@ class KitPuzzlesTest {
 
 	@Test
 	fun puzzleTabParse() {
-		val s = PuzzleHud.parse(listOf("Party (3)", "Puzzles: (3)", " Ice Fill: [✔] (Ashton)", " Quiz: [✖]", " ???: [✦]", "Stats"))!!
+		val s = PuzzleHud.parse(listOf("Party (3)", "Puzzles: (3)", " Ice Fill: [✔] (Jordan)", " Quiz: [✖]", " ???: [✦]", "Stats"))!!
 		assertEquals(3, s.count)
-		assertEquals(PuzzleHud.Entry("Ice Fill", PuzzleHud.Status.DONE, "Ashton"), s.entries[0])
+		assertEquals(PuzzleHud.Entry("Ice Fill", PuzzleHud.Status.DONE, "Jordan"), s.entries[0])
 		assertEquals(PuzzleHud.Status.FAILED, s.entries[1].status)
 		assertEquals("???", s.entries[2].name)
-		assertTrue(PuzzleHud.render(s, true)[1].contains("Ashton"))
-		assertFalse(PuzzleHud.render(s, false)[1].contains("Ashton"))
+		assertTrue(PuzzleHud.render(s, true)[1].contains("Jordan"))
+		assertFalse(PuzzleHud.render(s, false)[1].contains("Jordan"))
 		assertNull(PuzzleHud.parse(listOf("nothing")))
 	}
 

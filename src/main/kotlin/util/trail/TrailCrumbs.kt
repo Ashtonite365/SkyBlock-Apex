@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex error trail: breadcrumbs for screen changes and server/world joins.
  */
 package dev.ashtonite365.apex.util.trail
 

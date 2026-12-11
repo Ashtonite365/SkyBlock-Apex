@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (26.3 port): Arachne calling tracker, sack value tooltips/overlay, duplicate item UUID
- * highlighter and Thunder in a Bottle charge HUD. Ideas from feature descriptions only (see CREDITS.md). Original
- * implementation, no code copied. Arachne kill timer, minis name-tag hider, Broodmother alert and Arachne highlight
- * options: clean-room, logic in features/plus/combat/CombatPlusMerges.kt.
  */
 package dev.ashtonite365.apex.features.misc
 

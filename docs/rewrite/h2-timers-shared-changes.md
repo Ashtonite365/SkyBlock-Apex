@@ -81,7 +81,7 @@ ANY_TRUE/FIRST_SAVED available, skip it (Sky Mall then defaults to shown).
 D11 (slayer): no value merge needed. `timers-overlay.show-slayer` keeps its key and is now the Slayer group toggle.
 
 ## 3. `SettingsRegistry` (`src/main/kotlin/settings/SettingsSections.kt`)
-`SPEC_TIMERS` should list Ashton's full Timers list in this order:
+`SPEC_TIMERS` should list the maintainer's full Timers list in this order:
 `listOf("general", "fishing", "dungeon", "contest", "event", "mining", "slayer", "rift", "crimson-isle", "cooldowns", "buffs", "items", "farming")`
 (or `dev.ashtonite365.apex.features.timers.TimerSection.entries.map { it.id }`). Drop `experimentation` from Timers (Experiments moved to Cooldowns).
 Links (no copies): `link(TIMERS, farming.trevor)`, `link(TIMERS, farming.garden-tools)` (contest/visitor timers, shown from

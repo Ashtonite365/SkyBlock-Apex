@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: hook for the camera-tweaks custom F5 distance (features/kit/render/KitCamera.kt).
  */
 package dev.ashtonite365.apex.mixins.kit;
 

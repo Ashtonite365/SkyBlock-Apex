@@ -67,9 +67,15 @@ class StyleBar {
 	fun drawButton(c: StyleCanvas, p: StylePalette, s: StyleState, g: Geometry, mx: Int, my: Int, held: Boolean) {
 		val hov = g.inDrop(mx.toDouble(), my.toDouble())
 		val look = StyleWidgets.buttonLook(p, StyleWidgets.press(hov, held, open))
-		Shapes.pill(c, g.dropX, g.y, g.dropW, g.h, look.fill, look.border)
-		c.text(StyleChoice.of(s).label, g.dropX + 7, g.y + 3, look.text)
-		c.text("▾", g.dropX + g.dropW - 11, g.y + 3, look.text)
+		if (p.vanilla) {
+			Vanilla.button(c, g.dropX, g.y, g.dropW, g.h, "", StyleWidgets.press(hov, held, open))
+			c.text(StyleChoice.of(s).label, g.dropX + 7, g.y + 3, Vanilla.BUTTON_TEXT, true)
+			c.text("▾", g.dropX + g.dropW - 11, g.y + 3, Vanilla.BUTTON_TEXT, true)
+		} else {
+			Shapes.pill(c, g.dropX, g.y, g.dropW, g.h, look.fill, look.border)
+			c.text(StyleChoice.of(s).label, g.dropX + 7, g.y + 3, look.text)
+			c.text("▾", g.dropX + g.dropW - 11, g.y + 3, look.text)
+		}
 		if (g.switchX >= 0) {
 			c.text(if (s.dark) "☾" else "☀", iconX(g), g.y + 3, p.textDim)
 			StyleWidgets.toggle(c, p, g.switchX, g.y + 2, if (s.dark) 1.0 else 0.0)

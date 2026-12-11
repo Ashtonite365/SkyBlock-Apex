@@ -1,18 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Teleport Maze rendering/glue for TeleportMaze.kt. Visual only: no clicks, no packets, no movement.
- * Draws pad states (start / departed / landed / unknown / likely / back / leave), the learned pad connections of the
- * room you are in (numbered, colour-matched, arrowheads per travelled direction) and exactly one guide target with
- * the only tracer. One label line per pad (state + link number), the guide hint above it.
- *
- * Room gate (fix-tpmazeroom-1025): nothing here runs or draws unless the dungeon room detector says the player is
- * inside the Teleport Maze room ([TeleportMaze.Gate]); only end portal frames inside that room's bounds count as
- * pads. Other rooms with frames (e.g. the Altar) no longer start the tracker. Gate changes log "[ApexTpMaze] gate".
- *
- * Connection lines are thin flat quads on CustomRenderPipelines.COLORED_OMNIPRESENT_QUADS (the same POSITION_COLOR
- * pipeline as WorldDraw.block(), which the visited-pad highlight already uses on 26.3), NOT the line
- * renderers, so they do not touch the 26.3 line vertex-format crash.
  */
 package dev.ashtonite365.apex.features.dungeon
 

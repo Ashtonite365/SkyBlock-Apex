@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: a small lenient JSON reader for pack files. Packs in the wild contain comments,
- * trailing commas and unquoted strings; this reads all of those in one pass straight into Gson trees (which the
- * engine and Minecraft's codecs use), instead of parsing each file twice through two libraries.
  */
 package dev.ashtonite365.apex.texengine.apex
 

@@ -1,17 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex Secrets > Breakable wall locator and Superboom (feat-secrets-1025). Original Apex code.
- *
- * Only the live scan: exposed cracked stone bricks of the dungeon grid ([DungeonBlockIndex], shared with Chests and
- * Crypts) grouped into walls ([clusters], [isWall]: at least [MIN_CLUSTER] blocks, [MIN_HEIGHT] tall, at most
- * [MAX_THICKNESS] thick). No per-room data. Walls of the room you stand in are drawn (its cells and the one-block gap
- * round them, [touchesRoom] / [inRoom]), each once:
- *  - Superboom (its own switch): a wall with a chest or a crypt behind it ([SuperboomRule], tuned in
- *    DungeonSecrets). A cracked ledge with nothing behind is never a Superboom wall.
- *  - Breakable wall (the locator switch): every other wall, in the wall colour.
- * Line of sight by default (hidden behind blocks); the ⚠ through-walls option draws them through blocks. Each wall
- * is one shape ([mesh]) or one box per block ([WallStyle]). [ApexWall] logs which source and rule drew a wall.
  */
 package dev.ashtonite365.apex.features.dungeon
 

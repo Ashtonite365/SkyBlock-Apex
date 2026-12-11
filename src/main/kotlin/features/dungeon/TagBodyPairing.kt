@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: one shared name-tag -> body pairing for dungeon mob highlights (starred mobs, blood mobs).
- * Pairing rules follow the public behaviour of other dungeon mods (ideas only, re-implemented here; see CREDITS.md):
- *  - the body is the entity whose box overlaps the tag's armour stand box moved one block down; player bodies only
- *    when uuid.version() == 2; invisible bodies skipped.
- *  - Hypixel spawns the name stand right after its body, so the stand's entity id is the body's id + 1 ("with some
- *    exceptions"); real players have a version 4 UUID, Hypixel's player-bodied mobs and NPCs a version 2 UUID.
  */
 package dev.ashtonite365.apex.features.dungeon
 

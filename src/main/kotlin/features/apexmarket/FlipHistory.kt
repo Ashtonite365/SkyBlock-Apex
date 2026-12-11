@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex (H4): completed-flip history. Original implementation. Reads chat only: bazaar fills and
- * instant trades, AH purchases and sales. Buys are kept as FIFO lots per item; a later sale of the same
- * item is matched against them and recorded as a flip (buy, sell, profit after tax). Nothing is automated.
  */
 package dev.ashtonite365.apex.features.apexmarket
 

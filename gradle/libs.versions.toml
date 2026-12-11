@@ -1,65 +1,96 @@
 # SPDX-FileCopyrightText: 2023 Linnea Gräf <nea@nea.moe>
+#
 # SPDX-License-Identifier: CC0-1.0
 
 [versions]
+# APEX-26.3 PORT: https://modrinth.com/mod/jei/version/31.12.0.65 (jei-26.3-fabric-31.12.0.65.jar)
 jei = "31.12.0.65"
 minecraft = "26.3"
 
+# Update from https://maven.fabricmc.net/net/fabricmc/fabric-language-kotlin/
 fabric_kotlin = "1.13.12+kotlin.2.4.0"
+# Update from https://kotlinlang.org/
 kotlin = "2.4.0"
+# Update from https://github.com/google/ksp/releases
 kotlin_ksp = "2.3.9"
 
+# Update from https://linkie.shedaniel.dev/dependencies?loader=fabric
 fabric_loader = "0.19.5"
 fabric_api = "0.162.0+26.3"
 architectury = "21.0.5"
 modmenu = "21.0.0"
+# Item list mod APIs, compile-only (optional integrations; nothing of them is bundled).
+# Update from https://maven.shedaniel.me/me/shedaniel/RoughlyEnoughItems-api-fabric/ (MIT)
 rei = "26.3.824"
+# architectury (LGPL-3.0) appears in a few REI API signatures; compile-only, never bundled
 architectury_rei = "22.0.3"
+# EMI for 26.3 ships as the MIT "EMI - Port Forward" build (mod id emi, API package dev.emi.emi.api):
+# https://modrinth.com/mod/pf-emi/version/1.0.1+26.3+fabric
 emi = "1.0.1+26.3+fabric"
 reidev = "33d8900cd6621816680634fcbae2dd07f1cffbd3"
 
+# Update from https://maven.architectury.dev/dev/architectury/loom/dev.architectury.loom.gradle.plugin/
 loom = "1.13.457" # TODO: port back to architectury (and) 1.9.424
 
+# Update from https://modrinth.com/mod/sodium/versions?l=fabric
 sodium = "mc26.3-0.9.2-fabric"
 
+# Update from https://modrinth.com/mod/freecam/versions?l=fabric
 freecammod = "1.4.0-rc.1"
 
+# Update from https://modrinth.com/mod/female-gender/versions?l=fabric
 femalegender = "5.0.0+mc26.3-fabric"
 
+# Update from https://modrinth.com/mod/iris/versions?l=fabric
 iris = "1.11.7+26.3-fabric"
 
 shadow = "9.4.1"
 
+# Update from https://modrinth.com/mod/not-enough-animations/versions?l=fabric
 notenoughanimations = "WQRZ7KyE"
 
+# Update from https://modrinth.com/mod/jade/versions?l=fabric
 jade = "26.3.5+fabric"
 
+# Update from https://modrinth.com/mod/no-chat-restrictions/versions?l=fabric
 noChatRestrictions = "Fabric-MC26.3-v1.3.0"
 
 devauth = "1.2.2"
 
+# Update from https://repo.nea.moe/#/releases/moe/nea/neurepoparser
 neurepoparser = "1.11.0"
 
+# Update from https://github.com/HotswapProjects/HotswapAgent/releases
 hotswap_agent = "2.0.3"
 
+# Update from https://github.com/LlamaLad7/MixinExtras/tags
 mixinextras = "0.5.4"
 
 
+# Update from https://github.com/NotEnoughUpdates/MoulConfig/tags
 moulconfig = "9999.9999.9999" # local build of MoulConfig master 4eaeb73c (modern-26.3), see port notes
 
+# Update from https://repo.nea.moe/#/releases/moe/nea/mc-auto-translations/moe.nea.mc-auto-translations.gradle.plugin
 mcAutoTranslations = "0.5.0"
 
+# Update from https://modrinth.com/mod/hypixel-mod-api/versions?l=fabric
 hypixelmodapi = "1.0.2"
 hypixelmodapi_fabric = "1.0.2+build.1+mc26.1"
 
+# Update from https://github.com/shedaniel/fabric-asm or https://maven.shedaniel.me/me/shedaniel/mm/
 manninghamMills = "2.4.1"
 
+# Update from https://docs.isxander.dev/yet-another-config-lib/installing-yacl
+# Nvm, they just don't update docs: https://modrinth.com/mod/yacl/versions?l=fabric
 yacl = "3.9.7+26.3-fabric"
 
+# Update from https://maven.shedaniel.me/me/shedaniel/cloth/basic-math/
 basicMath = "0.6.1"
 
+# Update from https://mvnrepository.com/artifact/net.lenni0451.classtransform/core
 classtransform = "1.14.1"
 
+# Update from https://mvnrepository.com/artifact/org.ow2.asm/asm/
 asm = "9.9.1"
 
 [libraries]
@@ -90,6 +121,7 @@ manninghamMills = { module = "me.shedaniel:mm", version.ref = "manninghamMills" 
 aaronhmapi = { module = "net.azureaaron:hm-api", version = "1.0.0+1.21" }
 hypixelmodapi = { module = "net.hypixel:mod-api", version.ref = "hypixelmodapi" }
 hypixelmodapi_fabric = { module = "maven.modrinth:hypixel-mod-api", version.ref = "hypixelmodapi_fabric" }
+# Runtime:
 notenoughanimations = { module = "maven.modrinth:not-enough-animations", version.ref = "notenoughanimations" }
 hotswap = { module = "virtual.github.hotswapagent:hotswap-agent", version.ref = "hotswap_agent" }
 architectury_fabric = { module = "dev.architectury:architectury-fabric", version.ref = "architectury" }
@@ -114,5 +146,6 @@ kotlin_plugin_serialization = { id = "org.jetbrains.kotlin.plugin.serialization"
 kotlin_plugin_powerassert = { id = "org.jetbrains.kotlin.plugin.power-assert", version.ref = "kotlin" }
 kotlin_plugin_ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin_ksp" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+#loom = { id = "dev.architectury.loom", version.ref = "loom" }
 loom = { id = "net.fabricmc.fabric-loom", version = "1.17.1" }
 mcAutoTranslations = { id = "moe.nea.mc-auto-translations", version.ref = "mcAutoTranslations" }

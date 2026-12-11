@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: screen layouts (SPEC §2.8) and container title colours (SPEC §2.9).
  */
 package dev.ashtonite365.apex.texengine.apex
 
@@ -57,7 +55,7 @@ object ApexScreens : ScreenLayouts {
 		override fun draw(graphics: GuiGraphicsExtractor, screen: AbstractContainerScreen<*>) {
 			val acc = screen.castAccessor()
 
-			blitAt(graphics, (screen.width - acc.backgroundWidth_Apex) / 2 + x, (screen.height - acc.backgroundHeight_Apex) / 2 + y)
+			blitAt(graphics, (screen.width - acc.apexImageWidth) / 2 + x, (screen.height - acc.apexImageHeight) / 2 + y)
 		}
 		override fun drawDirect(graphics: GuiGraphicsExtractor) = blitAt(graphics, x, y)
 		private fun blitAt(graphics: GuiGraphicsExtractor, left: Int, top: Int) {

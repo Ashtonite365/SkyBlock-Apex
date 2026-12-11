@@ -102,6 +102,7 @@ class MenuSession(
 	}
 
 	internal fun install() {
+		MenuSessions.register(this)
 		setHidden(isHidden())
 		ScreenEvents.afterExtract(screen).register(ScreenEvents.AfterExtract { _, ctx, mx, my, _ ->
 			if (retired) return@AfterExtract
@@ -233,6 +234,18 @@ class MenuFailover(private val onFail: (reason: String, error: Throwable?) -> Un
 		if (failed) orElse else block()
 	} catch (e: Throwable) {
 		fail("$where threw ${e.javaClass.simpleName}: ${e.message}", e); orElse
+	}
+}
+
+object MenuSessions {
+	private val live = java.util.WeakHashMap<AbstractContainerScreen<*>, MutableList<MenuSession>>()
+	fun register(s: MenuSession) { synchronized(live) { live.getOrPut(s.screen) { mutableListOf() } += s } }
+
+	fun of(screen: AbstractContainerScreen<*>): List<MenuSession> = synchronized(live) { live[screen].orEmpty().filter { !it.retired } }
+
+	fun retireAll(screen: AbstractContainerScreen<*>): Int = synchronized(live) {
+		val l = live.remove(screen).orEmpty()
+		l.count { s -> (!s.retired).also { s.retire() } }
 	}
 }
 

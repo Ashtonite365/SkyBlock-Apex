@@ -1,12 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine: per-island block replacements (SPEC §2.7).
- *
- * Lookups run on the chunk-builder threads (vanilla, Sodium), the far-terrain worker and the main thread, once
- * per block, so the data they read is built once per reload and never changed afterwards: each island gets a [Table], a
- * flat two-level array indexed by block-state id, and the island in use is published through one volatile field. A
- * lookup is a volatile read, the state's id, two array reads and (with areas) a few int compares; it allocates nothing.
  */
 package dev.ashtonite365.apex.texengine.apex
 

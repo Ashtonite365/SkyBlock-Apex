@@ -52,7 +52,7 @@ class JeiStyleIsolationTest {
 		assertEquals(JeiLook.VANILLA, JeiStyle.state.look)
 		JeiStyle.choose(JeiLook.SKYGLASS)
 		assertEquals(Style.FORGE, MenuStyle.state.style)
-		MenuStyle.choose(StyleChoice.VANILLA)
+		MenuStyle.choose(StyleChoice.HYPIXEL)
 		assertEquals(JeiLook.SKYGLASS, JeiStyle.state.look)
 		assertFalse(menuTmp.readText().contains("look"))
 		JeiStyle.resetForTests()

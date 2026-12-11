@@ -2,7 +2,6 @@
 package dev.ashtonite365.apex.features.combat
 
 import org.joml.Vector2i
-import net.minecraft.world.entity.decoration.ArmorStand
 import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.events.HudRenderEvent
 import dev.ashtonite365.apex.events.TickEvent
@@ -14,6 +13,7 @@ import dev.ashtonite365.apex.util.bareText
 import dev.ashtonite365.apex.util.render.drawHudLines
 import net.minecraft.network.chat.Component
 import dev.ashtonite365.apex.util.mc.view
+import dev.ashtonite365.apex.util.mc.NamedStands
 import dev.ashtonite365.apex.util.mc.loreAccordingToNbt
 import kotlin.time.Duration.Companion.seconds
 
@@ -46,15 +46,17 @@ object DeployableHud {
 		if (!TConfig.enabled || !SkyBlockSession.inSkyBlock) return
 		val player = Client.player ?: return
 		val level = Client.level ?: return
-		val found = level.getEntitiesOfClass(ArmorStand::class.java, player.boundingBox.inflate(40.0)) { it.hasCustomName() }
-			.mapNotNull { stand ->
-				val m = nameRegex.find(stand.customName?.bareText ?: return@mapNotNull null) ?: return@mapNotNull null
+
+		val found = NamedStands.within(player, event.tickCount, 40.0)
+			.mapNotNull { tag ->
+				if (!DeployableNames.mayBeDeployable(tag.text)) return@mapNotNull null
+				val m = nameRegex.find(tag.text) ?: return@mapNotNull null
 				val range = if (m.groupValues[1].endsWith("Flare")) 40.0 else 18.0
-				if (stand.distanceToSqr(player) > range * range) return@mapNotNull null
+				if (tag.stand.distanceToSqr(player) > range * range) return@mapNotNull null
 				m.groupValues[1] to m.groupValues[2].toInt()
 			}
 		active = found.maxWithOrNull(compareBy({ deployables.indexOf(it.first) }, { it.second }))
-		if (TConfig.miningLanterns) scanLanterns(player, level)
+		if (TConfig.miningLanterns) scanLanterns(player, level, event.tickCount)
 	}
 
 	private val lanternRegex = Regex("^(.*?(?:Lantern|Lamp|Campfire).*?)\\s+(?:(?:(\\d+)m\\s*)?(\\d+)s|(\\d+):(\\d{2}))$")
@@ -65,13 +67,14 @@ object DeployableHud {
 	private var outOfRange = false
 	private var expiryWarned = false
 
-	private fun scanLanterns(player: net.minecraft.world.entity.player.Player, level: net.minecraft.world.level.Level) {
-		val seen = level.getEntitiesOfClass(ArmorStand::class.java, player.boundingBox.inflate(64.0)) { it.hasCustomName() }
-			.mapNotNull { stand ->
-				val m = lanternRegex.matchEntire(stand.customName?.bareText?.trim() ?: return@mapNotNull null) ?: return@mapNotNull null
+	private fun scanLanterns(player: net.minecraft.world.entity.player.Player, @Suppress("UNUSED_PARAMETER") level: net.minecraft.world.level.Level, tickCount: Int) {
+		val seen = NamedStands.within(player, tickCount, 64.0)
+			.mapNotNull { tag ->
+				if (!DeployableNames.mayBeLantern(tag.text)) return@mapNotNull null
+				val m = lanternRegex.matchEntire(tag.text.trim()) ?: return@mapNotNull null
 				val g = m.groupValues
 				val secs = if (g[5].isNotEmpty()) g[4].toInt() * 60 + g[5].toInt() else (g[2].toIntOrNull() ?: 0) * 60 + g[3].toInt()
-				Lantern(g[1].trim(), stand.position(), System.currentTimeMillis() + secs * 1000L)
+				Lantern(g[1].trim(), tag.stand.position(), System.currentTimeMillis() + secs * 1000L)
 			}.minByOrNull { it.pos.distanceToSqr(player.position()) }
 		val now = System.currentTimeMillis()
 		if (seen != null) {
@@ -154,4 +157,9 @@ object DeployableHud {
 		}
 		if (lines.isNotEmpty()) event.drawHudLines(TConfig.hud, lines)
 	}
+}
+
+internal object DeployableNames {
+	fun mayBeDeployable(text: String): Boolean = text.contains("Radiant") || text.contains("lux") || text.contains("Flare")
+	fun mayBeLantern(text: String): Boolean = text.contains("Lantern") || text.contains("Lamp") || text.contains("Campfire")
 }

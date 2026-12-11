@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook: furnace-type screens draw the layout background instead of their own; the
- * flame and arrow progress sprites still draw on top (SPEC §2.8).
  */
 package dev.ashtonite365.apex.mixins.texengine;
 

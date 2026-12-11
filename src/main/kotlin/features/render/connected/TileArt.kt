@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, runtime tile art. Every tile is derived from the texture currently loaded for the
- * block (vanilla or a resource pack), so no tile art ships with Apex. Pure code over ARGB int arrays.
  */
 package dev.ashtonite365.apex.features.render.connected
 

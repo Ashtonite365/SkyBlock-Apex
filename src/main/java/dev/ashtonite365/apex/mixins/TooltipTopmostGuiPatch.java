@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: the Gui frame that hosts the screen. Opens the tooltip-deferral frame at HEAD and runs the
- * postponed deferred pass right after the screen (and Fabric's afterExtract overlays), before the saving indicator
- * and toasts; RETURN flushes again as a safety net. Original implementation.
  */
 package dev.ashtonite365.apex.mixins;
 

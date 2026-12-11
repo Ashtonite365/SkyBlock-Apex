@@ -1,10 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex accessory bag sidebar: magical power, stat totals, reforge counts, duplicates and missing
- * accessories, remembered per profile from the pages of the bag you open.
- * Display only: a click on the sidebar only changes its tab and is consumed (never reaches the server).
- * Docked beside the bag window (AccessorySidebarLayout); long text wraps, and the wheel scrolls tall content.
  */
 package dev.ashtonite365.apex.features.accessories
 

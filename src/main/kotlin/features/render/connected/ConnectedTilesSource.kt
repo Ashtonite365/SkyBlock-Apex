@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: connected textures, the block-atlas sprite source (`apex:connected_tiles`, listed in
- * assets/minecraft/atlases/blocks.json). On every resource reload it makes the tile sprites from the textures that are
- * loaded at that moment (vanilla or any resource pack), so Apex ships no tile art and packs re-texture the tiles too.
  */
 package dev.ashtonite365.apex.features.render.connected
 

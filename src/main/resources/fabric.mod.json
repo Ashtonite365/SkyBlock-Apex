@@ -19,16 +19,16 @@
     "environment": "client",
     "entrypoints": {
         "preLaunch": [
-            "dev.ashtonite365.apex.init.MixinAuditPreLaunch"
+            "dev.ashtonite365.apex.init.AuditMixinsOnLaunch"
         ],
         "main": [
-            "dev.ashtonite365.apex.Apex::onInitialize"
+            "dev.ashtonite365.apex.Apex::startCommon"
         ],
         "mm_shedaniel:early_risers": [
             "dev.ashtonite365.apex.init.EarlyRiser"
         ],
         "client": [
-            "dev.ashtonite365.apex.Apex::onClientInitialize"
+            "dev.ashtonite365.apex.Apex::startClient"
         ],
         "jei_mod_plugin": [
             "dev.ashtonite365.apex.compat.jei.ApexJeiPlugin"

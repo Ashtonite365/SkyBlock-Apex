@@ -26,7 +26,7 @@ object ModuleListModel {
 
 	val SECTION_ORDER = listOf(
 		"Timers", "GUI", "HUD", "Waypoints", "Dungeons", "Secrets", "Mining", "Farming", "Fishing", "Custom Menus",
-		"Experimentation", "Miscellaneous",
+		"Experimentation", "Sounds", "Resources", "Miscellaneous",
 	)
 
 	const val SEPARATOR = " > "

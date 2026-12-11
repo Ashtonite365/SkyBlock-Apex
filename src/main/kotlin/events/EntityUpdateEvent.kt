@@ -1,4 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ashtonite365
 // SPDX-License-Identifier: GPL-3.0-or-later
+
 package dev.ashtonite365.apex.events
 
 import com.mojang.datafixers.util.Pair
@@ -12,7 +14,6 @@ import dev.ashtonite365.apex.annotations.Subscribe
 import dev.ashtonite365.apex.util.Client
 
 sealed class EntityUpdateEvent : ApexEvent() {
-
 	abstract val entity: Entity
 
 	data class AttributeUpdate(override val entity: LivingEntity, val snapshots: List<ClientboundUpdateAttributesPacket.AttributeSnapshot>) :
@@ -26,21 +27,19 @@ sealed class EntityUpdateEvent : ApexEvent() {
 
 	companion object Companion : ApexEventBus<EntityUpdateEvent>() {
 
-		private const val FIRST_ARMOUR_INDEX = 36
-		private const val OFFHAND_INDEX = 40
+		private val WORN = arrayOf(EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD, EquipmentSlot.OFFHAND)
+		private val MENU_SLOT = intArrayOf(8, 7, 6, 5, 45)
 
 		@Subscribe
 		fun onPlayerInventoryUpdate(event: PlayerInventoryUpdate) {
+			if (!hasHandlers) return
 			val player = Client.player ?: return
-			val feetUp = listOf(EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD)
-			val watched = feetUp.mapIndexed { i, slot -> slot to FIRST_ARMOUR_INDEX + i } + (EquipmentSlot.OFFHAND to OFFHAND_INDEX)
-			val changed = watched.mapNotNull { (slot, inventoryIndex) ->
-
-				val menuSlot = if (inventoryIndex == OFFHAND_INDEX) 45 else 8 - (inventoryIndex - FIRST_ARMOUR_INDEX)
-				val stack = event.getOrNull(menuSlot) ?: return@mapNotNull null
-				Pair.of(slot, stack)
+			var changed: ArrayList<Pair<EquipmentSlot, ItemStack>>? = null
+			for (i in WORN.indices) {
+				val stack = event.getOrNull(MENU_SLOT[i]) ?: continue
+				(changed ?: ArrayList<Pair<EquipmentSlot, ItemStack>>(WORN.size).also { changed = it }).add(Pair.of(WORN[i], stack))
 			}
-			if (changed.isNotEmpty()) publish(EquipmentUpdate(player, changed))
+			changed?.let { publish(EquipmentUpdate(player, it)) }
 		}
 	}
 }

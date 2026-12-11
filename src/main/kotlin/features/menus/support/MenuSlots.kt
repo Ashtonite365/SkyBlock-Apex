@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack
 import dev.ashtonite365.apex.util.mc.view
 import dev.ashtonite365.apex.util.mc.loreAccordingToNbt
 import dev.ashtonite365.apex.util.bareText
+import dev.ashtonite365.apex.util.getLegacyFormatString
 
 object MenuSlots {
 
@@ -18,7 +19,10 @@ object MenuSlots {
 			if (slot.container is Inventory) continue
 			val st = slot.item
 			if (st.isEmpty) continue
-			texts += SlotText(slot.index, st.hoverName.bareText, st.view().loreAccordingToNbt.map { it.bareText })
+			val lore = st.view().loreAccordingToNbt
+
+			texts += SlotText(slot.index, st.hoverName.bareText, lore.map { it.bareText },
+				st.hoverName.getLegacyFormatString(trimmed = true), lore.map { it.getLegacyFormatString(trimmed = true) })
 			stacks[slot.index] = st
 		}
 		return texts to stacks

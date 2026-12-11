@@ -1,21 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Boulder puzzle walking path (new, written from scratch for Apex). Visual only: draws a floor line
- * from the player to the next box to push and, once every button is pressed, to the reward chest. It never clicks,
- * moves or sends packets. Pure (no world access): the caller passes a [Walkable] view of the room, so it is unit-tested.
- *
- * The path never climbs to the button: it ends on the face of the box block directly behind the button, at walking
- * level just above the floor ([LIFT]), because that box is what the player walks into. The solver's steps
- * ([Boulder.Step]) are read as-is; this file never changes the solution.
- *
- * 25 Oct 2026 (F7, path not drawn): the floor level used to be the constant [FEET_Y] = 65. In Ashton's F7 Boulder
- * room (latest.log 14:22:03-14:22:20 AEDT) the solver solved the board ("solution len=1") but the player stood at
- * feet y=64 ("[ApexDoorPath] ... feet=-175, 64, -180 cell=0,0", again "-189, 64, -176"): the floor top is one block
- * lower than assumed, so every tile failed [standable] at y=65 (its "floor" block was the air the player stands in),
- * [startTile] found nothing and no route was ever drawn. The feet level is now read from the room: the bottom block
- * of a boulder of the solved board ([feetLevel]; boulders stand on the floor), else the player's own feet while on
- * the ground ([resolveFeetY]), else [FEET_Y]. Every function takes that level as `feetY`.
  */
 package dev.ashtonite365.apex.features.dungeon
 

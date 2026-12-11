@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Dungeons Ice Path (silverfish) solver, new. Visual only: it draws the route line and the next hit
- * direction; it never attacks, clicks or sends packets. Slide/BFS logic lives in IcePathRoute.kt (pure, unit-tested).
- *
- * Room detection (layout learned IcePathSolver / IcePath, no code copied): the reward chest
- * stands on packed ice with a hopper two blocks above it and a stone-brick wall behind it; the 17x17 board is in front
- * of it at the chest's height, row 0 four blocks out. The facing whose board floor is mostly packed ice wins.
- * The silverfish's live position is snapped to the board grid; the route is recomputed whenever it comes to rest
- * on a new cell or the board changes.
  */
 package dev.ashtonite365.apex.features.dungeon
 

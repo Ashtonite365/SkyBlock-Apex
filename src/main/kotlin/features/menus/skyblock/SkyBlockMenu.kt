@@ -365,7 +365,7 @@ class SkyBlockMenuView(screen: AbstractContainerScreen<*>) : ApexViewBase<SbMenu
 			if (c.contains(mx, my)) hover = c
 		}
 		hover?.let { c ->
-			val lines = SkyBlockMenuLayout.tooltip(c.tile, m.tiles[c.tile]?.second).map { Component.literal(it) }
+			val lines = dev.ashtonite365.apex.features.menus.support.MenuTooltip.lines(stacks[c.slot], SkyBlockMenuLayout.tooltip(c.tile, m.tiles[c.tile]?.second))
 			ctx.setComponentTooltipForNextFrame(font, lines, mx, my)
 		}
 		deskTip?.let { ctx.setComponentTooltipForNextFrame(font, it, mx, my) }

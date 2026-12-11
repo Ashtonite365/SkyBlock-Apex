@@ -1,14 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, which chunks the game can be drawing (pure Kotlin, unit-tested).
- *
- * Far terrain draws every stored chunk the game is not drawing itself. Being loaded is not the same as being drawn:
- * the game never meshes the outermost loaded ring (a chunk needs all its neighbours first) and meshes new chunks a
- * few frames after they load. [neighboursLoaded] is that test; what the game really draws comes from its drawn list
- * (SurfaceDrawnList), and whether the chunk's sections are built is checked per frame by the hand-off itself. Nothing
- * here reads the game's render-distance setting: a radius, where one is used, is measured from the loaded chunks or
- * the drawn list (SurfaceGameArea).
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

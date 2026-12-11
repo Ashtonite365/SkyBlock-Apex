@@ -208,7 +208,8 @@ class RepoEquivalenceTest {
 		out.check()
 	}
 
-	private fun eligible(r: Reforge): List<SBItemStack> = r.eligibleItems.flatMap(::stacksFor)
+	private fun eligible(r: Reforge): List<SBItemStack> =
+		r.eligibleItems.flatMap(::stacksFor).sortedBy { it.catalogItemId.skyblockId }
 
 	private fun stacksFor(rule: Reforge.Eligibility): List<SBItemStack> = when (rule) {
 		is Reforge.Eligibility.OfVanillaItem -> emptyList()
@@ -249,7 +250,7 @@ class RepoEquivalenceTest {
 	fun repoIndexesMatch() {
 		val out = mutableListOf<String>()
 		RepoItemTypeCache.byItemType.entries.sortedBy { it.key?.name ?: "" }
-			.forEach { out += "type\t${it.key}\t${it.value.map { i -> i.skyblockItemId }}" }
+			.forEach { out += "type\t${it.key}\t${it.value.map { i -> i.skyblockItemId }.sorted()}" }
 		val rc = RepoManager.recipeCache
 		fun desc(r: NEURecipe) = r.javaClass.simpleName + r.allInputs.map(NEUIngredient::toString).sorted() + "->" + r.allOutputs.map(NEUIngredient::toString).sorted()
 		rc.recipes.entries.sortedBy { it.key.skyblockId }.forEach { out += "recipes\t${it.key.skyblockId}\t${it.value.map(::desc).sorted()}" }
@@ -368,7 +369,15 @@ class RepoEquivalenceTest {
 		val out = mutableListOf<Pair<String, String>>()
 		out += "meta" to "${renderer.identifier}|${OursGolden.text(renderer.title)}|${renderer.displayWidth}x${renderer.displayHeight}|${renderer.typ.simpleName}|" +
 			attempt { stackJson(KeptStack.ofStack(renderer.icon)) }
-		for ((i, recipe) in renderer.findAllRecipes(RepoManager.coreRepo).filter(filter).withIndex()) {
+		val listed = renderer.findAllRecipes(RepoManager.coreRepo).filter(filter).toList()
+			.sortedBy { r ->
+				when (r) {
+					is io.github.moulberry.repo.data.NEURecipe ->
+						r.javaClass.simpleName + r.allInputs.map { it.toString() }.sorted() + "->" + r.allOutputs.map { it.toString() }.sorted()
+					else -> r.toString()
+				}
+			}
+		for ((i, recipe) in listed.withIndex()) {
 			val rec = Recorder()
 			val res = attempt { renderer.render(recipe, Rectangle(3, 5, renderer.displayWidth, renderer.displayHeight), rec, null) }
 			out += "$i" to rec.log.joinToString("\n") + "\n" + res +

@@ -1,13 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex Waypoints: named waypoints saved per SkyBlock island, drawn as a beam and/or box with a name and
- * distance label, managed in /apex > Miscellaneous > Render > Apex Waypoints and with /apex waypoint add|list|remove.
- * Settings live in Waypoints.TConfig (config "waypoints"), which this feature took over 's waypoint
- * editor so there is one waypoint feature: the route/import commands (/apex waypoints ...), ordered waypoints and
- * temporary chat waypoints keep working as before and share the master toggle.
- * Visual only: draws the user's own waypoints, never clicks, moves or sends anything. Rendering goes through
- * WorldDraw (box + facing text, the same paths FairySouls and KeyHighlight use on 26.3).
  */
 package dev.ashtonite365.apex.features.world
 

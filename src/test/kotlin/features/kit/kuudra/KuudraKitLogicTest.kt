@@ -12,7 +12,7 @@ import dev.ashtonite365.apex.features.kit.kuudra.KuudraKitLogic
 class KuudraKitLogicTest {
 	@Test
 	fun parsers() {
-		assertEquals(Triple("Ashton", 3, 6), KuudraKitLogic.supplyPickup("[MVP+] Ashton recovered one of Elle's supplies! (3/6)"))
+		assertEquals(Triple("Jordan", 3, 6), KuudraKitLogic.supplyPickup("[MVP+] Jordan recovered one of Elle's supplies! (3/6)"))
 		assertEquals(45 to 3, KuudraKitLogic.buildProgress("Building Progress 45% (3 Players Helping)"))
 		assertEquals(1200, KuudraKitLogic.manaDrain("Used Extreme Focus! (1200 Mana)"))
 		assertNull(KuudraKitLogic.manaDrain("nope"))

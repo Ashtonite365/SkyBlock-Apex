@@ -122,7 +122,7 @@ private fun loadPullRequest(source: DefaultSource, number: Int) {
 
 private fun reloadRepo(source: DefaultSource, fromNetwork: Boolean) {
 	source.sendFeedback(if (fromNetwork) Component.translatable("apex.repo.reload.network") else Component.translatable("apex.repo.reload.disk"))
-	if (fromNetwork) RepoManager.launchAsyncUpdate() else Apex.coroutineScope.launch { RepoManager.reload()  }
+	if (fromNetwork) RepoManager.launchAsyncUpdate() else Apex.coroutineScope.launch { RepoManager.reload()   }
 }
 
 private fun Branch.repoBranch(): Branch = onLiteral("repo") {

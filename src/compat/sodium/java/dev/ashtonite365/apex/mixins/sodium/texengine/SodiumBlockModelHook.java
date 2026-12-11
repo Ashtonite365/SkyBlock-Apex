@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex texture engine hook (B3): Sodium's chunk mesher draws a block's replacement for its position
- * (SPEC §2.7.1), with Sodium's own model lookup inside the fallback scope like the vanilla compiler (B1).
  */
 package dev.ashtonite365.apex.mixins.sodium.texengine;
 

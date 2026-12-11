@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: Apex Far Terrain, face culling over stored surface data (pure Kotlin, unit-tested).
- * See LOD-DESIGN.md, section 1.2.
  */
 package dev.ashtonite365.apex.features.render.farterrain.surface
 

@@ -1,7 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: a read-only view of a server resource pack that only shows its item files. Original implementation.
  */
 package dev.ashtonite365.apex.features.misc.oldlook
 

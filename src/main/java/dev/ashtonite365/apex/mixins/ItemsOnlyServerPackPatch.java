@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: with "Skip Hypixel Resource Pack" and "Keep Textures of Newer Items" on, Hypixel's server
- * pack is opened through an items-only view (ItemsOnlyPackResources). Original implementation.
- * require = 0: a changed target only means the full pack shows, never a crash.
  */
 package dev.ashtonite365.apex.mixins;
 

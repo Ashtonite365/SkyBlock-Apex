@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: item ability cooldowns on the shared Timers HUD (built on AbilityUtils). Display only: right clicks are
- * watched but never cancelled or sent. Pickaxe / drill abilities belong to PickaxeAbility, so they are skipped here.
- * The extra options (hotbar overlay, chicken head, fire freeze, fire veil, Crown of Avarice) are read by CombatPlusMerges.
  */
 package dev.ashtonite365.apex.features.combat
 
@@ -39,7 +35,7 @@ object AbilityCooldowns {
 	private const val KEEP_EXPIRED_MS = 5000
 	private var lastAbility: String? = null
 
-	private fun pickAbility(abilities: List<AbilityUtils.ItemAbility>, sneaking: Boolean): AbilityUtils.ItemAbility? {
+	internal fun pickAbility(abilities: List<AbilityUtils.ItemAbility>, sneaking: Boolean): AbilityUtils.ItemAbility? {
 		val wanted = if (sneaking) AbilityUtils.AbilityActivation.SNEAK_RIGHT_CLICK else AbilityUtils.AbilityActivation.RIGHT_CLICK
 		return abilities.firstOrNull { it.activation == wanted }
 			?: abilities.firstOrNull { it.activation == AbilityUtils.AbilityActivation.RIGHT_CLICK }

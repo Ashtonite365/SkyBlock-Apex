@@ -32,7 +32,9 @@ abstract class SkillViewBase<M : Any>(screen: AbstractContainerScreen<*>) : Apex
 		val r = MenuTheme.BarTile.rects(tx, ty, tw, th, tx + 22, sub != null, progress != null)
 
 		MenuTheme.drawFitted(ctx, font, label, r.title.x, r.title.y, r.title.w)
-		r.sub?.let { MenuTheme.drawFitted(ctx, font, "§7" + sub!!, it.x, it.y, it.w, MenuTheme.GREY) }
+
+		r.sub?.let { val face = dev.ashtonite365.apex.features.menus.support.CardText.face(dev.ashtonite365.apex.features.menus.support.MenuText.dropRequires(sub!!), it.w, font::width)
+			MenuTheme.drawFitted(ctx, font, if (face.startsWith("§")) face else "§7$face", it.x, it.y, it.w, MenuTheme.GREY) }
 		if (progress != null) r.bar?.let { b ->
 			MenuTheme.progressBar(ctx, font, b.x, b.y, b.w, b.h, progress.fraction, 1.0, progress.label(), palette = palette())
 		}

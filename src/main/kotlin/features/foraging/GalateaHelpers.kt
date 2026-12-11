@@ -1,6 +1,5 @@
 /*
  * SPDX-FileCopyrightText: 2026 SkyBlock Apex contributors
- *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -176,7 +175,7 @@ object GalateaHelpers {
 	fun onTint(event: EntityRenderTintEvent) {
 		val c = TConfig.shulkerColour
 		if (c == ShulkerColour.OFF || event.entity !is Shulker || SkyBlockSession.skyblockIsland != SkyBlockIsland.GALATEA) return
-		event.renderState.overlayTexture_apex = overlays.getOrPut(c) { TintOverlay().tinted(c.argb) }
+		event.renderState.apexOverlay = overlays.getOrPut(c) { TintOverlay().tinted(c.argb) }
 	}
 
 	private val overlays = mutableMapOf<ShulkerColour, TintOverlay>()

@@ -1,15 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * SkyBlock Apex: final sale price of your own auctions, read LIVE from chat and from the AH pages. Original
- * implementation. Nothing is clicked or sent: it only reads chat lines and the lore Hypixel already shows.
- *
- * Real lines (ashpc-latest-auction-1427.log):
- *  chat  "§6[Auction] §b_YaoNexxus §ebought §fLegendary Spirit Sceptre ✪✪✪✪✪ §efor §610,000,000 coins §lCLICK"
- *  chat  "You collected 1,980,000 coins from selling Fabled Aspect of the Dragons ✪✪✪✪✪ to [MVP+] kuyyf in an auction!"
- *  lore  Manage Auctions / BIN Auction View: "Buyer: [MVP+] _YaoNexxus", "Sold for: 10,000,000 coins", "Status: Sold!"
- *  lore  BIN Auction View slot 31 "Collect Auction": "Item sold to [MVP+] _YaoNexxus, for a marvelous 10,000,000 coins, gg!"
- *  lore  Create BIN Auction: "Item: Legendary Spirit Sceptre ✪✪✪✪✪", "Item price: 10,000,000 coins"
  */
 package dev.ashtonite365.apex.features.auction
 

@@ -78,7 +78,8 @@ object FeatureRisk {
 
 	fun softText(): Component = Component.literal(SOFT_TEXT).withStyle(ChatFormatting.RED)
 
-	fun descriptionSuffix(o: ManagedOption<*>): Component? = if (tierOf(o) == Tier.SOFT) softText() else null
+	fun descriptionSuffix(o: ManagedOption<*>): Component? =
+		if (tierOf(o) == Tier.SOFT && shownRisk(o).isRisky) softText() else null
 
 	fun visibleOptions(config: ManagedConfig): List<ManagedOption<*>> = config.sortedOptions.filter(::visibleInMenus)
 }

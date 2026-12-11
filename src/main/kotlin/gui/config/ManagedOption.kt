@@ -74,6 +74,7 @@ class ManagedOption<T : Any> constructor(
 			if (!restoring && !confirmChange(next)) return
 			_actualValue = next
 			element.onChange(this)
+			if (!restoring && next is Boolean) dev.ashtonite365.apex.modules.ModuleLifecycle.optionChanged(this)
 		}
 
 	@Suppress("UNCHECKED_CAST")

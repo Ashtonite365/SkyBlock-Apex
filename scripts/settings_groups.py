@@ -16,7 +16,9 @@ import json, sys, os, re
 
 KINDS = {"riskySubToggle": "riskyToggle", "keyBindingExact": "keyBinding", "map": "option", "decimal": "option",
          "info": "button", "dynamicButton": "button"}
+# Subsection ids the plan uses twice in one tab: (tab, section, subsection) -> id used in the tree.
 RENAMES = {("timers", "dungeons", "cooldowns"): "creation-cooldown"}
+# Holders added on other branches after the plan was written (placement chosen here, see commit message).
 EXTRA = {
     "bang-shortcuts": ("misc", "chat-commands", "party-commands"),
     "toolkit-key": ("gui", "inventory", "item-hotkeys"),
@@ -27,7 +29,7 @@ EXTRA_KEYS = {
                        "allinvite", "reinvite", "coords", "location", "holding", "fps", "time", "downtime",
                        "instances", "coinflip", "dice", "eightball", "others-prompts", "dm-invite-prompt"],
     "toolkit-key": ["key"],
-    "hud": ["hidden-elements"],
+    "hud": ["hidden-elements"],  # fresh-install hide list (freshInstallDefaults.newRows), cleared by this button row
 }
 EXTRA_KIND = {"bang-shortcuts": "toggle", "toolkit-key": "keyBindingWithDefaultUnbound", "hud": "button"}
 EXTRA_LABELS = {
@@ -59,7 +61,7 @@ def plan_rows(plan):
             for ss in sec["subsections"]:
                 sub = RENAMES.get((tab["id"], sec["id"], ss["id"]), ss["id"])
                 for o in ss["options"]:
-                    if " " in o["configId"]:
+                    if " " in o["configId"]:  # "(link)" info rows: a shortcut (SettingsLayout.DEFAULT_LINKS), nothing stored
                         continue
                     out.append((tab["id"], group, sub, o["configId"], kind_of(o["type"])))
                 for holder, (t, s, x) in EXTRA.items():
@@ -69,11 +71,13 @@ def plan_rows(plan):
 
 
 WARN = "\u26a0"
+# Labels whose typed warning sign is dropped (allowed in the risk table).
 ALLOWED_LABELS = ["auto-completions.transfer-cooldown", "auto-completions.prevent-early-commands",
                   "kuudra-info.pile-waypoints", "kuudra-supplies.supply-waypoints", "kuudra-supplies.drop-waypoints",
                   "kuudra-supplies.render-area", "kuudra-supplies.pearl-waypoints"]
 
 
+# Choice captions that the plain Title Case of the constant would get wrong.
 CHOICE_LABELS = {"BOARD_1": "Timer Board 1", "BOARD_2": "Timer Board 2", "INVENTORY_BOARD": "Inventory Timer Board",
                  "OWN_HUD": "Its own HUD element", "FOLLOW_MENUS": "Follow menus", "TIME_LEFT": "Time left"}
 
@@ -110,6 +114,8 @@ def translations(plan, path, old_subsections):
     open(path, "w").write(json.dumps(tr, indent="\t", ensure_ascii=False, sort_keys=True) + "\n")
 
 
+# Legacy rows that fed a newer option at the same tree path (H3's D13: the nearby sea creature health options had no
+# row of their own). The live option now gets its planned row, so the legacy key becomes a duplicate of it.
 LEGACY_FEEDS = {
     "sea-creature-extras.health-display": "fishing-helper.nearby-creatures-health",
     "sea-creature-extras.health-hud": "fishing-helper.nearby-creatures-hud",
@@ -120,6 +126,7 @@ LEGACY_FEEDS = {
 def main(plan_path, res_dir, tr_path=None):
     plan = json.load(open(plan_path))
     rows = plan_rows(plan)
+    # one group per (main, subsection)
     groups = {}
     for m, g, s, cid, _ in rows:
         prev = groups.setdefault((m, s), g)
@@ -169,6 +176,7 @@ def main(plan_path, res_dir, tr_path=None):
             seen.add(old)
             out.append("\t".join([old, np, kind, g]))
         else:
+            # legacy row (no live option): keep it, but it must not register a planned subsection with another group
             m, s = new.split(".")[0], new.split(".")[1]
             if (m, s) in groups and groups[(m, s)] != group:
                 group = groups[(m, s)]

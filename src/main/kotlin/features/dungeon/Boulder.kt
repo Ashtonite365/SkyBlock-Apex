@@ -1,9 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later AND BSD-3-Clause
- *
- * SkyBlock Apex: Boulder puzzle solver. The solution table is bundled third-party BSD-3-Clause data
- * (boulder-solutions.json; CREDITS.md, NOTICE, LICENSES/BSD-3-Clause.txt). Visual only: shows which boulder to
- * push and never clicks.
  */
 package dev.ashtonite365.apex.features.dungeon
 

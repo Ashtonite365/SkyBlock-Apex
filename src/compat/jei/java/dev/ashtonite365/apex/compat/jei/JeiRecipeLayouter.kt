@@ -1,8 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * APEX-26.3 PORT: JEI implementation of the viewer-agnostic RecipeLayouter.
- * JEI splits a recipe into setRecipe (slots) and createRecipeExtras (everything else), so the
- * renderer is run twice: once with SLOTS mode and once with EXTRAS mode.
  */
 package dev.ashtonite365.apex.compat.jei
 

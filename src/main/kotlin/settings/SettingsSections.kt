@@ -14,6 +14,8 @@ enum class MainSection(val id: String) {
 	FISHING("fishing"),
 	CUSTOM_MENUS("custom_menus"),
 	EXPERIMENTATION("experimentation"),
+	SOUNDS("sounds"),
+	RESOURCES("resources"),
 	MISC("misc"),
 	;
 
